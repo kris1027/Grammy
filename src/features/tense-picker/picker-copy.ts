@@ -19,7 +19,7 @@ export const resultAnnouncement = (title: string): string => `Pasuje: ${title}`;
 /** The hint line under each time frame name. The name itself is `TENSE_TIME_LABELS`. */
 export const TIME_HINTS: Readonly<Record<TenseTime, string>> = {
   present: 'teraz, zwykle, do dziś',
-  past: 'wczoraj, kiedyś, wcześniej',
+  past: 'wczoraj, rok temu, wcześniej',
   future: 'jutro, za rok, później',
 };
 

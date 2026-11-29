@@ -123,7 +123,7 @@ test('shows both questions as radio groups, in order, with nothing selected (cov
 test('each answer shows its hint, and view answers their aspect name and example (covers: AC-2, AC-11)', async () => {
   await show();
 
-  expect(within(radio(/^Przeszłość/)).getByText('wczoraj, kiedyś, wcześniej')).toBeTruthy();
+  expect(within(radio(/^Przeszłość/)).getByText('wczoraj, rok temu, wcześniej')).toBeTruthy();
   const card = radio(/^W trakcie/);
   expect(within(card).getByText('Continuous')).toBeTruthy();
   expect(within(card).getByText('She is drinking coffee now.').props.accessibilityLanguage).toBe(

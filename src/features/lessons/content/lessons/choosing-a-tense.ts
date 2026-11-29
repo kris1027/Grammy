@@ -14,7 +14,7 @@ export const choosingATense: Lesson<TopicId> = {
       blocks: [
         {
           type: 'text',
-          text: 'Angielski ma 12 czasów, ale żeby wybrać właściwy, wystarczą **dwa pytania**. Pierwsze: **kiedy** to się dzieje? Drugie: **jak** na to patrzysz? Odpowiedź na pierwsze daje okres, a odpowiedź na drugie daje rodzaj czasu. Razem wskazują dokładnie jeden czas.',
+          text: 'Angielski ma 12 czasów, ale żeby wybrać właściwy, wystarczą **dwa pytania**. Pierwsze: **kiedy** to się dzieje? Drugie: **jak** na to patrzysz? Odpowiedź na pierwsze daje okres, a odpowiedź na drugie daje rodzaj czasu. Razem wskazują właściwy czas.',
         },
         {
           type: 'formula',
@@ -39,7 +39,7 @@ export const choosingATense: Lesson<TopicId> = {
           header: ['Okres', 'Wskazówki'],
           rows: [
             ['Teraźniejszość', 'teraz, zwykle, do dziś'],
-            ['Przeszłość', 'wczoraj, kiedyś, wcześniej'],
+            ['Przeszłość', 'wczoraj, rok temu, wcześniej'],
             ['Przyszłość', 'jutro, za rok, później'],
           ],
         },
@@ -58,7 +58,7 @@ export const choosingATense: Lesson<TopicId> = {
             },
             {
               en: 'I will work from home tomorrow.',
-              pl: 'Jutro będę pracować z domu.',
+              pl: 'Jutro będę pracować zdalnie.',
               note: 'Przyszłość: [[future-simple]].',
             },
           ],
@@ -164,7 +164,7 @@ export const choosingATense: Lesson<TopicId> = {
           type: 'mistake',
           wrong: 'When I will arrive, I will call you.',
           right: 'When I arrive, I will call you.',
-          note: 'Po when i if, gdy mówisz o przyszłości, nie używasz will. Po polsku mówisz „kiedy przyjadę”, a po angielsku when I arrive.',
+          note: 'W zdaniach z when, if, before, after, until czy as soon as, które mówią, kiedy albo pod jakim warunkiem coś się stanie, nie używasz will. Po polsku mówisz „kiedy przyjadę”, a po angielsku when I arrive.',
         },
         {
           type: 'mistake',
@@ -188,16 +188,23 @@ export const choosingATense: Lesson<TopicId> = {
             ['every day, usually, often, always', '[[present-simple]]'],
             ['now, at the moment, Look!', '[[present-continuous]]'],
             ['already, just, yet, ever, never', '[[present-perfect]]'],
-            ['for, since, all day, how long (do teraz)', '[[present-perfect-continuous]]'],
+            [
+              'for, since, all day, how long (czynność do teraz; z know, have, be: Present Perfect)',
+              '[[present-perfect-continuous]]',
+            ],
             ['yesterday, ago, last week', '[[past-simple]]'],
             ['while, at that moment, at eight yesterday', '[[past-continuous]]'],
             ['by the time, before (w przeszłości)', '[[past-perfect]]'],
             ['for, how long (przed momentem w przeszłości)', '[[past-perfect-continuous]]'],
-            ['tomorrow, next week, I think, probably', '[[future-simple]]'],
+            ["I think, probably, I'm sure, maybe", '[[future-simple]]'],
             ['this time tomorrow, at eight tomorrow', '[[future-continuous]]'],
             ['by tomorrow, by then, by the end of', '[[future-perfect]]'],
             ['for (+ by then, by next year)', '[[future-perfect-continuous]]'],
           ],
+        },
+        {
+          type: 'tip',
+          text: "O planach często mówisz be going to (I'm going to visit Gran), a o ustaleniach Present Continuous (I'm meeting Tom tomorrow).",
         },
         {
           type: 'tip',

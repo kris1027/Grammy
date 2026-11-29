@@ -80,7 +80,7 @@ Relationships: `Category 1 → N Topic` (unchanged). The guide lesson links to a
 | `HOW_IT_WORKS_LABEL` | `Otwórz lekcję: Jak wybrać czas?` |
 | `TIME_QUESTION` | `1. Kiedy to się dzieje?` |
 | `VIEW_QUESTION` | `2. Jak na to patrzysz?` |
-| `TIME_HINTS` | present `teraz, zwykle, do dziś` · past `wczoraj, kiedyś, wcześniej` · future `jutro, za rok, później` |
+| `TIME_HINTS` | present `teraz, zwykle, do dziś` · past `wczoraj, rok temu, wcześniej` · future `jutro, za rok, później` |
 | `VIEW_CHOICES.simple` | `Fakt` · `Simple` · `Coś po prostu się dzieje: regularnie, zawsze albo raz.` · `She drinks coffee every morning.` / `Ona pije kawę każdego ranka.` |
 | `VIEW_CHOICES.continuous` | `W trakcie` · `Continuous` · `Coś trwa w danym momencie i jeszcze się nie skończyło.` · `She is drinking coffee now.` / `Ona teraz pije kawę.` |
 | `VIEW_CHOICES.perfect` | `Już zrobione` · `Perfect` · `Coś już się stało i liczy się skutek albo doświadczenie.` · `She has already finished her coffee.` / `Ona już skończyła kawę.` |
