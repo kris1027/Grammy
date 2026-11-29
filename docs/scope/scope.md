@@ -26,7 +26,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 5 | First lesson on your iPhone | Skeleton | done |
 | 6 | Home and tense map | Slice 1 | done |
 | 7 | Starter tense lessons | Slice 1 | done |
-| 8 | Learned marks and resume | Slice 1 | planned |
+| 8 | Learned marks and resume | Slice 1 | in-progress |
 | 9 | Remaining tense lessons | Slice 2 | planned |
 | 10 | How to choose a tense | Slice 2 | planned |
 | 11 | Common pairs compared | Slice 2 | planned |
@@ -123,10 +123,18 @@ Add Present Continuous, Past Simple and Future Simple. With Present Simple, thes
   - [x] Three lessons in the 8 section template, registered in `lessonsById`, as drafts
 - [x] Check them: read each lesson on your iPhone with the spec 0004 *Grammar checklist*, fix anything wrong, then set `review: 'checked'` in each file
 
-### 8. Learned marks and resume · needs a decision
+### 8. Learned marks and resume · in-progress
 Mark lessons as learned and return to where you stopped.
 **Done when:** you can mark and unmark a lesson, see it on the home screen, and keep both the marks and your last lesson after restarting the app. It all stays on your phone.
-- [ ] Design it (spec): `/architect learned marks and resume`
+**Spec:** [0006](../specs/0006-learned-marks-resume/index.md) · code in `src/features/progress/` (plus `TopicCard`, `LessonScreen`, home and route `src/app/lesson/[id].tsx`; tests in `__tests__/progress/`)
+- [x] Design it (spec): `/architect learned marks and resume`
+- [ ] Build it: `/develop learned marks and resume`
+  - [x] Thin thread: `expo-sqlite`, the progress model, storage, provider and the learned button on the lesson page, surviving a restart (AC-1, AC-6, AC-7, AC-9)
+  - [x] Marks on every topic card and the tense count on home (AC-2, AC-3, AC-10)
+  - [x] Resume: last lesson saved on open and the `Kontynuuj` card (AC-4, AC-5)
+  - [x] Failure paths, import boundary and full screen tests (AC-7, AC-8, AC-9)
+  - [ ] On the iPhone: restart, install over, backup check, light, dark, large text, VoiceOver, then your copy check (AC-6, AC-10, AC-11)
+- [ ] Verify it: `/check verify learned marks and resume`
 
 ## Slice 2: All tenses
 
