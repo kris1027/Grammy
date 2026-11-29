@@ -4,6 +4,12 @@ import { useColorScheme } from 'react-native';
 import { BlockView, InlineText, plainText, SectionView, type Block } from '@/features/lessons';
 import { themes } from '@/ui/theme';
 
+// All 12 tenses are written now; this file tests unwritten tenses, so it keeps the
+// starter lesson set (feature 7).
+jest.mock('@/features/lessons/views/queries', () =>
+  jest.requireActual('../../test-fixtures/starter-lessons'),
+);
+
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
   __esModule: true,
   default: jest.fn(),

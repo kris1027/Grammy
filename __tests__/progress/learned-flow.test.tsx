@@ -10,6 +10,12 @@ import LessonRoute from '@/app/lesson/[id]';
 import { PROGRESS_KEY } from '@/features/progress/storage';
 import { themes } from '@/ui/theme';
 
+// All 12 tenses are written now; this file tests unwritten tenses, so it keeps the
+// starter lesson set (feature 7).
+jest.mock('@/features/lessons/views/queries', () =>
+  jest.requireActual('../../test-fixtures/starter-lessons'),
+);
+
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
   __esModule: true,
   default: jest.fn(),

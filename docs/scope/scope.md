@@ -27,7 +27,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 6 | Home and tense map | Slice 1 | done |
 | 7 | Starter tense lessons | Slice 1 | done |
 | 8 | Learned marks and resume | Slice 1 | done |
-| 9 | Remaining tense lessons | Slice 2 | planned |
+| 9 | Remaining tense lessons | Slice 2 | in-progress |
 | 10 | How to choose a tense | Slice 2 | planned |
 | 11 | Common pairs compared | Slice 2 | planned |
 | 12 | Full grammar map | Slice 3 | planned |
@@ -139,10 +139,13 @@ Mark lessons as learned and return to where you stopped.
 
 ## Slice 2: All tenses
 
-### 9. Remaining tense lessons
+### 9. Remaining tense lessons · in-progress
 Write the other 8 tense lessons so all 12 are complete.
 **Done when:** all 12 tenses open and read correctly, and you have checked the new ones.
-- [ ] Build it: `/develop remaining tense lessons`
+**Code:** code in `src/features/lessons/content/lessons/` (the 8 new tense files; tests in `__tests__/lessons/content.test.ts`, starter state fixture in `test-fixtures/starter-lessons.ts`) · no own spec, built to the 8 section template of spec [0004](../specs/0004-first-lesson-on-iphone/index.md)
+- [x] Build it: `/develop remaining tense lessons`
+  - [x] Eight lessons in the 8 section template, registered in `lessonsById`, as drafts
+- [ ] Check them: read each lesson on your iPhone with the spec 0004 *Grammar checklist*, fix anything wrong, then set `review: 'checked'` in each file
 
 ### 10. How to choose a tense · needs a decision
 A quick guide based on two questions: when does it happen, and how do you see the action (fact, ongoing, result, or lasting up to a moment).

@@ -59,11 +59,10 @@ describe('real catalog', () => {
     expect(grid.future.perfectContinuous?.id).toBe('future-perfect-continuous');
   });
 
-  test('marks written and unwritten topics (covers: AC-2)', () => {
+  test('marks every tense as written (covers: AC-2, feature 9)', () => {
     const grid = getTenseGrid();
-    expect(grid.present.simple?.isWritten).toBe(true);
-    expect(grid.past.simple?.isWritten).toBe(true);
-    expect(grid.past.continuous?.isWritten).toBe(false);
+    const cells = TENSE_TIMES.flatMap((time) => TENSE_ASPECTS.map((aspect) => grid[time][aspect]));
+    expect(cells.map((cell) => cell?.isWritten)).toEqual(Array(12).fill(true));
   });
 });
 

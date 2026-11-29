@@ -1,9 +1,17 @@
 import type { LessonsById } from '../../model/types';
 import type { TopicId } from '../catalog';
 import { articles } from './articles';
+import { futureContinuous } from './future-continuous';
+import { futurePerfect } from './future-perfect';
+import { futurePerfectContinuous } from './future-perfect-continuous';
 import { futureSimple } from './future-simple';
+import { pastContinuous } from './past-continuous';
+import { pastPerfect } from './past-perfect';
+import { pastPerfectContinuous } from './past-perfect-continuous';
 import { pastSimple } from './past-simple';
 import { presentContinuous } from './present-continuous';
+import { presentPerfect } from './present-perfect';
+import { presentPerfectContinuous } from './present-perfect-continuous';
 import { presentSimple } from './present-simple';
 
 // To add a lesson: write its file in this folder, then import it and add one entry here.
@@ -12,7 +20,15 @@ import { presentSimple } from './present-simple';
 export const lessonsById: LessonsById<TopicId> = {
   'present-simple': presentSimple,
   'present-continuous': presentContinuous,
+  'present-perfect': presentPerfect,
+  'present-perfect-continuous': presentPerfectContinuous,
   'past-simple': pastSimple,
+  'past-continuous': pastContinuous,
+  'past-perfect': pastPerfect,
+  'past-perfect-continuous': pastPerfectContinuous,
   'future-simple': futureSimple,
+  'future-continuous': futureContinuous,
+  'future-perfect': futurePerfect,
+  'future-perfect-continuous': futurePerfectContinuous,
   articles,
 };

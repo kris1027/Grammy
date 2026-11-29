@@ -11,6 +11,12 @@ import {
 } from '@/features/progress';
 import { kvProgressStorage, PROGRESS_KEY } from '@/features/progress/storage';
 
+// All 12 tenses are written now; this file tests unwritten tenses, so it keeps the
+// starter lesson set (feature 7).
+jest.mock('@/features/lessons/views/queries', () =>
+  jest.requireActual('../../test-fixtures/starter-lessons'),
+);
+
 /** An in memory storage that records every write. */
 const memoryStorage = (initial: string | null = null) => {
   let value = initial;
