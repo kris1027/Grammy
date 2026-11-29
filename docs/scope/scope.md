@@ -146,7 +146,7 @@ Write the other 8 tense lessons so all 12 are complete.
 - [x] Build it: `/develop remaining tense lessons`
   - [x] Eight lessons in the 8 section template, registered in `lessonsById`, as drafts
   - [x] First grammar pass (2026-11-29): 10 fixes applied (the -ing doubling rule, the `Did you ever` note, one error per mistake, Polish translations)
-- [ ] Verify it: `/check verify remaining tense lessons` in a fresh session after `/clear`. Recheck the grammar of all 12 tense lessons (English, Polish, rules, mistake notes) against grammar websites, and confirm the 10 fixes landed
+- [x] Verify it: `/check verify remaining tense lessons` in a fresh session after `/clear`. Recheck the grammar of all 12 tense lessons (English, Polish, rules, mistake notes) against grammar websites, and confirm the 10 fixes landed
 - [ ] Check them: read each lesson on your iPhone with the spec 0004 *Grammar checklist*, fix anything wrong, then set `review: 'checked'` in each file
 
 ### 10. How to choose a tense · needs a decision

@@ -186,7 +186,7 @@ export const pastPerfect: Lesson<TopicId> = {
               en: 'Had they finished when you arrived?',
               pl: 'Czy już skończyli, kiedy przyszedłeś?',
             },
-            { en: 'Where had you put the keys?', pl: 'Gdzie położyłeś klucze?' },
+            { en: 'Where had you been before the party?', pl: 'Gdzie byłeś przed imprezą?' },
           ],
         },
       ],

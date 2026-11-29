@@ -224,7 +224,7 @@ export const pastPerfectContinuous: Lesson<TopicId> = {
               pl: 'Kiedy wróciłem do domu, pracowałem już od dwunastu godzin.',
             },
             {
-              en: 'She had been learning French since school.',
+              en: 'She had been learning French since she was at school.',
               pl: 'Uczyła się francuskiego od czasów szkoły.',
             },
           ],

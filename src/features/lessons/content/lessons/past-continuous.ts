@@ -272,7 +272,7 @@ export const pastContinuous: Lesson<TopicId> = {
         },
         {
           type: 'tip',
-          text: 'Pomyśl o filmie: Past Continuous to scena, która trwa, a Past Simple to akcja, która w niej się dzieje. Więcej w lekcji [[past-simple]].',
+          text: 'Pomyśl o filmie: Past Continuous to scena, która trwa, a Past Simple to akcja, która się w niej dzieje. Więcej w lekcji [[past-simple]].',
         },
       ],
     },

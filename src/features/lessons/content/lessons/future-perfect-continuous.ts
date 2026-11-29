@@ -182,7 +182,7 @@ export const futurePerfectContinuous: Lesson<TopicId> = {
           caption: 'Krótkie odpowiedzi',
           header: ['Pytanie', 'Tak', 'Nie'],
           rows: [
-            ['Will you have been working long?', 'Yes, I will.', "No, I won't."],
+            ['Will you have been working all day?', 'Yes, I will.', "No, I won't."],
             ['Will he have been waiting?', 'Yes, he will.', "No, he won't."],
           ],
         },
