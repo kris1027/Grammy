@@ -28,7 +28,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 7 | Starter tense lessons | Slice 1 | done |
 | 8 | Learned marks and resume | Slice 1 | done |
 | 9 | Remaining tense lessons | Slice 2 | done |
-| 10 | How to choose a tense | Slice 2 | planned |
+| 10 | How to choose a tense | Slice 2 | in-progress |
 | 11 | Common pairs compared | Slice 2 | planned |
 | 12 | Full grammar map | Slice 3 | planned |
 | 13 | Verb forms | Slice 4 | planned |
@@ -149,10 +149,17 @@ Write the other 8 tense lessons so all 12 are complete.
 - [x] Verify it: `/check verify remaining tense lessons` in a fresh session after `/clear`. Recheck the grammar of all 12 tense lessons (English, Polish, rules, mistake notes) against grammar websites, and confirm the 10 fixes landed
 - [x] Check them: read each lesson on your iPhone with the spec 0004 *Grammar checklist*, fix anything wrong, then set `review: 'checked'` in each file
 
-### 10. How to choose a tense · needs a decision
+### 10. How to choose a tense · in-progress
 A quick guide based on two questions: when does it happen, and how do you see the action (fact, ongoing, result, or lasting up to a moment).
 **Done when:** you can follow both questions to the matching tenses and open their lessons.
-- [ ] Design it (spec): `/architect how to choose a tense`
+**Spec:** [0007](../specs/0007-choose-tense-guide/index.md) · code in `src/features/tense-picker/` plus the guide lesson in `src/features/lessons/content/`
+- [x] Design it (spec): `/architect how to choose a tense`
+- [x] Build it: `/develop how to choose a tense`
+  - [x] Thin thread: home guide card, `/choose-tense` route, both questions and the result card from the tense grid (AC-1, AC-2, AC-3, AC-4)
+  - [x] Result example, learned mark, scroll and delayed announcement (AC-3, AC-5, AC-10)
+  - [x] Full picker copy and accessibility: hints, view answers, radio roles and checked state (AC-2, AC-4, AC-9, AC-10, AC-11)
+  - [x] Guide lesson `choosing-a-tense` in the new `Wybór czasu` category, the `Jak to działa?` link, updated tests (AC-6, AC-7, AC-8, AC-10)
+- [ ] Verify it: `/check verify how to choose a tense`, including a grammar check of the guide lesson and picker copy with the spec 0004 *Grammar checklist*, then `review: 'checked'` (AC-11, AC-12)
 
 ### 11. Common pairs compared · needs a decision
 Side by side explanations of forms that are easy to mix up: Present Simple and Present Continuous, Present Perfect and Past Simple, will and be going to.
