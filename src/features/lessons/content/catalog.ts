@@ -12,6 +12,7 @@ export const TENSE_TIME_LABELS: Readonly<Record<TenseTime, string>> = {
 
 export const categories = [
   { id: 'tenses', title: 'Czasy' },
+  { id: 'tense-guide', title: 'Wybór czasu' },
   { id: 'nouns-and-articles', title: 'Rzeczowniki i przedimki' },
 ] as const satisfies readonly Category[];
 
@@ -111,6 +112,12 @@ export const topics = [
     subtitle: 'czas przyszły dokonany ciągły',
     summary: 'Jak długo coś będzie już trwało w danym momencie w przyszłości.',
     tense: { time: 'future', aspect: 'perfectContinuous' },
+  },
+  {
+    id: 'choosing-a-tense',
+    categoryId: 'tense-guide',
+    title: 'Jak wybrać czas?',
+    summary: 'Dwa pytania, które prowadzą do właściwego czasu, i pułapki z polskiego.',
   },
   {
     id: 'articles',

@@ -9,9 +9,10 @@ import { createQueries } from '@/features/lessons/model/catalog-queries';
 import type { Category, Lesson, Topic } from '@/features/lessons/model/types';
 
 describe('real catalog', () => {
-  test('holds 2 categories in a fixed order (covers: AC-2)', () => {
+  test('holds 3 categories in a fixed order (covers: AC-2, spec 0007 AC-7)', () => {
     expect(listCategories().map((c) => [c.id, c.title])).toEqual([
       ['tenses', 'Czasy'],
+      ['tense-guide', 'Wybór czasu'],
       ['nouns-and-articles', 'Rzeczowniki i przedimki'],
     ]);
   });
@@ -33,6 +34,7 @@ describe('real catalog', () => {
       'future-continuous',
       'future-perfect',
       'future-perfect-continuous',
+      'choosing-a-tense',
       'articles',
     ]);
   });

@@ -1,6 +1,7 @@
 import type { LessonsById } from '../../model/types';
 import type { TopicId } from '../catalog';
 import { articles } from './articles';
+import { choosingATense } from './choosing-a-tense';
 import { futureContinuous } from './future-continuous';
 import { futurePerfect } from './future-perfect';
 import { futurePerfectContinuous } from './future-perfect-continuous';
@@ -30,5 +31,6 @@ export const lessonsById: LessonsById<TopicId> = {
   'future-continuous': futureContinuous,
   'future-perfect': futurePerfect,
   'future-perfect-continuous': futurePerfectContinuous,
+  'choosing-a-tense': choosingATense,
   articles,
 };
