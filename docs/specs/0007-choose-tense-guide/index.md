@@ -206,7 +206,7 @@ Tracer Bullet: first a thin thread from the home card to a working result, then 
 
 - [ ] Switch `home-screen.tsx` to the `openTopic` exported from `@/features/lessons` and drop its local copy (a small refactor, outside this feature's ACs).
 - [ ] If feature 11 needs answer cards or Polish aspect names, move `ChoiceCard` to `src/ui` and `aspectName` to a `TENSE_ASPECT_LABELS` in the catalog then (spec 0005 left this follow up open).
-- [ ] After `/develop`, `/sync` adds `src/features/tense-picker/AGENTS.md` and the `choose-tense` route to the context files.
+- [x] After `/develop`, `/sync` adds `src/features/tense-picker/AGENTS.md` and the `choose-tense` route to the context files.
 
 ## Rationale
 

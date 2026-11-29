@@ -4,7 +4,7 @@ The lesson content model: the shape every lesson follows, the catalog of categor
 
 ## Layout
 
-- `index.ts`: the only door. Other features import from here, never from `content/` or `model/`. It exports the types, `TopicId`, `TENSE_TIMES`, `TENSE_ASPECTS`, `TENSE_TIME_LABELS` (Polish time frame names, spec 0005), the bound queries (`listCategories`, `listTopics`, `getTopic`, `getLesson`, `getTenseGrid`, `listDraftLessons`) and `parseInline`, plus the views `BlockView`, `SectionView`, `InlineText` and `plainText` (spec 0003) and `TopicCard` (spec 0004; `layout="tile"` is the tense map tile, spec 0005; `learned` adds the `Nauczone` mark, spec 0006), plus `LessonScreen` (spec 0006). `validateContent`, `findMarkupProblems`, `createQueries` and the raw content stay internal.
+- `index.ts`: the only door. Other features import from here, never from `content/` or `model/`. It exports the types, `TopicId`, `TENSE_TIMES`, `TENSE_ASPECTS`, `TENSE_TIME_LABELS` (Polish time frame names, spec 0005), the bound queries (`listCategories`, `listTopics`, `getTopic`, `getLesson`, `getTenseGrid`, `listDraftLessons`, `getLessonExample`) and `parseInline`, plus the views `BlockView`, `SectionView`, `InlineText` and `plainText` (spec 0003) and `TopicCard` (spec 0004; `layout="tile"` is the tense map tile, spec 0005; `learned` adds the `Nauczone` mark, spec 0006), plus `LessonScreen` (spec 0006) and `openTopic`, which pushes `/lesson/[id]` (spec 0007). `validateContent`, `findMarkupProblems`, `createQueries` and the raw content stay internal.
 - `model/`: generic, content agnostic code (types, queries, markup parser, validator, `collectStrings`). Ids are plain `string` here.
 - `content/catalog.ts`: categories and topics, in screen order. `TopicId` comes from here.
 - `content/lessons/`: one file per written lesson, plus `index.ts` mapping topic id to lesson (`lessonsById`).
@@ -18,6 +18,7 @@ The lesson content model: the shape every lesson follows, the catalog of categor
 - Neither should ever need a change under `model/`. If it does, the model is wrong; revisit spec 0002.
 - A new block type also needs a view in `views/`: `pnpm typecheck` fails until `BlockView` handles it.
 - A tense lesson follows the 8 section template from spec 0004, in this order: `Kiedy używamy`, `Budowa`, `Pisownia …` (or that tense's form rules), `Przeczenia`, `Pytania i krótkie odpowiedzi`, `Słowa sygnałowe`, `Typowe błędy`, `<tense> czy <neighbour>?`. Section numbers come from position, never stored.
+- The guide lesson `choosing-a-tense` (category `tense-guide`, `Wybór czasu`) is not a tense lesson: it follows the 6 sections of spec 0007, and its time hints and `Jak` names must match the tense picker (`__tests__/tense-picker/guide-lesson.test.ts`).
 - Every `examples` block has 3 to 5 items (`example-count` in the validator, `MIN_EXAMPLES` and `MAX_EXAMPLES` in `model/validate-content.ts`).
 - Topic ids are English kebab case and never change once a lesson ships (saved progress and routes use them).
 - Every lesson has `review: 'draft' | 'checked'`. Flip it to `'checked'` by hand once you have checked the Polish text.
@@ -27,7 +28,7 @@ The lesson content model: the shape every lesson follows, the catalog of categor
 
 - `pnpm typecheck` catches a misspelled topic id in `related` or `lessonsById`.
 - `__tests__/lessons/content.test.ts` runs `validateContent` on the real content and fails on any problem (dead link, ragged table, bad markup, empty text and so on). The "every tense has a grid slot" rule lives in `catalog.test.ts`, not in the validator.
-- All 12 tenses are written now, so tests that need unwritten topics (muted tiles, counts, the next lesson card) mock `@/features/lessons/views/queries` with `test-fixtures/starter-lessons.ts`: the catalog as it was after feature 7, with only the four starter tenses and Articles written.
+- All 12 tenses are written now, so tests that need unwritten topics (muted tiles, counts, the next lesson card) mock `@/features/lessons/views/queries` with `test-fixtures/starter-lessons.ts`: the catalog as it was after feature 7, with only the four starter tenses and Articles written, and without the `tense-guide` category.
 - Lookups by id use a `Map` or `Object.hasOwn`, never a bare property read, so `'constructor'` and `'__proto__'` come back `unknown`.
 
 _Drafted by /sync from the introducing change, worth a quick human pass._
