@@ -21,3 +21,8 @@ export const learnedCountLine = (n: number, m: number): string =>
 
 /** The first launch card. Once you open a written lesson, `Kontynuuj` or `Następna lekcja` takes its place (spec 0006). */
 export const START_TOPIC_ID: TopicId = 'present-simple';
+
+/** The card under the intro that opens the tense picker (spec 0007). AI draft: you check it. */
+export const GUIDE_CARD_TITLE = 'Nie wiesz, który czas wybrać?';
+export const GUIDE_CARD_LINE = 'Odpowiedz na dwa pytania.';
+export const GUIDE_CARD_LABEL = 'Otwórz przewodnik: jak wybrać czas';

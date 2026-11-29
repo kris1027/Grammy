@@ -4,6 +4,7 @@ import { fireEvent } from '@testing-library/react-native';
 import { Text, useColorScheme } from 'react-native';
 
 import RootLayout from '@/app/_layout';
+import TensePickerRoute from '@/app/choose-tense';
 import HomeScreen from '@/app/index';
 import LessonRoute from '@/app/lesson/[id]';
 import { themes } from '@/ui/theme';
@@ -80,4 +81,17 @@ test('a lesson opened from home sits under a themed header (covers: AC-8)', asyn
     titleColor: themes.light.colors.ink,
     titleFontFamily: 'PatrickHand-Regular',
   });
+});
+
+test('the guide card opens the picker under a native `Jak wybrać czas?` header (spec 0007, covers: AC-1)', async () => {
+  await renderRouter({ _layout: RootLayout, index: HomeScreen, 'choose-tense': TensePickerRoute });
+
+  await fireEvent.press(screen.getByRole('link', { name: 'Otwórz przewodnik: jak wybrać czas' }));
+
+  expect(screen).toHavePathname('/choose-tense');
+  const header = screen.container
+    .queryAll((node) => node.type === 'RNSScreenStackHeaderConfig')
+    .find((node) => node.props.hidden !== true);
+  expect(header?.props).toMatchObject({ title: 'Jak wybrać czas?', backTitle: 'Wstecz' });
+  expect(screen.getByRole('heading', { name: '1. Kiedy to się dzieje?' })).toBeOnTheScreen();
 });

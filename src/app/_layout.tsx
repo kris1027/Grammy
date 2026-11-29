@@ -2,6 +2,7 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { ProgressProvider } from '@/features/progress';
+import { PICKER_TITLE } from '@/features/tense-picker';
 import { fonts } from '@/ui/fonts';
 import { useTheme } from '@/ui/use-theme';
 
@@ -38,6 +39,7 @@ export default function RootLayout() {
         >
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen name="lesson/[id]" options={{ title: '' }} />
+          <Stack.Screen name="choose-tense" options={{ title: PICKER_TITLE }} />
         </Stack>
         <StatusBar style="auto" />
       </ThemeProvider>

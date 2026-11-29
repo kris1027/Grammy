@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import {
   ScrollView,
   StyleSheet,
   View,
   type NativeScrollEvent,
+  type ScrollViewInstance,
   type NativeSyntheticEvent,
 } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
@@ -22,6 +23,8 @@ export type ScreenProps = {
   readonly onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
   /** Default 16. Ignored when `scroll` is false. */
   readonly scrollEventThrottle?: number;
+  /** Lets the screen scroll itself, for example to a result. Ignored when `scroll` is false. */
+  readonly scrollRef?: RefObject<ScrollViewInstance | null>;
 };
 
 const themed = createThemedStyles(({ colors, spacing }) =>
@@ -39,6 +42,7 @@ export function Screen({
   edges = ALL_EDGES,
   onScroll,
   scrollEventThrottle = 16,
+  scrollRef,
 }: ScreenProps) {
   const styles = useThemedStyles(themed);
 
@@ -46,6 +50,7 @@ export function Screen({
     <SafeAreaView edges={edges} style={styles.root}>
       {scroll ? (
         <ScrollView
+          ref={scrollRef}
           contentInsetAdjustmentBehavior="automatic"
           contentContainerStyle={styles.content}
           onScroll={onScroll}
