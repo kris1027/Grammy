@@ -1,11 +1,11 @@
 import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
-// A1 to A2 lesson in the 8 section template (spec 0004). AI draft: check it with the
-// spec 0004 Grammar checklist, then set review to 'checked'.
+// A1 to A2 lesson in the 8 section template (spec 0004). Checked by you with the
+// spec 0004 Grammar checklist.
 
 export const presentPerfect: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['past-simple', 'present-perfect-continuous'],
   sections: [
     {
