@@ -11,12 +11,13 @@ import {
   type TopicId,
   type TopicStatus,
 } from '@/features/lessons';
+import { AppText } from '@/ui/app-text';
 import { Heading } from '@/ui/heading';
 import { Icon, type SymbolName } from '@/ui/icon';
 import { sizes } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
-import { MAP_HEADING } from '../home-copy';
+import { learnedCountLine, MAP_HEADING } from '../home-copy';
 
 /** Read together they make a timeline: now, back, forward. Decorative. */
 export const TIME_FRAME_ICONS: Readonly<Record<TenseTime, SymbolName>> = {
@@ -33,6 +34,7 @@ const ASPECT_ROWS: readonly (readonly TenseAspect[])[] = [
 
 export type TenseMapProps = {
   readonly onOpenTopic: (id: TopicId) => void;
+  readonly isLearned: (id: TopicId) => boolean;
 };
 
 const themed = createThemedStyles(({ spacing }) =>
@@ -49,17 +51,26 @@ const themed = createThemedStyles(({ spacing }) =>
 );
 
 /** The 12 tenses as three time frame blocks of 2×2 tiles (one column at large text). */
-export function TenseMap({ onOpenTopic }: TenseMapProps) {
+export function TenseMap({ onOpenTopic, isLearned }: TenseMapProps) {
   const styles = useThemedStyles(themed);
   const { fontScale } = useWindowDimensions();
   const oneColumn = fontScale >= sizes.gridMaxFontScale;
   const grid = getTenseGrid();
+  // Derived every render, never stored (spec 0006, AC-3).
+  const writtenIds = TENSE_TIMES.flatMap((time) =>
+    TENSE_ASPECTS.flatMap((aspect) => {
+      const topic = grid[time][aspect];
+      return topic?.isWritten === true ? [topic.id] : [];
+    }),
+  );
+  const learnedCount = writtenIds.filter(isLearned).length;
 
   const tile = (topic: TopicStatus<TopicId>) => (
     <TopicCard
       topicId={topic.id}
       variant="plain"
       layout="tile"
+      learned={isLearned(topic.id)}
       onPress={() => onOpenTopic(topic.id)}
     />
   );
@@ -93,6 +104,9 @@ export function TenseMap({ onOpenTopic }: TenseMapProps) {
   return (
     <View style={styles.map}>
       <Heading level={2}>{MAP_HEADING}</Heading>
+      {writtenIds.length > 0 && (
+        <AppText variant="muted">{learnedCountLine(learnedCount, writtenIds.length)}</AppText>
+      )}
       <View style={styles.blocks}>
         {TENSE_TIMES.map((time) => (
           <View key={time} style={styles.block}>

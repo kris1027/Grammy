@@ -10,5 +10,12 @@ export const INTRO =
 export const MAP_HEADING = 'Mapa czasów';
 export const OTHER_TOPICS_HEADING = 'Inne tematy';
 
-/** The lesson the start card opens. Feature 8 may turn this block into `Kontynuuj`. */
+export const CONTINUE_HEADING = 'Kontynuuj';
+export const CONTINUE_CARD_LABEL_PREFIX = 'Kontynuuj lekcję: ';
+
+/** The count line under `Mapa czasów` (spec 0006, AC-3). */
+export const learnedCountLine = (n: number, m: number): string =>
+  `Nauczone: ${n} z ${m} ${m === 1 ? 'gotowej lekcji' : 'gotowych lekcji'}`;
+
+/** The first launch card. Once you open a written lesson, `Kontynuuj` takes its place (spec 0006). */
 export const START_TOPIC_ID: TopicId = 'present-simple';

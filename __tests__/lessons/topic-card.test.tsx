@@ -71,3 +71,61 @@ test('the tile layout has no chevron and fills its cell (spec 0005, covers: AC-5
   expect(card).toHaveStyle({ flexGrow: 1 });
   expect(screen.queryByTestId('icon', { includeHiddenElements: true })).toBeNull();
 });
+
+describe('learned mark (spec 0006)', () => {
+  test('adds the success check, the caption and ", nauczone" to the built label (covers: AC-2)', async () => {
+    await render(<TopicCard topicId="past-simple" variant="plain" learned onPress={jest.fn()} />);
+
+    expect(
+      screen.getByRole('link', { name: 'Past Simple, czas przeszły prosty, nauczone' }),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Nauczone')).toHaveStyle({ color: colors.success });
+    const check = screen
+      .getAllByTestId('icon', { includeHiddenElements: true })
+      .find((node) => node.props.name === 'checkmark.circle.fill');
+    expect(check?.props.tintColor).toBe(colors.success);
+    // The check is decorative: the words carry the meaning (AC-10).
+    expect(screen.queryAllByTestId('icon')).toHaveLength(0);
+  });
+
+  test('appends to a custom label too (covers: AC-2, AC-5)', async () => {
+    await render(
+      <TopicCard
+        topicId="past-simple"
+        variant="accent"
+        learned
+        accessibilityLabel="Kontynuuj lekcję: Past Simple"
+        onPress={jest.fn()}
+      />,
+    );
+
+    expect(
+      screen.getByRole('link', { name: 'Kontynuuj lekcję: Past Simple, nauczone' }),
+    ).toBeOnTheScreen();
+  });
+
+  test.each(['row', 'tile'] as const)(
+    'a %s card that is not learned looks and reads as before (covers: AC-2)',
+    async (layout) => {
+      await render(
+        <TopicCard topicId="past-simple" variant="plain" layout={layout} onPress={jest.fn()} />,
+      );
+
+      expect(
+        screen.getByRole('link', { name: 'Past Simple, czas przeszły prosty' }),
+      ).toBeOnTheScreen();
+      expect(screen.queryByTestId('learned-mark')).toBeNull();
+      expect(screen.queryByText('Nauczone')).toBeNull();
+    },
+  );
+
+  test('a learned tile keeps the mark at the bottom, with no line limit (covers: AC-2, AC-10)', async () => {
+    await render(
+      <TopicCard topicId="past-simple" variant="plain" layout="tile" learned onPress={jest.fn()} />,
+    );
+
+    const mark = screen.getByTestId('learned-mark');
+    expect(screen.getByText('Nauczone').props.numberOfLines).toBeUndefined();
+    expect(mark).toHaveStyle({ flexDirection: 'row' });
+  });
+});

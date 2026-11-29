@@ -1,1 +1,1 @@
-export { LessonScreen as default } from '@/features/lessons/screens/lesson-screen';
+export { LessonWithProgressScreen as default } from '@/features/progress';

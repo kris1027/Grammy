@@ -36,7 +36,7 @@ Same keys in both schemes.
 | `accentSoft` | Highlight marker, table header, `accent` card fill | `#FFE1A8` | `#4A3311` |
 | `accentText` | Links, header back button, any orange text | `#A34A00` | `#FFB866` |
 | `error` | Mistake: wrong line icon and label | `#B3261E` | `#FF8A80` |
-| `success` | Mistake: right line icon and label | `#2E7D32` | `#81C784` |
+| `success` | Mistake: right line icon and label; learned marks (spec 0006, darkened from `#2E7D32` so it passes on `accentSoft`) | `#27732B` | `#81C784` |
 
 Text colours (`TEXT_COLOR_KEYS`): `ink`, `inkMuted`, `accentText`, `onAccent`, `error`, `success`. Every pair a part can draw is listed in `CONTRAST_PAIRS`, and Jest checks each one in both schemes (text at least 4.5:1, outlines and icons at least 3:1). A new colour pair means a new `CONTRAST_PAIRS` entry.
 

@@ -246,3 +246,42 @@ test.each(['light', 'dark'] as const)('uses the %s theme colours (covers: AC-10)
     color: themes[mode].colors.ink,
   });
 });
+
+describe('learned count line (spec 0006, covers: AC-3)', () => {
+  /** The real grid with only the ids in `written` counted as written. */
+  const gridWith = (written: readonly string[]) => () => {
+    const grid = actual.getTenseGrid();
+    const slot = (topic: (typeof grid.present)['simple']) =>
+      topic === undefined ? undefined : { ...topic, isWritten: written.includes(topic.id) };
+    return Object.fromEntries(
+      TENSE_TIMES.map((time) => [
+        time,
+        Object.fromEntries(TENSE_ASPECTS.map((aspect) => [aspect, slot(grid[time][aspect])])),
+      ]),
+    ) as ReturnType<typeof actual.getTenseGrid>;
+  };
+
+  test('counts the four written tenses, nothing learned, right under the heading', async () => {
+    await render(<HomeScreen />);
+
+    const line = screen.getByText('Nauczone: 0 z 4 gotowych lekcji');
+    expect(line).toHaveStyle({ color: themes.light.colors.inkMuted });
+    expect(line.props.role).toBeUndefined();
+    const map = screen.getByRole('heading', { name: 'Mapa czasów' });
+    expect(map.parent?.parent?.children).toContain(line.parent);
+  });
+
+  test('one written tense uses the singular form', async () => {
+    jest.mocked(getTenseGrid).mockImplementation(gridWith(['present-simple']));
+    await render(<HomeScreen />);
+
+    expect(screen.getByText('Nauczone: 0 z 1 gotowej lekcji')).toBeOnTheScreen();
+  });
+
+  test('no written tense leaves the line out', async () => {
+    jest.mocked(getTenseGrid).mockImplementation(gridWith([]));
+    await render(<HomeScreen />);
+
+    expect(screen.queryByText(/^Nauczone: /)).toBeNull();
+  });
+});

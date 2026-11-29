@@ -10,6 +10,8 @@ import type { TopicId } from '../content/catalog';
 import { getLesson, getTopic } from './queries';
 
 export const NOT_WRITTEN_CAPTION = 'Lekcja jeszcze niegotowa';
+export const LEARNED_CAPTION = 'Nauczone';
+const LEARNED_LABEL_PART = 'nauczone';
 
 export type TopicCardProps = {
   readonly topicId: TopicId;
@@ -23,6 +25,8 @@ export type TopicCardProps = {
   readonly showSummary?: boolean;
   /** Replaces the label built from the title, subtitle and written state. */
   readonly accessibilityLabel?: string;
+  /** Default false. Adds the `Nauczone` mark and `, nauczone` to the label (spec 0006). */
+  readonly learned?: boolean;
   readonly onPress: () => void;
 };
 
@@ -33,6 +37,8 @@ const themed = createThemedStyles(({ spacing }) =>
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     text: { flex: 1, gap: spacing.xs },
     tileText: { gap: spacing.xs },
+    learned: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+    learnedText: { flexShrink: 1 },
   }),
 );
 
@@ -43,6 +49,7 @@ export function TopicCard({
   layout = 'row',
   showSummary = false,
   accessibilityLabel,
+  learned = false,
   onPress,
 }: TopicCardProps) {
   const styles = useThemedStyles(themed);
@@ -51,11 +58,12 @@ export function TopicCard({
 
   const written = getLesson(topicId).kind === 'ok';
   const tile = layout === 'tile';
-  const label =
+  const baseLabel =
     accessibilityLabel ??
     [topic.title, topic.subtitle, written ? undefined : NOT_WRITTEN_CAPTION.toLowerCase()]
       .filter((part) => part !== undefined)
       .join(', ');
+  const label = learned ? `${baseLabel}, ${LEARNED_LABEL_PART}` : baseLabel;
 
   const text = (
     <View style={tile ? styles.tileText : styles.text}>
@@ -65,6 +73,14 @@ export function TopicCard({
       {topic.subtitle !== undefined && <AppText variant="muted">{topic.subtitle}</AppText>}
       {showSummary && <AppText>{topic.summary}</AppText>}
       {!written && <AppText variant="caption">{NOT_WRITTEN_CAPTION}</AppText>}
+      {learned && (
+        <View style={styles.learned} testID="learned-mark">
+          <Icon name="checkmark.circle.fill" color="success" />
+          <AppText variant="caption" tone="success" style={styles.learnedText}>
+            {LEARNED_CAPTION}
+          </AppText>
+        </View>
+      )}
     </View>
   );
 

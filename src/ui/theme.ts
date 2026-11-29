@@ -15,7 +15,7 @@ const lightColors = {
   accentSoft: '#FFE1A8',
   accentText: '#A34A00',
   error: '#B3261E',
-  success: '#2E7D32',
+  success: '#27732B',
 } as const;
 
 const darkColors = {
@@ -109,10 +109,13 @@ const textOn = (bg: ColorKey, fgs: readonly ColorKey[]): readonly ContrastPair[]
 export const CONTRAST_PAIRS: readonly ContrastPair[] = [
   ...textOn('paper', ['ink', 'inkMuted', 'accentText', 'error', 'success']),
   ...textOn('surface', ['ink', 'inkMuted', 'accentText', 'error', 'success']),
-  ...textOn('accentSoft', ['ink', 'inkMuted', 'accentText']),
+  ...textOn('accentSoft', ['ink', 'inkMuted', 'accentText', 'success']),
   ...textOn('accent', ['onAccent']),
   { fg: 'outline', bg: 'paper', kind: 'graphic' },
   { fg: 'outline', bg: 'surface', kind: 'graphic' },
   { fg: 'error', bg: 'surface', kind: 'graphic' },
   { fg: 'success', bg: 'surface', kind: 'graphic' },
+  // Learned marks (spec 0006): the check on a learned `Kontynuuj` card, and the empty circle.
+  { fg: 'success', bg: 'accentSoft', kind: 'graphic' },
+  { fg: 'inkMuted', bg: 'surface', kind: 'graphic' },
 ];
