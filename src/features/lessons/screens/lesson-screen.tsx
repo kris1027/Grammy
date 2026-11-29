@@ -1,5 +1,5 @@
 import { Link, Stack, router, useLocalSearchParams } from 'expo-router';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   StyleSheet,
   View,
@@ -43,13 +43,33 @@ const themed = createThemedStyles(({ spacing }) =>
 
 const openTopic = (id: TopicId) => router.push({ pathname: '/lesson/[id]', params: { id } });
 
+const notLearned = () => false;
+
+export type LessonScreenProps = {
+  /** Default: nothing is learned. Sets `learned` on each `Zobacz też` card (spec 0006). */
+  readonly isLearned?: (id: TopicId) => boolean;
+  /** Called once each time a written lesson is shown, never for other pages. */
+  readonly onLessonShown?: (id: TopicId) => void;
+  /** Rendered after the last section and before `Zobacz też`. */
+  readonly lessonEnd?: (id: TopicId) => ReactNode;
+};
+
 /**
  * One route for every topic (spec 0004): a written lesson, a topic that is not written
  * yet, or a not found page. Never throws, whatever the route param is.
  */
-export function LessonScreen() {
+export function LessonScreen({
+  isLearned = notLearned,
+  onLessonShown,
+  lessonEnd,
+}: LessonScreenProps = {}) {
   const { id } = useLocalSearchParams();
   const lookup = getLesson(id);
+  const shownId = lookup.kind === 'ok' ? lookup.topic.id : undefined;
+
+  useEffect(() => {
+    if (shownId !== undefined) onLessonShown?.(shownId);
+  }, [shownId, onLessonShown]);
 
   if (lookup.kind === 'unknown') return <NotFound />;
 
@@ -63,6 +83,8 @@ export function LessonScreen() {
           currentId={lookup.topic.id}
           sections={lookup.lesson.sections}
           related={lookup.lesson.related ?? []}
+          isLearned={isLearned}
+          end={lessonEnd?.(lookup.topic.id)}
         />
       ) : (
         <AppText variant="muted">{NOT_WRITTEN_TEXT}</AppText>
@@ -117,9 +139,11 @@ type LessonBodyProps = {
   readonly currentId: TopicId;
   readonly sections: readonly Section[];
   readonly related: readonly TopicId[];
+  readonly isLearned: (id: TopicId) => boolean;
+  readonly end: ReactNode;
 };
 
-function LessonBody({ currentId, sections, related }: LessonBodyProps) {
+function LessonBody({ currentId, sections, related, isLearned, end }: LessonBodyProps) {
   const styles = useThemedStyles(themed);
   // A link to the lesson you are on does nothing (spec 0004, AC-4).
   const onOpenTopic = (id: TopicId) => {
@@ -133,11 +157,18 @@ function LessonBody({ currentId, sections, related }: LessonBodyProps) {
           <SectionView key={index} section={section} number={index + 1} onOpenTopic={onOpenTopic} />
         ))}
       </View>
+      {end}
       {related.length > 0 && (
         <View style={styles.cards}>
           <Heading level={2}>{SEE_ALSO}</Heading>
           {related.map((id) => (
-            <TopicCard key={id} topicId={id} variant="plain" onPress={() => onOpenTopic(id)} />
+            <TopicCard
+              key={id}
+              topicId={id}
+              variant="plain"
+              learned={isLearned(id)}
+              onPress={() => onOpenTopic(id)}
+            />
           ))}
         </View>
       )}

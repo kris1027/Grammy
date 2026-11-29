@@ -8,3 +8,22 @@ jest.mock('expo-symbols', () => {
       createElement(View, { testID: 'icon', ...props }),
   };
 });
+
+// expo-sqlite is native, so the key value store becomes an in memory Map (spec 0006).
+// Tests that render through the root layout read and seed it; it is cleared before each test.
+jest.mock('expo-sqlite/kv-store', () => {
+  const store = new Map<string, string>();
+  return {
+    __esModule: true,
+    default: {
+      getItemSync: (key: string) => store.get(key) ?? null,
+      setItemSync: (key: string, value: string) => {
+        store.set(key, value);
+      },
+      clearSync: () => {
+        store.clear();
+        return true;
+      },
+    },
+  };
+});

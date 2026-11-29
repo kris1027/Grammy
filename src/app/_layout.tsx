@@ -1,6 +1,7 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { ProgressProvider } from '@/features/progress';
 import { fonts } from '@/ui/fonts';
 import { useTheme } from '@/ui/use-theme';
 
@@ -9,35 +10,37 @@ export default function RootLayout() {
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
 
   return (
-    <ThemeProvider
-      value={{
-        ...base,
-        colors: {
-          ...base.colors,
-          primary: colors.accentText,
-          background: colors.paper,
-          card: colors.paper,
-          text: colors.ink,
-          border: colors.outline,
-          notification: colors.accent,
-        },
-      }}
-    >
-      <Stack
-        screenOptions={{
-          headerShown: true,
-          headerStyle: { backgroundColor: colors.paper },
-          headerShadowVisible: false,
-          headerTintColor: colors.accentText,
-          headerTitleStyle: { fontFamily: fonts.hand, color: colors.ink },
-          headerBackTitle: 'Wstecz',
-          headerBackButtonDisplayMode: 'default',
+    <ProgressProvider>
+      <ThemeProvider
+        value={{
+          ...base,
+          colors: {
+            ...base.colors,
+            primary: colors.accentText,
+            background: colors.paper,
+            card: colors.paper,
+            text: colors.ink,
+            border: colors.outline,
+            notification: colors.accent,
+          },
         }}
       >
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="lesson/[id]" options={{ title: '' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+        <Stack
+          screenOptions={{
+            headerShown: true,
+            headerStyle: { backgroundColor: colors.paper },
+            headerShadowVisible: false,
+            headerTintColor: colors.accentText,
+            headerTitleStyle: { fontFamily: fonts.hand, color: colors.ink },
+            headerBackTitle: 'Wstecz',
+            headerBackButtonDisplayMode: 'default',
+          }}
+        >
+          <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen name="lesson/[id]" options={{ title: '' }} />
+        </Stack>
+        <StatusBar style="auto" />
+      </ThemeProvider>
+    </ProgressProvider>
   );
 }

@@ -10,6 +10,7 @@ const TENSES_CATEGORY = 'tenses';
 
 export type OtherTopicsProps = {
   readonly onOpenTopic: (id: TopicId) => void;
+  readonly isLearned: (id: TopicId) => boolean;
 };
 
 const themed = createThemedStyles(({ spacing }) =>
@@ -20,7 +21,7 @@ const themed = createThemedStyles(({ spacing }) =>
 );
 
 /** Lessons outside the tense map, grouped by category. Renders nothing when there are none. */
-export function OtherTopics({ onOpenTopic }: OtherTopicsProps) {
+export function OtherTopics({ onOpenTopic, isLearned }: OtherTopicsProps) {
   const styles = useThemedStyles(themed);
   const groups = listCategories()
     .filter((category) => category.id !== TENSES_CATEGORY)
@@ -40,6 +41,7 @@ export function OtherTopics({ onOpenTopic }: OtherTopicsProps) {
               key={topic.id}
               topicId={topic.id}
               variant="plain"
+              learned={isLearned(topic.id)}
               onPress={() => onOpenTopic(topic.id)}
             />
           ))}
