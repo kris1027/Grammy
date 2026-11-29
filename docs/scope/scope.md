@@ -133,6 +133,7 @@ Mark lessons as learned and return to where you stopped.
   - [x] Marks on every topic card and the tense count on home (AC-2, AC-3, AC-10)
   - [x] Resume: last lesson saved on open and the `Kontynuuj` card (AC-4, AC-5)
   - [x] Failure paths, import boundary and full screen tests (AC-7, AC-8, AC-9)
+  - [x] Next lesson: `Następna lekcja` when the last lesson is learned, nothing when all are (AC-5, AC-11)
   - [ ] On the iPhone: restart, install over, backup check, light, dark, large text, VoiceOver, then your copy check (AC-6, AC-10, AC-11)
 - [ ] Verify it: `/check verify learned marks and resume`
 
