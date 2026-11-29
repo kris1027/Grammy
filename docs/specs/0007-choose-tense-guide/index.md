@@ -1,7 +1,7 @@
 # 0007. How to choose a tense: a two question picker plus a guide lesson
 
 **Date**: 2026-11-29
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 
