@@ -41,8 +41,8 @@ test('has the 6 sections in order', () => {
   ]);
 });
 
-test('starts as a draft until you check it (covers: AC-12)', () => {
-  expect(lesson.review).toBe('draft');
+test('is checked after your grammar pass (covers: AC-12)', () => {
+  expect(lesson.review).toBe('checked');
 });
 
 test('`Wszystkie 12 czasów` links every tense, in grid order', () => {

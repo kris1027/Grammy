@@ -159,7 +159,7 @@ A quick guide based on two questions: when does it happen, and how do you see th
   - [x] Result example, learned mark, scroll and delayed announcement (AC-3, AC-5, AC-10)
   - [x] Full picker copy and accessibility: hints, view answers, radio roles and checked state (AC-2, AC-4, AC-9, AC-10, AC-11)
   - [x] Guide lesson `choosing-a-tense` in the new `Wybór czasu` category, the `Jak to działa?` link, updated tests (AC-6, AC-7, AC-8, AC-10)
-- [ ] Verify it: `/check verify how to choose a tense`, including a grammar check of the guide lesson and picker copy with the spec 0004 *Grammar checklist*, then `review: 'checked'` (AC-11, AC-12)
+- [x] Verify it: `/check verify how to choose a tense`, including a grammar check of the guide lesson and picker copy with the spec 0004 *Grammar checklist*, then `review: 'checked'` (AC-11, AC-12)
 
 ### 11. Common pairs compared · needs a decision
 Side by side explanations of forms that are easy to mix up: Present Simple and Present Continuous, Present Perfect and Past Simple, will and be going to.

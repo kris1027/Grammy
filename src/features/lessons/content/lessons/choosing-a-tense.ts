@@ -7,7 +7,7 @@ import type { TopicId } from '../catalog';
 // picker (TENSE_TIME_LABELS and VIEW_CHOICES); a test in __tests__/tense-picker checks it.
 
 export const choosingATense: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   sections: [
     {
       title: 'Dwa pytania',
