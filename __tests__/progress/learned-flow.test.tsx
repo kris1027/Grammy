@@ -56,7 +56,7 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-test('mark a lesson, go home: tile, Kontynuuj card, count and storage agree (covers: AC-1, AC-2, AC-3, AC-4, AC-5, AC-6)', async () => {
+test('mark a lesson, go home: tile, next lesson card, count and storage agree (covers: AC-1, AC-2, AC-3, AC-4, AC-5, AC-6)', async () => {
   await open('/');
   expect(screen.getByRole('heading', { name: 'Zacznij tutaj' })).toBeOnTheScreen();
   expect(screen.getByText('Nauczone: 0 z 4 gotowych lekcji')).toBeOnTheScreen();
@@ -81,16 +81,17 @@ test('mark a lesson, go home: tile, Kontynuuj card, count and storage agree (cov
 
   expect(screen).toHavePathname('/');
   expect(screen.queryByRole('heading', { name: 'Zacznij tutaj' })).toBeNull();
-  expect(screen.getByRole('heading', { name: 'Kontynuuj' })).toBeOnTheScreen();
+  expect(screen.queryByRole('heading', { name: 'Kontynuuj' })).toBeNull();
+  expect(screen.getByRole('heading', { name: 'Następna lekcja' })).toBeOnTheScreen();
   expect(
-    screen.getByRole('link', { name: 'Kontynuuj lekcję: Present Simple, nauczone' }),
+    screen.getByRole('link', { name: 'Następna lekcja: Present Continuous' }),
   ).toBeOnTheScreen();
   expect(
     screen.getByRole('link', { name: 'Present Simple, czas teraźniejszy prosty, nauczone' }),
   ).toBeOnTheScreen();
   expect(screen.getByText('Nauczone: 1 z 4 gotowych lekcji')).toBeOnTheScreen();
-  // One mark on the tile and one on the Kontynuuj card.
-  expect(screen.getAllByTestId('learned-mark')).toHaveLength(2);
+  // Only the tile: the next lesson card is never learned.
+  expect(screen.getAllByTestId('learned-mark')).toHaveLength(1);
 });
 
 test('the button sits after the last section and before Zobacz też (covers: AC-1)', async () => {
@@ -141,6 +142,82 @@ test('after a restart the marks and Kontynuuj are there on the first render (cov
 
   expect(screen).toHavePathname('/lesson/future-simple');
   expect(screen.getByRole('heading', { name: 'Future Simple' })).toBeOnTheScreen();
+});
+
+test('a learned last lesson offers the next unlearned written one, skipping learned and unwritten (covers: AC-5)', async () => {
+  seed({
+    version: 1,
+    learned: [
+      { topicId: 'present-simple', learnedAt: AT },
+      { topicId: 'present-continuous', learnedAt: AT },
+    ],
+    lastTopicId: 'present-continuous',
+  });
+  await open('/');
+
+  expect(screen.getByRole('heading', { name: 'Następna lekcja' })).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('link', { name: 'Następna lekcja: Past Simple' }));
+
+  expect(screen).toHavePathname('/lesson/past-simple');
+  expect(saved()).toMatchObject({ lastTopicId: 'past-simple' });
+
+  await back();
+  expect(screen.getByRole('link', { name: 'Kontynuuj lekcję: Past Simple' })).toBeOnTheScreen();
+});
+
+test('from the last written lesson the next one wraps to the start (covers: AC-5)', async () => {
+  seed({
+    version: 1,
+    learned: [
+      { topicId: 'articles', learnedAt: AT },
+      { topicId: 'present-simple', learnedAt: AT },
+    ],
+    lastTopicId: 'articles',
+  });
+  await open('/');
+
+  expect(
+    screen.getByRole('link', { name: 'Następna lekcja: Present Continuous' }),
+  ).toBeOnTheScreen();
+});
+
+test('with every written lesson learned there is no start block (covers: AC-5)', async () => {
+  seed({
+    version: 1,
+    learned: [
+      'present-simple',
+      'present-continuous',
+      'past-simple',
+      'future-simple',
+      'articles',
+    ].map((topicId) => ({ topicId, learnedAt: AT })),
+    lastTopicId: 'future-simple',
+  });
+  await open('/');
+
+  const order = outline();
+  expect(order.slice(0, 1)).toEqual(['Gramatyka angielska']);
+  for (const name of ['Zacznij tutaj', 'Kontynuuj', 'Następna lekcja']) {
+    expect(screen.queryByRole('heading', { name })).toBeNull();
+  }
+  expect(screen.getByText('Nauczone: 4 z 4 gotowych lekcji')).toBeOnTheScreen();
+});
+
+test('unmarking the last lesson brings Kontynuuj back at once (covers: AC-5)', async () => {
+  seed({
+    version: 1,
+    learned: [{ topicId: 'past-simple', learnedAt: AT }],
+    lastTopicId: 'past-simple',
+  });
+  await open('/');
+  expect(screen.getByRole('link', { name: 'Następna lekcja: Future Simple' })).toBeOnTheScreen();
+
+  await fireEvent.press(screen.getByRole('link', { name: /^Past Simple, .*, nauczone$/ }));
+  await fireEvent.press(learnedButton());
+  await back();
+
+  expect(screen.queryByRole('heading', { name: 'Następna lekcja' })).toBeNull();
+  expect(screen.getByRole('link', { name: 'Kontynuuj lekcję: Past Simple' })).toBeOnTheScreen();
 });
 
 test('a broken saved value starts fresh (covers: AC-5, AC-7)', async () => {

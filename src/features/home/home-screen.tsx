@@ -13,10 +13,12 @@ import {
   CONTINUE_HEADING,
   HOME_TITLE,
   INTRO,
+  NEXT_CARD_LABEL_PREFIX,
+  NEXT_HEADING,
   START_CARD_LABEL_PREFIX,
   START_HEADING,
-  START_TOPIC_ID,
 } from './home-copy';
+import { startBlockFor, writtenTopicOrder } from './start-block';
 import { OtherTopics } from './views/other-topics';
 import { TenseMap } from './views/tense-map';
 
@@ -29,33 +31,26 @@ const themed = createThemedStyles(({ spacing }) =>
   }),
 );
 
-type StartBlock = {
-  readonly id: TopicId;
-  readonly heading: string;
-  readonly label: string;
-};
-
-/** `Kontynuuj` for a valid last lesson, else the first launch `Zacznij tutaj` card. */
-const startBlockFor = (lastTopicId: TopicId | undefined): StartBlock | undefined => {
-  const last = lastTopicId === undefined ? undefined : getTopic(lastTopicId);
-  if (last !== undefined) {
-    return {
-      id: last.id,
-      heading: CONTINUE_HEADING,
-      label: `${CONTINUE_CARD_LABEL_PREFIX}${last.title}`,
-    };
-  }
-  const start = getTopic(START_TOPIC_ID);
-  return start === undefined
-    ? undefined
-    : { id: start.id, heading: START_HEADING, label: `${START_CARD_LABEL_PREFIX}${start.title}` };
-};
+const START_COPY = {
+  start: { heading: START_HEADING, labelPrefix: START_CARD_LABEL_PREFIX },
+  continue: { heading: CONTINUE_HEADING, labelPrefix: CONTINUE_CARD_LABEL_PREFIX },
+  next: { heading: NEXT_HEADING, labelPrefix: NEXT_CARD_LABEL_PREFIX },
+} as const;
 
 /** The front door: title, start card, intro, the tense map and other topics (spec 0005). */
 export function HomeScreen() {
   const styles = useThemedStyles(themed);
   const { lastTopicId, isLearned } = useProgress();
-  const start = startBlockFor(lastTopicId);
+  const block = startBlockFor({ order: writtenTopicOrder(), lastTopicId, isLearned });
+  const topic = block.kind === 'none' ? undefined : getTopic(block.id);
+  const start =
+    block.kind === 'none' || topic === undefined
+      ? undefined
+      : {
+          id: topic.id,
+          heading: START_COPY[block.kind].heading,
+          label: `${START_COPY[block.kind].labelPrefix}${topic.title}`,
+        };
 
   return (
     <Screen>
