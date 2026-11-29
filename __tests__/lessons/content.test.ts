@@ -47,8 +47,22 @@ test('the two sample lessons use all 7 block types, a link and a related entry (
   expect(samples.some(([, lesson]) => (lesson.related ?? []).length > 0)).toBe(true);
 });
 
-test('the four tense lessons are checked; only Articles is a draft (covers: AC-12)', () => {
-  expect(listDraftLessons().map((t) => t.id)).toEqual(['articles']);
+// Feature 9 lessons start as drafts; you flip each to 'checked' after reading it.
+const REMAINING_TENSE_IDS = [
+  'present-perfect',
+  'present-perfect-continuous',
+  'past-continuous',
+  'past-perfect',
+  'past-perfect-continuous',
+  'future-continuous',
+  'future-perfect',
+  'future-perfect-continuous',
+] as const;
+
+test('the four starter tense lessons are checked; drafts are only feature 9 lessons or Articles (covers: AC-12)', () => {
+  const drafts = listDraftLessons().map((t) => t.id);
+  expect(drafts).not.toContain('present-simple');
+  drafts.forEach((id) => expect([...REMAINING_TENSE_IDS, 'articles']).toContain(id));
 });
 
 const PRESENT_SIMPLE_SECTIONS = [
@@ -101,6 +115,96 @@ const STARTER_LESSONS = [
     related: ['present-continuous', 'future-continuous'],
   },
 ] as const;
+
+// Feature 9: the remaining eight tenses follow the same template. Section 3 holds that
+// tense's form rules, so its title differs per lesson.
+const REMAINING_LESSONS = [
+  {
+    id: 'present-perfect',
+    third: 'Trzecia forma czasownika',
+    last: 'Present Perfect czy Past Simple?',
+    related: ['past-simple', 'present-perfect-continuous'],
+  },
+  {
+    id: 'present-perfect-continuous',
+    third: 'Formy skrócone i pisownia -ing',
+    last: 'Present Perfect Continuous czy Present Perfect?',
+    related: ['present-perfect', 'present-continuous'],
+  },
+  {
+    id: 'past-continuous',
+    third: 'Pisownia -ing i czasowniki stanu',
+    last: 'Past Continuous czy Past Simple?',
+    related: ['past-simple', 'present-continuous'],
+  },
+  {
+    id: 'past-perfect',
+    third: "Trzecia forma i skrót 'd",
+    last: 'Past Perfect czy Past Simple?',
+    related: ['past-simple', 'past-perfect-continuous'],
+  },
+  {
+    id: 'past-perfect-continuous',
+    third: "Skrót 'd i czasowniki stanu",
+    last: 'Past Perfect Continuous czy Past Perfect?',
+    related: ['past-perfect', 'present-perfect-continuous'],
+  },
+  {
+    id: 'future-continuous',
+    third: "Formy skrócone 'll be i won't be",
+    last: 'Future Continuous czy Future Simple?',
+    related: ['future-simple', 'future-perfect'],
+  },
+  {
+    id: 'future-perfect',
+    third: "Trzecia forma i skrót 'll have",
+    last: 'Future Perfect czy Future Continuous?',
+    related: ['future-continuous', 'future-perfect-continuous'],
+  },
+  {
+    id: 'future-perfect-continuous',
+    third: 'Formy skrócone i czasowniki stanu',
+    last: 'Future Perfect Continuous czy Future Perfect?',
+    related: ['future-perfect', 'present-perfect-continuous'],
+  },
+] as const;
+
+describe.each(REMAINING_LESSONS)('remaining tense lesson $id', ({ id, third, last, related }) => {
+  const found = getLesson(id);
+  if (found.kind !== 'ok') throw new Error(`${id} is not written`);
+  const { lesson } = found;
+
+  test('follows the 8 section template in order', () => {
+    expect(lesson.sections.map((section) => section.title)).toEqual([
+      'Kiedy używamy',
+      'Budowa',
+      third,
+      'Przeczenia',
+      'Pytania i krótkie odpowiedzi',
+      'Słowa sygnałowe',
+      'Typowe błędy',
+      last,
+    ]);
+    expect(lesson.related).toEqual(related);
+  });
+
+  test('Typowe błędy has at least 4 mistakes', () => {
+    const mistakes = lesson.sections
+      .find((section) => section.title === 'Typowe błędy')
+      ?.blocks.filter((block) => block.type === 'mistake');
+    expect(mistakes?.length).toBeGreaterThanOrEqual(4);
+  });
+
+  test('the last section links to the tense it compares with', () => {
+    const lastSection = lesson.sections.at(-1);
+    const links = (lastSection?.blocks ?? []).flatMap((block) =>
+      block.type === 'tip' || block.type === 'text'
+        ? parseInline(block.text).filter((span) => span.kind === 'link')
+        : [],
+    );
+    expect(links.length).toBeGreaterThan(0);
+  });
+});
 
 describe.each(STARTER_LESSONS)('starter lesson $id', ({ id, third, last, related }) => {
   const found = getLesson(id);

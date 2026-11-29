@@ -170,7 +170,7 @@ export const pastSimple: Lesson<TopicId> = {
           type: 'examples',
           items: [
             { en: "I didn't see him yesterday.", pl: 'Nie widziałem go wczoraj.' },
-            { en: "She didn't like the film.", pl: 'Jej nie podobał się ten film.' },
+            { en: "She didn't like the film.", pl: 'Nie podobał jej się ten film.' },
             { en: "We didn't go out last night.", pl: 'Wczoraj wieczorem nie wychodziliśmy.' },
             { en: "It wasn't cold.", pl: 'Nie było zimno.' },
           ],

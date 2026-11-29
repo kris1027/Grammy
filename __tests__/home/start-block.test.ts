@@ -8,6 +8,12 @@ import {
   type TopicId,
 } from '@/features/lessons';
 
+// All 12 tenses are written now; this file tests unwritten tenses, so it keeps the
+// starter lesson set (feature 7).
+jest.mock('@/features/lessons/views/queries', () =>
+  jest.requireActual('../../test-fixtures/starter-lessons'),
+);
+
 // A made up order: START_TOPIC_ID first, then other real ids (startBlockFor only compares ids).
 const ORDER: readonly TopicId[] = [START_TOPIC_ID, 'present-continuous', 'past-simple', 'articles'];
 

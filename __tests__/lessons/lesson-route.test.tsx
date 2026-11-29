@@ -21,15 +21,16 @@ jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
 }));
 
 // The lessons door and the views read the queries from this module, so mocking it here
-// lets one test pretend the lesson has been checked.
+// lets one test pretend the lesson has been checked. It starts from the starter lesson
+// set (feature 7), because these tests also open unwritten tenses.
 jest.mock('@/features/lessons/views/queries', () => {
-  const actual = jest.requireActual('@/features/lessons/views/queries');
+  const actual = jest.requireActual('../../test-fixtures/starter-lessons');
   return { ...actual, getLesson: jest.fn(actual.getLesson) };
 });
 
 const mockGetLesson = jest.mocked(getLesson);
-const realGetLesson = jest.requireActual<typeof import('@/features/lessons/views/queries')>(
-  '@/features/lessons/views/queries',
+const realGetLesson = jest.requireActual<typeof import('../../test-fixtures/starter-lessons')>(
+  '../../test-fixtures/starter-lessons',
 ).getLesson;
 
 const SECTION_LABELS = [
