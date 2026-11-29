@@ -28,6 +28,7 @@ export {
   getLesson,
   getTenseGrid,
   listDraftLessons,
+  getLessonExample,
 } from './views/queries';
 
 // Views that render lesson content with the shared parts from src/ui (spec 0003).
@@ -41,3 +42,4 @@ export type { TopicCardProps } from './views/topic-card';
 // The one screen for every topic; progress wraps it for the route (spec 0006).
 export { LessonScreen } from './screens/lesson-screen';
 export type { LessonScreenProps } from './screens/lesson-screen';
+export { openTopic } from './screens/open-topic';

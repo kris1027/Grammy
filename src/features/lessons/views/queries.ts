@@ -6,5 +6,12 @@ import { categories, topics } from '../content/catalog';
 import { lessonsById } from '../content/lessons';
 import { createQueries } from '../model/catalog-queries';
 
-export const { listCategories, listTopics, getTopic, getLesson, getTenseGrid, listDraftLessons } =
-  createQueries(categories, topics, lessonsById);
+export const {
+  listCategories,
+  listTopics,
+  getTopic,
+  getLesson,
+  getTenseGrid,
+  listDraftLessons,
+  getLessonExample,
+} = createQueries(categories, topics, lessonsById);

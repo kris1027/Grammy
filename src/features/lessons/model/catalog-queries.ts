@@ -2,6 +2,7 @@ import {
   TENSE_ASPECTS,
   TENSE_TIMES,
   type Category,
+  type Example,
   type Lesson,
   type LessonLookup,
   type LessonsById,
@@ -19,6 +20,8 @@ export type CatalogQueries<Id extends string = string> = {
   readonly getLesson: (id: unknown) => LessonLookup<Id>;
   readonly getTenseGrid: () => TenseGrid<Id>;
   readonly listDraftLessons: () => readonly Topic<Id>[];
+  /** The first item of the first `examples` block in the first section, if there is one. */
+  readonly getLessonExample: (id: unknown) => Example | undefined;
 };
 
 /**
@@ -68,6 +71,13 @@ export const createQueries = <Id extends string>(
       ]),
     ) as TenseGrid<Id>;
 
+  const getLessonExample = (id: unknown): Example | undefined => {
+    const lookup = getLesson(id);
+    if (lookup.kind !== 'ok') return undefined;
+    const block = lookup.lesson.sections[0]?.blocks.find((b) => b.type === 'examples');
+    return block?.type === 'examples' ? block.items[0] : undefined;
+  };
+
   return {
     listCategories: () => categories,
     listTopics: (categoryId) =>
@@ -77,5 +87,6 @@ export const createQueries = <Id extends string>(
     getTenseGrid,
     listDraftLessons: () =>
       topics.filter((topic) => lessonByTopicId.get(topic.id)?.review === 'draft'),
+    getLessonExample,
   };
 };

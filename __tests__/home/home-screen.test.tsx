@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useColorScheme, useWindowDimensions } from 'react-native';
 
 import HomeScreen from '@/app/index';
-import { INTRO, START_CARD_LABEL_PREFIX } from '@/features/home/home-copy';
+import { GUIDE_CARD_LABEL, INTRO, START_CARD_LABEL_PREFIX } from '@/features/home/home-copy';
 import {
   getTenseGrid,
   getTopic,
@@ -62,7 +62,10 @@ const tileLabels = () =>
   screen
     .getAllByRole('link')
     .map((node) => String(node.props.accessibilityLabel))
-    .filter((label) => label !== START_LABEL && !label.startsWith('Przedimki'));
+    .filter(
+      (label) =>
+        label !== START_LABEL && label !== GUIDE_CARD_LABEL && !label.startsWith('Przedimki'),
+    );
 
 const headings = () => screen.getAllByRole('heading').map((node) => String(node.props.children));
 
@@ -103,6 +106,25 @@ test('stacks title, start block, intro, map and other topics in order (covers: A
   expect(screen.getByRole('heading', { name: 'Gramatyka angielska' }).props.children).toBe(
     'Gramatyka angielska',
   );
+});
+
+test('the guide card sits between the intro and the map and opens the picker (spec 0007, covers: AC-1)', async () => {
+  await render(<HomeScreen />);
+
+  const links = screen.getAllByRole('link').map((node) => String(node.props.accessibilityLabel));
+  expect(links.indexOf(GUIDE_CARD_LABEL)).toBe(links.indexOf(START_LABEL) + 1);
+
+  const card = screen.getByRole('link', { name: GUIDE_CARD_LABEL });
+  expect(within(card).getByText('Nie wiesz, który czas wybrać?')).toBeTruthy();
+  expect(within(card).getByText('Odpowiedz na dwa pytania.')).toBeTruthy();
+  const bubble = screen.getByLabelText(plainText(INTRO));
+  const map = screen.getByRole('heading', { name: 'Mapa czasów' });
+  const all = screen.container.queryAll(() => true);
+  expect(all.indexOf(bubble)).toBeLessThan(all.indexOf(card));
+  expect(all.indexOf(card)).toBeLessThan(all.indexOf(map));
+
+  await fireEvent.press(card);
+  expect(mockPush).toHaveBeenCalledWith('/choose-tense');
 });
 
 test('the start card shows the summary and opens Present Simple (covers: AC-2)', async () => {

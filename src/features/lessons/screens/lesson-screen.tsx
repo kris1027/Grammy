@@ -1,4 +1,4 @@
-import { Link, Stack, router, useLocalSearchParams } from 'expo-router';
+import { Link, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   StyleSheet,
@@ -22,6 +22,7 @@ import { SectionView } from '../views/block-view';
 import { getLesson } from '../views/queries';
 import { TopicCard } from '../views/topic-card';
 import { isHeaderTitleVisible } from './header-title';
+import { openTopic } from './open-topic';
 
 export const DRAFT_CHIP = 'Wersja robocza';
 export const NOT_WRITTEN_TEXT = 'Ta lekcja jeszcze nie powstała.';
@@ -40,8 +41,6 @@ const themed = createThemedStyles(({ spacing }) =>
     cards: { gap: spacing.md },
   }),
 );
-
-const openTopic = (id: TopicId) => router.push({ pathname: '/lesson/[id]', params: { id } });
 
 const notLearned = () => false;
 

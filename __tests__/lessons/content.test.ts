@@ -59,10 +59,12 @@ const REMAINING_TENSE_IDS = [
   'future-perfect-continuous',
 ] as const;
 
-test('the four starter tense lessons are checked; drafts are only feature 9 lessons or Articles (covers: AC-12)', () => {
+test('the four starter tense lessons are checked; drafts are only feature 9 lessons, the guide or Articles (covers: AC-12)', () => {
   const drafts = listDraftLessons().map((t) => t.id);
   expect(drafts).not.toContain('present-simple');
-  drafts.forEach((id) => expect([...REMAINING_TENSE_IDS, 'articles']).toContain(id));
+  drafts.forEach((id) =>
+    expect([...REMAINING_TENSE_IDS, 'choosing-a-tense', 'articles']).toContain(id),
+  );
 });
 
 const PRESENT_SIMPLE_SECTIONS = [

@@ -19,6 +19,7 @@ import {
   START_HEADING,
 } from './home-copy';
 import { startBlockFor, writtenTopicOrder } from './start-block';
+import { GuideCard } from './views/guide-card';
 import { OtherTopics } from './views/other-topics';
 import { TenseMap } from './views/tense-map';
 
@@ -72,6 +73,7 @@ export function HomeScreen() {
         <SpeechBubble icon="map" accessibilityText={plainText(INTRO)}>
           <InlineText text={INTRO} />
         </SpeechBubble>
+        <GuideCard onPress={() => router.push('/choose-tense')} />
         <TenseMap onOpenTopic={openTopic} isLearned={isLearned} />
         <OtherTopics onOpenTopic={openTopic} isLearned={isLearned} />
       </View>
