@@ -221,7 +221,7 @@ export const futureContinuous: Lesson<TopicId> = {
           type: 'mistake',
           wrong: 'At eight I will work.',
           right: 'At eight I will be working.',
-          note: 'O ósmej czynność będzie w trakcie, więc potrzebny jest will be + -ing.',
+          note: 'Jeśli o ósmej praca będzie już w trakcie, potrzebny jest will be + -ing. At eight I will work znaczy raczej, że dopiero zaczniesz o ósmej.',
         },
         {
           type: 'mistake',

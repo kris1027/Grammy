@@ -20,7 +20,7 @@ export const futurePerfect: Lesson<TopicId> = {
           items: [
             '**Coś skończone do danego momentu** w przyszłości (by Friday, by 2030).',
             '**Ile czegoś będzie** do danego momentu (lat, stron, kilometrów).',
-            '**Przypuszczenie**, że coś już się stanie przed danym momentem (rzadziej).',
+            '**Przypuszczenie**, że coś pewnie już się stało albo stanie się przed danym momentem (rzadziej).',
           ],
         },
         {
@@ -69,7 +69,7 @@ export const futurePerfect: Lesson<TopicId> = {
         {
           type: 'examples',
           items: [
-            { en: 'By ten the film will have started.', pl: 'Do dziesiątej film już się zacznie.' },
+            { en: 'By ten the film will have started.', pl: 'O dziesiątej film będzie już trwał.' },
             {
               en: 'She will have read the book by Monday.',
               pl: 'Do poniedziałku przeczyta tę książkę.',

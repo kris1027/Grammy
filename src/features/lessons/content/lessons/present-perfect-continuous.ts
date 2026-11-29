@@ -111,7 +111,10 @@ export const presentPerfectContinuous: Lesson<TopicId> = {
           rows: [
             ['większość czasowników: + **-ing**', 'work → working'],
             ['-e na końcu: usuwamy e', 'live → living'],
-            ['jedna samogłoska + jedna spółgłoska: **podwajamy**', 'run → running'],
+            [
+              'krótki czasownik, jedna samogłoska + jedna spółgłoska: **podwajamy** spółgłoskę',
+              'run → running, sit → sitting (ale visit → visiting)',
+            ],
           ],
         },
         {
@@ -149,7 +152,7 @@ export const presentPerfectContinuous: Lesson<TopicId> = {
             { en: "She hasn't been feeling well lately.", pl: 'Ona ostatnio źle się czuje.' },
             {
               en: "We haven't been waiting long.",
-              pl: 'Nie czekamy długo.',
+              pl: 'Czekamy dopiero chwilę.',
             },
           ],
         },

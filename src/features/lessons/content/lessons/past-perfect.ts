@@ -38,7 +38,7 @@ export const pastPerfect: Lesson<TopicId> = {
             },
             {
               en: 'By 2010 they had moved to Wrocław.',
-              pl: 'Do 2010 roku przeprowadzili się do Wrocławia.',
+              pl: 'Do 2010 roku przeprowadzili się już do Wrocławia.',
               note: 'Zakończone przed danym momentem.',
             },
           ],
@@ -146,9 +146,9 @@ export const pastPerfect: Lesson<TopicId> = {
         },
         {
           type: 'mistake',
-          wrong: "He hadn't went there before.",
-          right: "He hadn't been there before.",
-          note: 'Po hadn’t stoi trzecia forma. O byciu gdzieś mówimy ==been==.',
+          wrong: "He hadn't saw the film before.",
+          right: "He hadn't seen the film before.",
+          note: 'Po hadn’t stoi trzecia forma: ==seen==, nie saw.',
         },
       ],
     },
@@ -275,7 +275,7 @@ export const pastPerfect: Lesson<TopicId> = {
         },
         {
           type: 'tip',
-          text: 'Gdy kolejność jest jasna dzięki before albo after, wolno użyć samego Past Simple: I ate before I left. Więcej w lekcji [[past-simple]].',
+          text: 'Gdy kolejność jest jasna dzięki before albo after, w mowie wolno użyć samego Past Simple: I ate before I left. W teście i w piśmie bezpieczniej wybrać Past Perfect. Więcej w lekcji [[past-simple]].',
         },
       ],
     },

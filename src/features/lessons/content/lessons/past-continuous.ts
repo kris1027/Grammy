@@ -102,8 +102,8 @@ export const pastContinuous: Lesson<TopicId> = {
             ['-e na końcu: usuwamy e', 'make → making, write → writing'],
             ['-ie na końcu: ie → **-ying**', 'lie → lying, die → dying'],
             [
-              'jedna samogłoska + jedna spółgłoska: **podwajamy**',
-              'swim → swimming, sit → sitting',
+              'krótki czasownik, jedna samogłoska + jedna spółgłoska: **podwajamy** spółgłoskę',
+              'swim → swimming, sit → sitting (ale visit → visiting)',
             ],
           ],
         },
@@ -238,7 +238,7 @@ export const pastContinuous: Lesson<TopicId> = {
           type: 'mistake',
           wrong: 'When I arrived, they had dinner.',
           right: 'When I arrived, they were having dinner.',
-          note: 'Kolacja trwała w chwili, gdy przyszedłem, więc to Past Continuous.',
+          note: 'Jeśli kolacja trwała, gdy przyszedłem, potrzebny jest Past Continuous. They had dinner znaczyłoby, że zjedli ją dopiero po moim przyjściu.',
         },
         {
           type: 'mistake',

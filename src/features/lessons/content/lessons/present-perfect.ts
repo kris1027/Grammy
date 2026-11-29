@@ -256,7 +256,7 @@ export const presentPerfect: Lesson<TopicId> = {
           type: 'mistake',
           wrong: 'Did you ever eat sushi?',
           right: 'Have you ever eaten sushi?',
-          note: 'Pytając o doświadczenie w całym życiu, używamy Present Perfect.',
+          note: 'W brytyjskim angielskim i w podręcznikach o doświadczenie w całym życiu pytamy w Present Perfect. Did you ever… usłyszysz w USA, ale ==Have you ever…== jest zawsze poprawne.',
         },
       ],
     },
