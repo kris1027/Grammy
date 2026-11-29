@@ -6,7 +6,7 @@ A personal, offline iPhone app (in Polish) for learning English grammar. One lea
 
 - **Language / Runtime**: TypeScript (`strict`, `noUncheckedIndexedAccess`), Node 24.3+ (24 line)
 - **Framework**: Expo SDK 58, React Native 0.88, React 19, Expo Router (typed routes), React Compiler on
-- **Key dependencies**: `expo-router`, `react-native-safe-area-context`, `expo-sqlite/kv-store` (progress, when feature 8 lands), `jest-expo` + React Native Testing Library
+- **Key dependencies**: `expo-router`, `react-native-safe-area-context`, `expo-sqlite/kv-store` (progress, feature 8), `jest-expo` + React Native Testing Library
 - **Package manager**: pnpm 12 with `nodeLinker: hoisted` (keep it, and keep the delay on brand new releases)
 - **Platform**: iPhone only, portrait, light and dark (`userInterfaceStyle: automatic`). `ios/` is generated (never edit by hand, never commit)
 - Full decision: [docs/specs/0001-expo-offline-iphone-stack/index.md](docs/specs/0001-expo-offline-iphone-stack/index.md)
@@ -52,7 +52,7 @@ Chosen here, installed by `/develop tooling`:
 - Lint and format: ESLint 9 via `expo lint` (`eslint-config-expo`, flat config in `eslint.config.js`) plus Prettier (`.prettierrc.json`; Markdown is skipped). ESLint enforces named exports outside `src/app`. Stay on ESLint 9 until the import and react plugins support 10.
 - Before commit: `simple-git-hooks` plus `lint-staged` lint and format staged files, then run `pnpm typecheck`. `pnpm install` sets up the hook through `prepare`; if the hook goes missing, run `pnpm prepare`.
 - CI: `.github/workflows/ci.yml` runs lint, format check, typecheck and tests on pull requests and pushes to `main`.
-- Jest: `jest.setup.ts` mocks `expo-symbols` as a plain `View` (testID `icon`, keeps `name` and `tintColor`), so tests can check which icon shows.
+- Jest: `jest.setup.ts` mocks `expo-symbols` as a plain `View` (testID `icon`, keeps `name` and `tintColor`), so tests can check which icon shows. It also mocks `expo-sqlite/kv-store` as an in memory `Map`, which `jest.after-env.ts` clears before each test.
 
 ## Git
 
@@ -79,5 +79,6 @@ Declined: `expo-font`, `expo-symbols` Agent Skills (covered by `expo-native-ui`)
 <!-- Nested AGENTS.md files are listed here as they are created -->
 - [src/features/lessons/AGENTS.md](src/features/lessons/AGENTS.md): lesson content model, catalog, how to add a lesson or topic
 - [src/features/home/AGENTS.md](src/features/home/AGENTS.md): the home screen, start card, tense map and `Inne tematy`, where its Polish copy lives
+- [src/features/progress/AGENTS.md](src/features/progress/AGENTS.md): learned marks and the last lesson, the saved shape and the one storage file
 
 _Drafted by /audit from the repo, worth a quick human pass. Edit freely: once a line stops matching this draft, later runs treat it as curated and will flag rather than overwrite it._

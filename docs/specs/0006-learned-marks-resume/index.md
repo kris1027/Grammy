@@ -1,7 +1,7 @@
 # 0006. Learned marks and resume: one saved progress value behind a provider
 
 **Date**: 2026-11-29
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 
