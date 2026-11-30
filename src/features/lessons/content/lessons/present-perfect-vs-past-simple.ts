@@ -4,10 +4,10 @@ import type { TopicId } from '../catalog';
 // A comparison lesson from spec 0008, in its 5 section template: `Najważniejsza różnica`,
 // `<A>: kiedy?`, `<B>: kiedy?`, `Pułapki`, `Słowa sygnałowe`. Table cells stay short (at
 // most 40 characters) so the tables fit a phone; __tests__/lessons/comparisons.test.ts
-// checks it. AI draft: you check it with the spec 0004 Grammar checklist (AC-15).
+// checks it. Polish checked with the spec 0004 Grammar checklist (AC-15).
 
 export const presentPerfectVsPastSimple: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['present-perfect', 'past-simple'],
   sections: [
     {

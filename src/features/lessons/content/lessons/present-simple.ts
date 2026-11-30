@@ -274,7 +274,7 @@ export const presentSimple: Lesson<TopicId> = {
         },
         {
           type: 'text',
-          text: 'Więcej przykładów i pułapek: [[present-simple-vs-continuous]].',
+          text: 'Więcej przykładów i pułapek: [[present-simple-vs-continuous]]',
         },
       ],
     },

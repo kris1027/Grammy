@@ -158,7 +158,7 @@ export const choosingATense: Lesson<TopicId> = {
           type: 'mistake',
           wrong: 'Yesterday I have seen him.',
           right: 'Yesterday I saw him.',
-          note: 'Zakończony czas w przeszłości (wczoraj, rok temu) oznacza Past Simple, nawet gdy po polsku mówisz „widziałem”. Porównanie: [[present-perfect-vs-past-simple]].',
+          note: 'Zakończony czas w przeszłości (wczoraj, rok temu) oznacza Past Simple, nawet gdy po polsku mówisz „widziałem”. Porównanie: [[present-perfect-vs-past-simple]]',
         },
         {
           type: 'mistake',
@@ -170,7 +170,7 @@ export const choosingATense: Lesson<TopicId> = {
           type: 'mistake',
           wrong: 'I am knowing him for years.',
           right: 'I have known him for years.',
-          note: 'Know to czasownik stanu, więc nie ma formy -ing. A „znam go od lat” to coś, co trwa aż do teraz, czyli Present Perfect. Porównanie: [[present-simple-vs-continuous]].',
+          note: 'Know to czasownik stanu, więc nie ma formy -ing. A „znam go od lat” to coś, co trwa aż do teraz, czyli Present Perfect. Porównanie: [[present-simple-vs-continuous]]',
         },
       ],
     },
@@ -204,7 +204,7 @@ export const choosingATense: Lesson<TopicId> = {
         },
         {
           type: 'tip',
-          text: "O planach często mówisz be going to (I'm going to visit Gran), a o ustaleniach Present Continuous (I'm meeting Tom tomorrow). Porównanie: [[will-vs-going-to]].",
+          text: "O planach często mówisz be going to (I'm going to visit Gran), a o ustaleniach Present Continuous (I'm meeting Tom tomorrow). Porównanie: [[will-vs-going-to]]",
         },
         {
           type: 'tip',

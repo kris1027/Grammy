@@ -5,11 +5,11 @@ import type { TopicId } from '../catalog';
 // `<A>: kiedy?`, `<B>: kiedy?`, `Pułapki`, `Słowa sygnałowe`. Table cells stay short (at
 // most 40 characters) so the tables fit a phone; __tests__/lessons/comparisons.test.ts
 // checks it. `going to: kiedy?` opens with the formula and ends with the Present
-// Continuous tip (AC-5, AC-9). AI draft: you check it with the spec 0004 Grammar
+// Continuous tip (AC-5, AC-9). Polish checked with the spec 0004 Grammar
 // checklist (AC-15).
 
 export const willVsGoingTo: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['future-simple', 'present-continuous'],
   sections: [
     {
@@ -83,7 +83,7 @@ export const willVsGoingTo: Lesson<TopicId> = {
         {
           type: 'list',
           items: [
-            '**Plany i zamiary**, o których zdecydowałeś przed chwilą mówienia.',
+            '**Plany i zamiary**, o których zdecydowałeś, zanim zacząłeś mówić.',
             '**Przewidywanie z tego, co widać** albo co wiesz teraz.',
           ],
         },
@@ -118,7 +118,7 @@ export const willVsGoingTo: Lesson<TopicId> = {
         },
         {
           type: 'tip',
-          text: 'Plany ustalone z kimś, na konkretny dzień albo godzinę, zwykle wyrażasz czasem [[present-continuous]]: ==I’m meeting Anna on Friday.==',
+          text: "Plany ustalone z kimś, na konkretny dzień albo godzinę, zwykle wyrażasz czasem [[present-continuous]]: ==I'm meeting Anna on Friday.==",
         },
       ],
     },

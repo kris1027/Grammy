@@ -4,10 +4,10 @@ import type { TopicId } from '../catalog';
 // A comparison lesson from spec 0008, in its 5 section template: `Najważniejsza różnica`,
 // `<A>: kiedy?`, `<B>: kiedy?`, `Pułapki`, `Słowa sygnałowe`. Table cells stay short (at
 // most 40 characters) so the tables fit a phone; __tests__/lessons/comparisons.test.ts
-// checks it. AI draft: you check it with the spec 0004 Grammar checklist (AC-15).
+// checks it. Polish checked with the spec 0004 Grammar checklist (AC-15).
 
 export const presentSimpleVsContinuous: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['present-simple', 'present-continuous'],
   sections: [
     {
@@ -128,7 +128,7 @@ export const presentSimpleVsContinuous: Lesson<TopicId> = {
           type: 'mistake',
           wrong: 'I am wanting a new phone.',
           right: 'I want a new phone.',
-          note: 'Want to czasownik stanu, więc nie ma formy -ing, nawet gdy chodzi o teraz.',
+          note: 'Want jest czasownikiem stanu, więc nie ma formy -ing, nawet gdy chodzi o teraz.',
         },
         {
           type: 'mistake',

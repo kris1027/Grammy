@@ -273,7 +273,7 @@ export const futureSimple: Lesson<TopicId> = {
         },
         {
           type: 'text',
-          text: 'Więcej przykładów i pułapek: [[will-vs-going-to]].',
+          text: 'Więcej przykładów i pułapek: [[will-vs-going-to]]',
         },
       ],
     },

@@ -195,7 +195,7 @@ test.each(TENSE_LINKS)(
   (tense, pair) => {
     const lesson = lessonOf(tense);
     const last = lesson.sections.at(-1)?.blocks.at(-1);
-    expect(last).toEqual({ type: 'text', text: `Więcej przykładów i pułapek: [[${pair}]].` });
+    expect(last).toEqual({ type: 'text', text: `Więcej przykładów i pułapek: [[${pair}]]` });
     expect(lesson.related?.at(-1)).toBe(pair);
   },
 );
@@ -209,5 +209,5 @@ test.each(GUIDE_LINKS)('the guide links `%s` to %s (covers: AC-11)', (spot, pair
     }),
   );
   expect(texts).toHaveLength(1);
-  expect(texts[0]?.endsWith(` Porównanie: [[${pair}]].`)).toBe(true);
+  expect(texts[0]?.endsWith(` Porównanie: [[${pair}]]`)).toBe(true);
 });

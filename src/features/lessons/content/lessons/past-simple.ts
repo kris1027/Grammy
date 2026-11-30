@@ -308,7 +308,7 @@ export const pastSimple: Lesson<TopicId> = {
         },
         {
           type: 'text',
-          text: 'Więcej przykładów i pułapek: [[present-perfect-vs-past-simple]].',
+          text: 'Więcej przykładów i pułapek: [[present-perfect-vs-past-simple]]',
         },
       ],
     },
