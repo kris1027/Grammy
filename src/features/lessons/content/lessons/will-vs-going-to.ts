@@ -133,9 +133,9 @@ export const willVsGoingTo: Lesson<TopicId> = {
         },
         {
           type: 'mistake',
-          wrong: 'Look at that car! It will crash!',
-          right: "Look at that car! It's going to crash!",
-          note: 'Widzisz, co zaraz się stanie, więc going to. Will to przewidywanie z opinii.',
+          wrong: 'Hurry up! We miss the train.',
+          right: "Hurry up! We're going to miss the train.",
+          note: 'Po polsku o tym, co zaraz się stanie, często mówisz w czasie teraźniejszym („spóźniamy się”). Po angielsku przewidywanie z tego, co widzisz, wyrażasz przez going to.',
         },
         {
           type: 'mistake',

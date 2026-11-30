@@ -130,9 +130,9 @@ export const presentPerfectVsPastSimple: Lesson<TopicId> = {
         },
         {
           type: 'mistake',
-          wrong: "I didn't finish my homework yet.",
+          wrong: "I haven't finished yet my homework.",
           right: "I haven't finished my homework yet.",
-          note: 'Po polsku „jeszcze nie skończyłem” to czas przeszły, ale yet łączy przeszłość z teraz, więc Present Perfect.',
+          note: 'Po polsku „jeszcze” stoi blisko czasownika, ale yet stawiasz na końcu zdania, po całej reszcie.',
         },
       ],
     },
