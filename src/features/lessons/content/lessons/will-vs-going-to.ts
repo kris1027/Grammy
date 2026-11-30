@@ -139,9 +139,9 @@ export const willVsGoingTo: Lesson<TopicId> = {
         },
         {
           type: 'mistake',
-          wrong: 'I going to call her tonight.',
-          right: "I'm going to call her tonight.",
-          note: 'Przed going to zawsze stoi am, is albo are. Po polsku „zamierzam” to jedno słowo, dlatego łatwo je pominąć.',
+          wrong: 'Next year I study in Spain.',
+          right: "Next year I'm going to study in Spain.",
+          note: 'Po polsku o planach często mówisz w czasie teraźniejszym („w przyszłym roku studiuję”). Po angielsku plan, który już masz, wyrażasz przez going to.',
         },
       ],
     },
