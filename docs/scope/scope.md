@@ -171,7 +171,7 @@ Side by side explanations of forms that are easy to mix up: Present Simple and P
   - [x] Present Perfect czy Past Simple? and will czy going to? lessons with their links (AC-3 to AC-11)
   - [x] Order, home count and not written tests (AC-12, AC-13)
   - [x] On the iPhone: light, dark, largest text, VoiceOver, every new link both ways (AC-10, AC-11, AC-14)
-- [ ] Verify it: `/check verify common pairs compared`, including the grammar check of the three lessons with the spec 0004 *Grammar checklist*, then `review: 'checked'` (AC-15)
+- [x] Verify it: `/check verify common pairs compared`, including the grammar check of the three lessons with the spec 0004 *Grammar checklist*, then `review: 'checked'` (AC-15)
 
 ## Slice 3: Growing beyond tenses
 
