@@ -59,11 +59,20 @@ const REMAINING_TENSE_IDS = [
   'future-perfect-continuous',
 ] as const;
 
-test('the four starter tense lessons are checked; drafts are only feature 9 lessons, the guide or Articles (covers: AC-12)', () => {
+// Spec 0008 comparison lessons start as drafts until you check them (AC-15).
+const COMPARISON_IDS = [
+  'present-simple-vs-continuous',
+  'present-perfect-vs-past-simple',
+  'will-vs-going-to',
+] as const;
+
+test('the four starter tense lessons are checked; drafts are only feature 9 lessons, the guide, comparisons or Articles (covers: AC-12)', () => {
   const drafts = listDraftLessons().map((t) => t.id);
   expect(drafts).not.toContain('present-simple');
   drafts.forEach((id) =>
-    expect([...REMAINING_TENSE_IDS, 'choosing-a-tense', 'articles']).toContain(id),
+    expect([...REMAINING_TENSE_IDS, ...COMPARISON_IDS, 'choosing-a-tense', 'articles']).toContain(
+      id,
+    ),
   );
 });
 
@@ -83,7 +92,11 @@ test('Present Simple follows the 8 section template (spec 0004, covers: AC-7)', 
   if (found.kind !== 'ok') throw new Error('Present Simple is not written');
 
   expect(found.lesson.sections.map((section) => section.title)).toEqual(PRESENT_SIMPLE_SECTIONS);
-  expect(found.lesson.related).toEqual(['present-continuous', 'past-simple']);
+  expect(found.lesson.related).toEqual([
+    'present-continuous',
+    'past-simple',
+    'present-simple-vs-continuous',
+  ]);
 });
 
 test('Typowe błędy has at least 4 mistakes (spec 0004, covers: AC-7)', () => {
@@ -102,19 +115,19 @@ const STARTER_LESSONS = [
     id: 'present-continuous',
     third: 'Pisownia -ing',
     last: 'Present Continuous czy Simple?',
-    related: ['present-simple', 'past-continuous'],
+    related: ['present-simple', 'past-continuous', 'present-simple-vs-continuous'],
   },
   {
     id: 'past-simple',
     third: 'Pisownia -ed i formy nieregularne',
     last: 'Past Simple czy Present Perfect?',
-    related: ['present-perfect', 'past-continuous'],
+    related: ['present-perfect', 'past-continuous', 'present-perfect-vs-past-simple'],
   },
   {
     id: 'future-simple',
     third: "Formy skrócone 'll i won't",
     last: 'Future Simple czy going to?',
-    related: ['present-continuous', 'future-continuous'],
+    related: ['present-continuous', 'future-continuous', 'will-vs-going-to'],
   },
 ] as const;
 
@@ -125,7 +138,7 @@ const REMAINING_LESSONS = [
     id: 'present-perfect',
     third: 'Trzecia forma czasownika',
     last: 'Present Perfect czy Past Simple?',
-    related: ['past-simple', 'present-perfect-continuous'],
+    related: ['past-simple', 'present-perfect-continuous', 'present-perfect-vs-past-simple'],
   },
   {
     id: 'present-perfect-continuous',

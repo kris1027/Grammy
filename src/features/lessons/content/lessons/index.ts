@@ -13,7 +13,10 @@ import { pastSimple } from './past-simple';
 import { presentContinuous } from './present-continuous';
 import { presentPerfect } from './present-perfect';
 import { presentPerfectContinuous } from './present-perfect-continuous';
+import { presentPerfectVsPastSimple } from './present-perfect-vs-past-simple';
 import { presentSimple } from './present-simple';
+import { presentSimpleVsContinuous } from './present-simple-vs-continuous';
+import { willVsGoingTo } from './will-vs-going-to';
 
 // To add a lesson: write its file in this folder, then import it and add one entry here.
 // The key is the topic id from ../catalog.ts.
@@ -32,5 +35,8 @@ export const lessonsById: LessonsById<TopicId> = {
   'future-perfect': futurePerfect,
   'future-perfect-continuous': futurePerfectContinuous,
   'choosing-a-tense': choosingATense,
+  'present-simple-vs-continuous': presentSimpleVsContinuous,
+  'present-perfect-vs-past-simple': presentPerfectVsPastSimple,
+  'will-vs-going-to': willVsGoingTo,
   articles,
 };

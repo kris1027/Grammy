@@ -9,6 +9,7 @@ import { SpeechBubble } from '@/ui/speech-bubble';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import type { TopicId } from '../content/catalog';
+import { formulaParts, signWord } from './formula-parts';
 import type { Block } from '../model/types';
 import { BulletDot } from './bullet-dot';
 import { InlineText } from './inline-text';
@@ -104,7 +105,9 @@ export function TipBlock({ block, onOpenTopic }: { readonly block: BlockOf<'tip'
 }
 
 const formulaLabel = (block: BlockOf<'formula'>): string => {
-  const parts = block.parts.map(plainText).join(' plus ');
+  const parts = formulaParts(block.parts)
+    .map(({ sign, text }) => (sign === null ? '' : ` ${signWord[sign]} `) + plainText(text))
+    .join('');
   return block.label === undefined ? `Wzór: ${parts}` : `Wzór, ${plainText(block.label)}: ${parts}`;
 };
 
@@ -120,15 +123,15 @@ export function FormulaBlock({
         <InlineText text={block.label} variant="caption" onOpenTopic={onOpenTopic} />
       )}
       <View style={styles.formulaParts}>
-        {block.parts.map((part, index) => (
+        {formulaParts(block.parts).map(({ sign, text }, index) => (
           <View key={index} style={styles.formulaParts}>
-            {index > 0 && (
+            {sign !== null && (
               <AppText variant="strong" tone="accentText">
-                +
+                {sign}
               </AppText>
             )}
             <Chip>
-              <InlineText text={part} variant="callout" onOpenTopic={onOpenTopic} />
+              <InlineText text={text} variant="callout" onOpenTopic={onOpenTopic} />
             </Chip>
           </View>
         ))}

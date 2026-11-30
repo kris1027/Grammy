@@ -19,6 +19,8 @@ The lesson content model: the shape every lesson follows, the catalog of categor
 - A new block type also needs a view in `views/`: `pnpm typecheck` fails until `BlockView` handles it.
 - A tense lesson follows the 8 section template from spec 0004, in this order: `Kiedy używamy`, `Budowa`, `Pisownia …` (or that tense's form rules), `Przeczenia`, `Pytania i krótkie odpowiedzi`, `Słowa sygnałowe`, `Typowe błędy`, `<tense> czy <neighbour>?`. Section numbers come from position, never stored.
 - The guide lesson `choosing-a-tense` (category `tense-guide`, `Wybór czasu`) is not a tense lesson: it follows the 6 sections of spec 0007, and its time hints and `Jak` names must match the tense picker (`__tests__/tense-picker/guide-lesson.test.ts`).
+- A comparison lesson (category `comparisons`, `Porównania`) follows the 5 sections of spec 0008: `Najważniejsza różnica`, `<A>: kiedy?`, `<B>: kiedy?`, `Pułapki`, `Słowa sygnałowe`. Table cells stay at most 40 characters so tables fit a phone, and its `Pułapki` must not repeat the guide's mistakes; `__tests__/lessons/comparisons.test.ts` checks both. A tense lesson links its comparison with a final `Więcej przykładów i pułapek: [[<pair-id>]]` line (no closing period, the title ends in `?`).
+- In a `formula` block, a part may start with `+ ` or `= ` to pick its own sign (`'= czas'`); otherwise parts are joined with `+`. The sign is drawn once (`views/formula-parts.ts`), and VoiceOver reads it as `plus` or `równa się`.
 - Every `examples` block has 3 to 5 items (`example-count` in the validator, `MIN_EXAMPLES` and `MAX_EXAMPLES` in `model/validate-content.ts`).
 - Topic ids are English kebab case and never change once a lesson ships (saved progress and routes use them).
 - Every lesson has `review: 'draft' | 'checked'`. Flip it to `'checked'` by hand once you have checked the Polish text.
@@ -28,7 +30,7 @@ The lesson content model: the shape every lesson follows, the catalog of categor
 
 - `pnpm typecheck` catches a misspelled topic id in `related` or `lessonsById`.
 - `__tests__/lessons/content.test.ts` runs `validateContent` on the real content and fails on any problem (dead link, ragged table, bad markup, empty text and so on). The "every tense has a grid slot" rule lives in `catalog.test.ts`, not in the validator.
-- All 12 tenses are written now, so tests that need unwritten topics (muted tiles, counts, the next lesson card) mock `@/features/lessons/views/queries` with `test-fixtures/starter-lessons.ts`: the catalog as it was after feature 7, with only the four starter tenses and Articles written, and without the `tense-guide` category.
+- All 12 tenses are written now, so tests that need unwritten topics (muted tiles, counts, the next lesson card) mock `@/features/lessons/views/queries` with `test-fixtures/starter-lessons.ts`: the catalog as it was after feature 7, with only the four starter tenses and Articles written, and without the `tense-guide` and `comparisons` categories.
 - Lookups by id use a `Map` or `Object.hasOwn`, never a bare property read, so `'constructor'` and `'__proto__'` come back `unknown`.
 
 _Drafted by /sync from the introducing change, worth a quick human pass._

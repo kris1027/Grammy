@@ -138,6 +138,15 @@ describe('BlockView (covers: AC-6, AC-7)', () => {
     ).toBeOnTheScreen();
   });
 
+  test('formula part with its own sign draws that sign once', async () => {
+    await render(<BlockView block={{ type: 'formula', parts: ['kiedy?', '+ jak?', '= czas'] }} />);
+    expect(screen.getByLabelText('Wzór: kiedy? plus jak? równa się czas')).toBeOnTheScreen();
+    expect(screen.getAllByText('+')).toHaveLength(1);
+    expect(screen.getAllByText('=')).toHaveLength(1);
+    expect(screen.getByText('jak?')).toBeOnTheScreen();
+    expect(screen.getByText('czas')).toBeOnTheScreen();
+  });
+
   test('formula block without a label', async () => {
     await render(<BlockView block={{ type: 'formula', parts: ['a', 'b'] }} />);
     expect(screen.getByLabelText('Wzór: a plus b')).toBeOnTheScreen();
