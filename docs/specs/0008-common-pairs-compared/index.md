@@ -1,7 +1,7 @@
 # 0008. Common pairs compared: three comparison lessons in a new Porównania category
 
 **Date**: 2026-11-30
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 

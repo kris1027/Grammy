@@ -29,7 +29,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 8 | Learned marks and resume | Slice 1 | done |
 | 9 | Remaining tense lessons | Slice 2 | done |
 | 10 | How to choose a tense | Slice 2 | done |
-| 11 | Common pairs compared | Slice 2 | in-progress |
+| 11 | Common pairs compared | Slice 2 | done |
 | 12 | Full grammar map | Slice 3 | planned |
 | 13 | Verb forms | Slice 4 | planned |
 | 14 | Conditionals, passive and reported speech | Slice 4 | planned |
@@ -161,7 +161,7 @@ A quick guide based on two questions: when does it happen, and how do you see th
   - [x] Guide lesson `choosing-a-tense` in the new `Wybór czasu` category, the `Jak to działa?` link, updated tests (AC-6, AC-7, AC-8, AC-10)
 - [x] Verify it: `/check verify how to choose a tense`, including a grammar check of the guide lesson and picker copy with the spec 0004 *Grammar checklist*, then `review: 'checked'` (AC-11, AC-12)
 
-### 11. Common pairs compared · in-progress
+### 11. Common pairs compared · done
 Side by side explanations of forms that are easy to mix up: Present Simple and Present Continuous, Present Perfect and Past Simple, will and be going to.
 **Done when:** all three pairs show the differences with examples, are easy to read on a phone, and link to related lessons.
 **Spec:** [0008](../specs/0008-common-pairs-compared/index.md) · code in `src/features/lessons/content/` (3 comparison lessons, catalog, link edits; tests in `__tests__/lessons/comparisons.test.ts` and `comparisons-not-written.test.tsx`)
