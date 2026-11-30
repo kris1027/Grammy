@@ -6,7 +6,7 @@ import type { TopicId } from '../catalog';
 
 export const presentContinuous: Lesson<TopicId> = {
   review: 'checked',
-  related: ['present-simple', 'past-continuous'],
+  related: ['present-simple', 'past-continuous', 'present-simple-vs-continuous'],
   sections: [
     {
       title: 'Kiedy używamy',
@@ -275,6 +275,10 @@ export const presentContinuous: Lesson<TopicId> = {
         {
           type: 'tip',
           text: 'Jeśli coś dzieje się **zwykle**, regularnie albo zawsze, użyj [[present-simple]].',
+        },
+        {
+          type: 'text',
+          text: 'Więcej przykładów i pułapek: [[present-simple-vs-continuous]].',
         },
       ],
     },

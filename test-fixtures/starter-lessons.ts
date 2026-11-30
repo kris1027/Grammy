@@ -1,5 +1,6 @@
 // The catalog queries as they were after feature 7: only the four starter tenses and
-// Articles are written, and without the `Wybór czasu` category from feature 10.
+// Articles are written, and without the `Wybór czasu` category from feature 10 or the
+// `Porównania` category from feature 11.
 // Since feature 9 all 12 tenses are written, so tests that need
 // unwritten tenses (muted tiles, counts, the next lesson card) mock
 // '@/features/lessons/views/queries' with this module:
@@ -25,10 +26,10 @@ const STARTER_IDS: readonly TopicId[] = [
   'articles',
 ];
 
-const GUIDE_CATEGORY_ID = 'tense-guide';
-const categories = allCategories.filter((category) => category.id !== GUIDE_CATEGORY_ID);
+const LATER_CATEGORY_IDS: readonly string[] = ['tense-guide', 'comparisons'];
+const categories = allCategories.filter((category) => !LATER_CATEGORY_IDS.includes(category.id));
 const topics: readonly Topic<TopicId>[] = allTopics.filter(
-  (topic) => topic.categoryId !== GUIDE_CATEGORY_ID,
+  (topic) => !LATER_CATEGORY_IDS.includes(topic.categoryId),
 );
 
 const starterLessons: LessonsById<TopicId> = Object.fromEntries(

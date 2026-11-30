@@ -13,6 +13,7 @@ export const TENSE_TIME_LABELS: Readonly<Record<TenseTime, string>> = {
 export const categories = [
   { id: 'tenses', title: 'Czasy' },
   { id: 'tense-guide', title: 'Wybór czasu' },
+  { id: 'comparisons', title: 'Porównania' },
   { id: 'nouns-and-articles', title: 'Rzeczowniki i przedimki' },
 ] as const satisfies readonly Category[];
 
@@ -118,6 +119,24 @@ export const topics = [
     categoryId: 'tense-guide',
     title: 'Jak wybrać czas?',
     summary: 'Dwa pytania, które prowadzą do właściwego czasu, i pułapki z polskiego.',
+  },
+  {
+    id: 'present-simple-vs-continuous',
+    categoryId: 'comparisons',
+    title: 'Present Simple czy Continuous?',
+    summary: 'Co robisz zwykle, a co dzieje się teraz.',
+  },
+  {
+    id: 'present-perfect-vs-past-simple',
+    categoryId: 'comparisons',
+    title: 'Present Perfect czy Past Simple?',
+    summary: 'Przeszłość ważna teraz czy zamknięta przeszłość z datą.',
+  },
+  {
+    id: 'will-vs-going-to',
+    categoryId: 'comparisons',
+    title: 'will czy going to?',
+    summary: 'Decyzja w chwili mówienia czy wcześniejszy plan.',
   },
   {
     id: 'articles',

@@ -6,7 +6,7 @@ import type { TopicId } from '../catalog';
 
 export const pastSimple: Lesson<TopicId> = {
   review: 'checked',
-  related: ['present-perfect', 'past-continuous'],
+  related: ['present-perfect', 'past-continuous', 'present-perfect-vs-past-simple'],
   sections: [
     {
       title: 'Kiedy używamy',
@@ -305,6 +305,10 @@ export const pastSimple: Lesson<TopicId> = {
         {
           type: 'tip',
           text: 'Z yesterday, last, ago i konkretną datą zawsze używamy Past Simple. Więcej o drugim czasie w lekcji [[present-perfect]].',
+        },
+        {
+          type: 'text',
+          text: 'Więcej przykładów i pułapek: [[present-perfect-vs-past-simple]].',
         },
       ],
     },

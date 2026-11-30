@@ -6,7 +6,7 @@ import type { TopicId } from '../catalog';
 
 export const futureSimple: Lesson<TopicId> = {
   review: 'checked',
-  related: ['present-continuous', 'future-continuous'],
+  related: ['present-continuous', 'future-continuous', 'will-vs-going-to'],
   sections: [
     {
       title: 'Kiedy używamy',
@@ -270,6 +270,10 @@ export const futureSimple: Lesson<TopicId> = {
         {
           type: 'tip',
           text: 'Plany ustalone z kimś, z dniem albo godziną, często wyrażamy czasem [[present-continuous]]: ==I’m meeting Tom at six.==',
+        },
+        {
+          type: 'text',
+          text: 'Więcej przykładów i pułapek: [[will-vs-going-to]].',
         },
       ],
     },

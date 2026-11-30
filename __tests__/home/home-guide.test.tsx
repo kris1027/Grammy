@@ -65,3 +65,59 @@ test('the guide can be the `Kontynuuj` lesson (covers: AC-8)', () => {
     }),
   ).toEqual({ kind: 'continue', id: 'choosing-a-tense' });
 });
+
+// Spec 0008: the comparisons join home with no home code change.
+
+test('`Inne tematy` lists the three comparisons under `Porównania`, after the guide (covers: spec 0008 AC-2)', async () => {
+  await render(<HomeScreen />);
+
+  const headings = screen.getAllByRole('heading').map((node) => String(node.props.children));
+  const categoryTitles = ['Wybór czasu', 'Porównania', 'Rzeczowniki i przedimki'];
+  expect(headings.filter((title) => categoryTitles.includes(title))).toEqual(categoryTitles);
+
+  const links = screen.getAllByRole('link').map((node) => String(node.props.accessibilityLabel));
+  const at = (title: string) => links.findIndex((label) => label.startsWith(title));
+  const order = [
+    'Jak wybrać czas?',
+    'Present Simple czy Continuous?',
+    'Present Perfect czy Past Simple?',
+    'will czy going to?',
+    'Przedimki',
+  ].map(at);
+  order.forEach((index) => expect(index).toBeGreaterThan(-1));
+  expect([...order].sort((x, y) => x - y)).toEqual(order);
+  order.forEach((index) => expect(links[index]).not.toContain('niegotowa'));
+});
+
+test('the comparisons follow the guide in the written order (covers: spec 0008 AC-12)', () => {
+  const order = writtenTopicOrder();
+  const guide = order.indexOf('choosing-a-tense');
+  expect(order.slice(guide, guide + 5)).toEqual([
+    'choosing-a-tense',
+    'present-simple-vs-continuous',
+    'present-perfect-vs-past-simple',
+    'will-vs-going-to',
+    'articles',
+  ]);
+});
+
+test('with the guide open and learned, next is the first comparison (covers: spec 0008 AC-12)', () => {
+  const learned = new Set<TopicId>([...TENSE_IDS, 'choosing-a-tense']);
+  expect(
+    startBlockFor({
+      order: writtenTopicOrder(),
+      lastTopicId: 'choosing-a-tense',
+      isLearned: (id) => learned.has(id),
+    }),
+  ).toEqual({ kind: 'next', id: 'present-simple-vs-continuous' });
+});
+
+test('a comparison can be the `Kontynuuj` lesson (covers: spec 0008 AC-12)', () => {
+  expect(
+    startBlockFor({
+      order: writtenTopicOrder(),
+      lastTopicId: 'will-vs-going-to',
+      isLearned: () => false,
+    }),
+  ).toEqual({ kind: 'continue', id: 'will-vs-going-to' });
+});

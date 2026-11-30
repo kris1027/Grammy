@@ -6,7 +6,7 @@ import type { TopicId } from '../catalog';
 
 export const presentPerfect: Lesson<TopicId> = {
   review: 'checked',
-  related: ['past-simple', 'present-perfect-continuous'],
+  related: ['past-simple', 'present-perfect-continuous', 'present-perfect-vs-past-simple'],
   sections: [
     {
       title: 'Kiedy używamy',
@@ -282,6 +282,10 @@ export const presentPerfect: Lesson<TopicId> = {
         {
           type: 'tip',
           text: 'Często zaczynamy od Present Perfect, a szczegóły podajemy w Past Simple: I **have been** to Rome. I **went** there in 2019. Więcej w lekcji [[past-simple]].',
+        },
+        {
+          type: 'text',
+          text: 'Więcej przykładów i pułapek: [[present-perfect-vs-past-simple]].',
         },
       ],
     },
