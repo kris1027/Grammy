@@ -166,11 +166,11 @@ Side by side explanations of forms that are easy to mix up: Present Simple and P
 **Done when:** all three pairs show the differences with examples, are easy to read on a phone, and link to related lessons.
 **Spec:** [0008](../specs/0008-common-pairs-compared/index.md) · code in `src/features/lessons/content/` (3 comparison lessons, catalog, link edits; tests in `__tests__/lessons/comparisons.test.ts` and `comparisons-not-written.test.tsx`)
 - [x] Design it (spec): `/architect common pairs compared`
-- [ ] Build it: `/develop common pairs compared`
+- [x] Build it: `/develop common pairs compared`
   - [x] Thin thread: `Porównania` category, the Present Simple czy Continuous? lesson, its links both ways, template and table fit tests, fixture and pinned test updates (AC-1 to AC-8, AC-10, AC-11, AC-13)
   - [x] Present Perfect czy Past Simple? and will czy going to? lessons with their links (AC-3 to AC-11)
   - [x] Order, home count and not written tests (AC-12, AC-13)
-  - [ ] On the iPhone: light, dark, largest text, VoiceOver, every new link both ways (AC-10, AC-11, AC-14)
+  - [x] On the iPhone: light, dark, largest text, VoiceOver, every new link both ways (AC-10, AC-11, AC-14)
 - [ ] Verify it: `/check verify common pairs compared`, including the grammar check of the three lessons with the spec 0004 *Grammar checklist*, then `review: 'checked'` (AC-15)
 
 ## Slice 3: Growing beyond tenses
