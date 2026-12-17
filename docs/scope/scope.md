@@ -180,12 +180,13 @@ Side by side explanations of forms that are easy to mix up: Present Simple and P
 Agree the complete list of topics (including how advanced it goes) and extend the home screen so you can browse them all. This is how you will know when "all English grammar" is covered.
 **Done when:** there is an agreed topic list assigned to features 13 to 19, and you can browse it by category with tenses still easy to find.
 **Spec:** [0009](../specs/0009-full-grammar-map/index.md) · 79 topics in 16 categories, A1 to C1
+**Code:** code in `src/features/grammar-map/`, the catalog in `src/features/lessons/content/catalog.ts`, the lesson template checker in `test-fixtures/topic-template.ts` (tests in `__tests__/grammar-map/`, `__tests__/lessons/`)
 - [x] Design it (spec): `/architect full grammar map`
 - [ ] Build it: `/develop full grammar map`
-  - [ ] Thin thread: category cards on home, the `/category/[id]` page, comparisons merged into `tense-guide`, and the tests this changes (AC-1, AC-3, AC-4, AC-6, AC-9, AC-10)
-  - [ ] Levels: the model, three validator rules, and level labels on cards and lessons (AC-2, AC-4, AC-7, AC-8)
-  - [ ] The full list of 79 topics with icons, grey cards for empty categories, and VoiceOver labels (AC-1, AC-2, AC-5, AC-7, AC-11)
-  - [ ] Lesson template checker and design notes (AC-12, AC-13, AC-14)
+  - [x] Thin thread: category cards on home, the `/category/[id]` page, comparisons merged into `tense-guide`, and the tests this changes (AC-1, AC-3, AC-4, AC-6, AC-9, AC-10)
+  - [x] Levels: the model, three validator rules, and level labels on cards and lessons (AC-2, AC-4, AC-7, AC-8)
+  - [x] The full list of 79 topics with icons, grey cards for empty categories, and VoiceOver labels (AC-1, AC-2, AC-5, AC-7, AC-11)
+  - [x] Lesson template checker and design notes (AC-12, AC-13, AC-14)
   - [ ] On the iPhone: light, dark, largest text, VoiceOver, kept marks, then your copy and level check (AC-10, AC-11, AC-12, AC-15)
 - [ ] Verify it: `/check verify full grammar map`
 
