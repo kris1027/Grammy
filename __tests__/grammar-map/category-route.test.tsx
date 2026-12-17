@@ -90,3 +90,25 @@ test.each(['nope', 'comparisons', 'constructor', '__proto__'])(
     expect(screen).toHavePathname('/');
   },
 );
+
+test('a topic with no lesson yet opens its not written page (covers: AC-6, AC-7, AC-8, AC-11)', async () => {
+  // Any unwritten topic will do, so this keeps working while lessons are added.
+  const topic = listCategories()
+    .flatMap((category) => listTopics(category.id))
+    .find(({ isWritten }) => !isWritten);
+  if (topic === undefined) return;
+  await open(`/category/${topic.categoryId}`);
+
+  const card = screen
+    .getAllByRole('link')
+    .find((node) => String(node.props.accessibilityLabel).startsWith(`${topic.title}, `));
+  if (card === undefined) throw new Error(`no card for ${topic.id}`);
+  expect(card.props.accessibilityLabel).toBe(
+    `${topic.title}, ${topic.subtitle}, poziom ${topic.level}, lekcja jeszcze niegotowa, ${topic.summary.replace(/\.$/, '')}`,
+  );
+
+  await fireEvent.press(card);
+  expect(screen).toHavePathname(`/lesson/${topic.id}`);
+  expect(screen.getByText(`Poziom ${topic.level}`)).toBeOnTheScreen();
+  expect(screen.getByText('Ta lekcja jeszcze nie powstała.')).toBeOnTheScreen();
+});

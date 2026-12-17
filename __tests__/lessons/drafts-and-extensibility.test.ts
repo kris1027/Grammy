@@ -27,10 +27,10 @@ test('listDraftLessons returns only draft lessons, in catalog order (covers: AC-
 });
 
 test('a new category, topic and lesson work with no change under model/ (covers: AC-6)', () => {
-  const newCategory: Category = { id: 'verbs', title: 'Czasowniki', summary: 'S' };
+  const newCategory: Category = { id: 'new-category', title: 'Czasowniki', summary: 'S' };
   const newTopic: Topic = {
-    id: 'modal-verbs',
-    categoryId: 'verbs',
+    id: 'new-topic',
+    categoryId: 'new-category',
     title: 'Czasowniki modalne',
     summary: 'Can, must, should i inne.',
     level: 'A1',
@@ -51,18 +51,18 @@ test('a new category, topic and lesson work with no change under model/ (covers:
 
   const allCategories = [...categories, newCategory];
   const allTopics = [...topics, newTopic];
-  const allLessons = { ...lessonsById, 'modal-verbs': newLesson };
+  const allLessons = { ...lessonsById, 'new-topic': newLesson };
 
   expect(validateContent(allCategories, allTopics, allLessons)).toEqual([]);
 
   const queries = createQueries(allCategories, allTopics, allLessons);
-  expect(queries.getLesson('modal-verbs')).toEqual({
+  expect(queries.getLesson('new-topic')).toEqual({
     kind: 'ok',
     topic: newTopic,
     lesson: newLesson,
   });
-  expect(queries.listTopics('verbs').map((t) => [t.id, t.isWritten])).toEqual([
-    ['modal-verbs', true],
+  expect(queries.listTopics('new-category').map((t) => [t.id, t.isWritten])).toEqual([
+    ['new-topic', true],
   ]);
   expect(queries.listCategories().at(-1)).toBe(newCategory);
 });

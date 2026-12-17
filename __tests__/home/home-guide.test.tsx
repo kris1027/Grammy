@@ -6,6 +6,7 @@ import { startBlockFor, writtenTopicOrder } from '@/features/home/start-block';
 import {
   getTenseGrid,
   listCategories,
+  listTopics,
   TENSE_ASPECTS,
   TENSE_TIMES,
   type TopicId,
@@ -33,10 +34,21 @@ test('`Inne tematy` shows one card per category except the tenses, and no topic 
     ...expected.map((category) => category.title),
   ]);
 
+  expect(expected).toHaveLength(15);
+
   const cards = linkLabels().slice(-expected.length);
   cards.forEach((label, i) => expect(label.startsWith(`${expected[i]?.title}, `)).toBe(true));
   // The start card, the guide card and the 12 tiles.
   expect(linkLabels()).toHaveLength(14 + expected.length);
+});
+
+test('a category with no written lesson is grey and says so (covers: spec 0009 AC-5)', async () => {
+  await render(<HomeScreen />);
+
+  const waiting = listCategories().filter(
+    ({ id }) => id !== 'tenses' && !listTopics(id).some((topic) => topic.isWritten),
+  );
+  expect(screen.queryAllByText('Lekcje jeszcze niegotowe')).toHaveLength(waiting.length);
 });
 
 test('the count line still counts only the 12 tenses (covers: AC-8)', async () => {
