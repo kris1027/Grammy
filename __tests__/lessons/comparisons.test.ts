@@ -6,8 +6,8 @@ import {
   type Block,
   TopicId,
 } from '@/features/lessons';
-import { spacing } from '@/ui/theme';
-import { columnMinWidths, tableNeedsScroll } from '@/ui/sketch-table';
+
+import { MAX_CELL, tableFitsPhone } from '../../test-fixtures/topic-template';
 
 // The comparison template from spec 0008. The pairs share the `tense-guide` category with
 // the guide lesson (spec 0009), so a new pair is listed here and in PAIR_SIDES.
@@ -53,10 +53,6 @@ const GOING_TO_FORMULA = {
   label: 'Budowa',
   parts: ['am / is / are', '+ going to', '+ forma podstawowa'],
 };
-
-const MAX_CELL = 40;
-/** The narrowest iPhone (375 points) minus the `Screen` side padding (spec 0008). */
-const PHONE_WIDTH = 375 - 2 * spacing.lg;
 
 const lessonOf = (id: TopicId) => {
   const found = getLesson(id);
@@ -171,13 +167,9 @@ describe.each(PAIRS)('comparison %s', (id) => {
   });
 
   test('every table fits a 375 point iPhone at the default text size (covers: AC-10)', () => {
-    tablesOf(lesson.sections.flatMap((s) => s.blocks)).forEach((table) => {
-      const header = (table.header ?? []).map(plainText);
-      const rows = table.rows.map((row) => row.map(plainText));
-      const columns = Math.max(header.length, ...rows.map((row) => row.length));
-      const widths = columnMinWidths([header, ...rows], columns, 1);
-      expect(tableNeedsScroll(widths, PHONE_WIDTH)).toBe(false);
-    });
+    tablesOf(lesson.sections.flatMap((s) => s.blocks)).forEach((table) =>
+      expect(tableFitsPhone(table)).toBe(true),
+    );
   });
 
   test('lists its two lessons as related (covers: AC-11)', () => {
