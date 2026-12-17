@@ -79,6 +79,7 @@ Declined: `expo-font`, `expo-symbols` Agent Skills (covered by `expo-native-ui`)
 <!-- Nested AGENTS.md files are listed here as they are created -->
 - [src/features/lessons/AGENTS.md](src/features/lessons/AGENTS.md): lesson content model, catalog, how to add a lesson or topic
 - [src/features/home/AGENTS.md](src/features/home/AGENTS.md): the home screen, start card, tense map and `Inne tematy`, where its Polish copy lives
+- [src/features/grammar-map/AGENTS.md](src/features/grammar-map/AGENTS.md): the category cards on home and the `/category/[id]` page, category icons
 - [src/features/tense-picker/AGENTS.md](src/features/tense-picker/AGENTS.md): the two question tense picker at `/choose-tense`, derived from the tense grid, saves nothing
 - [src/features/progress/AGENTS.md](src/features/progress/AGENTS.md): learned marks and the last lesson, the saved shape and the one storage file
 

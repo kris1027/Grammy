@@ -1,7 +1,7 @@
 # 0009. Full grammar map: 79 topics in 16 categories, browsed through category pages
 
 **Date**: 2026-12-17
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 
@@ -385,7 +385,7 @@ Tracer Bullet: first one category all the way from the catalog to its page, then
 - [ ] Feature 13: `stative-verbs` and the timetable part of `be-going-to` cover the deferred "Present Simple B1 extras" in the scope, so that line can go once they are written.
 - [ ] Features 13 and 16 are the largest (14 and 12 lessons). Splitting them per category with `/scope` would give you smaller batches to check.
 - [ ] Search (deferred in the scope) is worth another look once most lessons are written.
-- [ ] `/sync` after the build: update the lessons and home `AGENTS.md`, and add one for `grammar-map`.
+- [x] `/sync` after the build: update the lessons and home `AGENTS.md`, and add one for `grammar-map`.
 
 ## Rationale
 

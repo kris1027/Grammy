@@ -181,7 +181,7 @@ Tracer Bullet: first one thin thread from catalog to a tappable tile on the real
 
 - [ ] Feature 8: turn the `Zacznij tutaj` block into `Kontynuuj` for your last lesson, and add learned marks to the tiles.
 - [ ] Feature 10 may want Polish aspect labels (`prosty`, `ciągły`, `dokonany`, `dokonany ciągły`) next to `TENSE_TIME_LABELS`; add them there when it needs them.
-- [ ] Feature 12 extends `Inne tematy` into the full grammar map.
+- [x] Feature 12 extends `Inne tematy` into the full grammar map.
 - [ ] Spec 0003 follow-up "pick SF Symbols for the time frames and aspects" is settled here for time frames; aspects stay without icons by your choice.
 
 ## Rationale
