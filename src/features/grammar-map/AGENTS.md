@@ -5,8 +5,8 @@ The category cards under `Inne tematy` on home, and the page at `/category/[id]`
 ## Layout
 
 - `index.ts`: the only door. Exports `CategoryList` (used by home) and `CategoryScreen` (re-exported by the thin route `src/app/category/[id].tsx`).
-- `grammar-map-copy.ts`: the Polish strings of this folder. The learned count wording is `learnedCountLine` in `@/features/progress`, shared with the tense map; `category-count-line.ts` picks between it and `Lekcje jeszcze niegotowe`.
-- `model/`: pure functions. `categoryCounts` counts written topics only, `levelRange` gives `A1`, `A1 do B1` or undefined.
+- `grammar-map-copy.ts`: the Polish strings of this folder. The learned count wording is `learnedCountLine` in `@/features/progress`, shared with the tense map; `category-count-line.ts` picks between it and `Lekcje jeszcze niegotowe`, on screen and in the spoken label.
+- `model/`: pure functions. `categoryCounts` counts written topics only, `hasWrittenLessons` is the one check for the grey state, `levelRange` gives `A1`, `A1 do B1` or undefined.
 - `open-category.ts`: `openCategory(id)`, pushes `/category/[id]`.
 - `screens/category-screen.tsx`: one screen for every category, or the shared `NotFoundPage` from lessons for an unknown id.
 - `views/`: `CategoryList`, `CategoryCard`, its VoiceOver label (`category-card-label.ts`) and `CATEGORY_ICONS` (`category-icons.ts`).

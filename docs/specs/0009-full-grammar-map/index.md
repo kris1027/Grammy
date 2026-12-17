@@ -369,6 +369,7 @@ Tracer Bullet: first one category all the way from the catalog to its page, then
 - At first, 13 of the 15 cards are grey, so home looks mostly unfinished until features 13 to 19 fill it.
 - 62 lessons is a lot to write and check. The full word lists alone are about 250 rows for you to review.
 - The word list pages are long and draw every row at once. This should be fine for text, but it is not measured yet.
+- At the largest text size a few long words break in the middle on category cards. You accepted this on 2026-12-17, as an exception to **AC-12**.
 - Levels are judgment calls. A textbook may put a topic one level away.
 - The topic list rests on judgment, not on a check against a published syllabus (you chose no web check).
 

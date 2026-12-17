@@ -1,7 +1,8 @@
 import type { Category, TenseTime, Topic } from '../model/types';
 
 // Order here is the order on screen. Topic ids never change once a lesson ships,
-// because saved progress and routes use them. Summaries are AI drafts, not yet checked.
+// because saved progress and routes use them. Titles and summaries are AI drafted
+// and checked by the author (spec 0009, AC-15).
 
 /** Polish names of the three time frames, in the order of TENSE_TIMES (spec 0005). */
 export const TENSE_TIME_LABELS: Readonly<Record<TenseTime, string>> = {

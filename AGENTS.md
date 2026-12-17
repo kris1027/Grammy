@@ -53,6 +53,7 @@ Chosen here, installed by `/develop tooling`:
 - Before commit: `simple-git-hooks` plus `lint-staged` lint and format staged files, then run `pnpm typecheck`. `pnpm install` sets up the hook through `prepare`; if the hook goes missing, run `pnpm prepare`.
 - CI: `.github/workflows/ci.yml` runs lint, format check, typecheck and tests on pull requests and pushes to `main`.
 - Jest: `jest.setup.ts` mocks `expo-symbols` as a plain `View` (testID `icon`, keeps `name` and `tintColor`), so tests can check which icon shows. It also mocks `expo-sqlite/kv-store` as an in memory `Map`, which `jest.after-env.ts` clears before each test.
+- Import rules: each feature's `boundaries.test.ts` uses `importsIn` and `isInside` from `test-fixtures/source-imports.ts`, which resolves every import to its real path. Use it for new features too.
 
 ## Git
 

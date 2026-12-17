@@ -18,7 +18,7 @@ _Steps derived from spec 0009 acceptance criteria. `/check verify` runs these; `
 - [x] VoiceOver on a topic card in a category: title, subtitle, `poziom …`, `lekcja jeszcze niegotowa`, summary, and `nauczone` when learned → AC-11
 - [x] Home, a category page and a lesson top in light and dark → AC-12
 - [x] The same at the largest text size: text wraps, nothing is cut off or overlaps (a few long words break in the middle on category cards, accepted on 2026-12-17) → AC-12
-- [ ] The same in airplane mode → AC-12
+- [x] The same in airplane mode → AC-12
 - [x] Read all the new Polish text and levels in `src/features/lessons/content/catalog.ts` and the labels in `src/features/grammar-map/grammar-map-copy.ts`, and fix what you want changed → AC-15
 
 ## Commands
