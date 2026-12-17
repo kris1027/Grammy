@@ -1,43 +1,36 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { importsIn, isInside } from '../../test-fixtures/source-imports';
 
 // Import rules from spec 0009 (covers: AC-3).
 
-const ROOT = join(__dirname, '..', '..');
-
-const filesIn = (dir: string): readonly string[] =>
-  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) return filesIn(path);
-    return /\.tsx?$/.test(entry.name) ? [path] : [];
-  });
-
-const importsIn = (folder: string) =>
-  filesIn(join(ROOT, folder)).flatMap((path) =>
-    [...readFileSync(path, 'utf8').matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].map(
-      (match) => ({ file: relative(ROOT, path), name: match[1] ?? '' }),
-    ),
-  );
-
-const ALLOWED =
-  /^(@\/features\/(lessons|progress)|@\/ui\/[a-z-]+|react|react-native|expo-router|\.\.?\/(?!.*features).+)$/;
+const GRAMMAR_MAP = 'src/features/grammar-map';
+const ALLOWED: readonly string[] = [
+  'src/features/lessons',
+  'src/features/progress',
+  'react',
+  'react-native',
+  'expo-router',
+];
 
 test('the grammar map imports only the lessons and progress doors, src/ui and its own files', () => {
-  const imports = importsIn('src/features/grammar-map');
+  const imports = importsIn(GRAMMAR_MAP);
   expect(imports.length).toBeGreaterThan(0);
-  expect(imports.filter(({ name }) => !ALLOWED.test(name))).toEqual([]);
+  const offenders = imports.filter(
+    ({ target }) =>
+      !ALLOWED.includes(target) && !isInside('src/ui', target) && !isInside(GRAMMAR_MAP, target),
+  );
+  expect(offenders).toEqual([]);
 });
 
 test('lessons and progress never import the grammar map', () => {
   const offenders = ['src/features/lessons', 'src/features/progress']
     .flatMap(importsIn)
-    .filter(({ name }) => name.includes('grammar-map'));
+    .filter(({ target }) => target === GRAMMAR_MAP || isInside(GRAMMAR_MAP, target));
   expect(offenders).toEqual([]);
 });
 
 test('other features reach the grammar map only through its door', () => {
   const offenders = importsIn('src')
-    .filter(({ file }) => !file.startsWith('src/features/grammar-map/'))
-    .filter(({ name }) => name.startsWith('@/features/grammar-map/'));
+    .filter(({ file }) => !isInside(GRAMMAR_MAP, file))
+    .filter(({ target }) => isInside(GRAMMAR_MAP, target));
   expect(offenders).toEqual([]);
 });
