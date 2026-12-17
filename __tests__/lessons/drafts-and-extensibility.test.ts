@@ -33,6 +33,7 @@ test('a new category, topic and lesson work with no change under model/ (covers:
     categoryId: 'verbs',
     title: 'Czasowniki modalne',
     summary: 'Can, must, should i inne.',
+    level: 'A1',
   };
   const newLesson: Lesson = {
     review: 'draft',

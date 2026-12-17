@@ -45,7 +45,7 @@ test('a missing comparison shows a not written card that opens the not written p
   await renderRouter(routes, { initialUrl: '/category/tense-guide' });
 
   const card = screen.getByRole('link', {
-    name: 'will czy going to?, lekcja jeszcze niegotowa',
+    name: 'will czy going to?, poziom A2, lekcja jeszcze niegotowa, Decyzja w chwili mówienia czy wcześniejszy plan',
   });
   await fireEvent.press(card);
 

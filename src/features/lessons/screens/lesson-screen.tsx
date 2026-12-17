@@ -35,7 +35,7 @@ const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
     page: { gap: spacing.xl, paddingTop: spacing.lg },
     top: { gap: spacing.sm },
-    chip: { alignSelf: 'flex-start' },
+    chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
     sections: { gap: spacing.xxl },
     cards: { gap: spacing.md },
   }),
@@ -97,7 +97,7 @@ type TopicPageProps = {
   readonly children: ReactNode;
 };
 
-/** The shared top (title, subtitle, draft chip, summary) and the header title on scroll. */
+/** The shared top (title, subtitle, level and draft chips, summary) and the header title on scroll. */
 function TopicPage({ topic, draft, children }: TopicPageProps) {
   const styles = useThemedStyles(themed);
   const [headingBottom, setHeadingBottom] = useState<number | undefined>(undefined);
@@ -118,9 +118,10 @@ function TopicPage({ topic, draft, children }: TopicPageProps) {
         <View testID="page-top" style={styles.top} onLayout={onTopLayout}>
           <Heading level={1}>{topic.title}</Heading>
           {topic.subtitle !== undefined && <AppText variant="muted">{topic.subtitle}</AppText>}
-          {draft && (
-            <View style={styles.chip}>
-              <Chip>{DRAFT_CHIP}</Chip>
+          {(topic.level !== undefined || draft) && (
+            <View style={styles.chips}>
+              {topic.level !== undefined && <Chip>{`Poziom ${topic.level}`}</Chip>}
+              {draft && <Chip>{DRAFT_CHIP}</Chip>}
             </View>
           )}
         </View>

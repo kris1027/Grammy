@@ -3,6 +3,10 @@
 export const TENSE_TIMES = ['present', 'past', 'future'] as const;
 export const TENSE_ASPECTS = ['simple', 'continuous', 'perfect', 'perfectContinuous'] as const;
 
+/** CEFR levels, easiest first. A topic carries the one where it starts (spec 0009). */
+export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
+
+export type Level = (typeof LEVELS)[number];
 export type TenseTime = (typeof TENSE_TIMES)[number];
 export type TenseAspect = (typeof TENSE_ASPECTS)[number];
 
@@ -28,6 +32,8 @@ export type Topic<Id extends string = string> = {
   /** Polish. */
   readonly summary: string;
   readonly tense?: TenseSlot;
+  /** Every topic without a `tense` has one, and no tense does (checked by the validator). */
+  readonly level?: Level;
 };
 
 export type Example = {

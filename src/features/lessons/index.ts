@@ -8,6 +8,7 @@ export type {
   InlineSpan,
   Lesson,
   LessonLookup,
+  Level,
   Section,
   TenseAspect,
   TenseGrid,
@@ -18,7 +19,7 @@ export type {
 } from './model/types';
 export type { CategoryId, TopicId } from './content/catalog';
 export { TENSE_TIME_LABELS } from './content/catalog';
-export { TENSE_ASPECTS, TENSE_TIMES } from './model/types';
+export { LEVELS, TENSE_ASPECTS, TENSE_TIMES } from './model/types';
 export { parseInline } from './model/markup';
 
 export {

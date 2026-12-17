@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { Category, TopicId, TopicStatus } from '@/features/lessons';
 import { AppText } from '@/ui/app-text';
+import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
 import { Icon } from '@/ui/icon';
 import { SketchCard } from '@/ui/sketch-card';
@@ -9,6 +10,7 @@ import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import { categoryCountLine } from '../category-count-line';
 import { categoryCounts } from '../model/category-counts';
+import { levelRange } from '../model/level-range';
 import { categoryCardLabel } from './category-card-label';
 import { CATEGORY_ICONS, type CardCategoryId } from './category-icons';
 
@@ -23,6 +25,7 @@ const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
     pressed: { opacity: 0.6 },
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    range: { alignSelf: 'flex-start' },
     text: { flex: 1, gap: spacing.xs },
   }),
 );
@@ -31,13 +34,14 @@ const themed = createThemedStyles(({ spacing }) =>
 export function CategoryCard({ category, topics, isLearned, onPress }: CategoryCardProps) {
   const styles = useThemedStyles(themed);
   const counts = categoryCounts(topics, isLearned);
+  const range = levelRange(topics);
   const ready = counts.written > 0;
   const iconColor = ready ? 'accentText' : 'inkMuted';
 
   return (
     <Pressable
       role="link"
-      accessibilityLabel={categoryCardLabel(category, counts)}
+      accessibilityLabel={categoryCardLabel(category, range, counts)}
       onPress={onPress}
       style={({ pressed }) => pressed && styles.pressed}
     >
@@ -48,6 +52,11 @@ export function CategoryCard({ category, topics, isLearned, onPress }: CategoryC
             <Heading level={3} tone={ready ? undefined : 'inkMuted'}>
               {category.title}
             </Heading>
+            {range !== undefined && (
+              <View style={styles.range}>
+                <Chip>{range}</Chip>
+              </View>
+            )}
             <AppText>{category.summary}</AppText>
             <AppText variant="caption">{categoryCountLine(counts)}</AppText>
           </View>

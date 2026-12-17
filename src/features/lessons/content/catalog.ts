@@ -132,30 +132,35 @@ export const topics = [
     categoryId: 'tense-guide',
     title: 'Jak wybrać czas?',
     summary: 'Dwa pytania, które prowadzą do właściwego czasu, i pułapki z polskiego.',
+    level: 'A2',
   },
   {
     id: 'present-simple-vs-continuous',
     categoryId: 'tense-guide',
     title: 'Present Simple czy Continuous?',
     summary: 'Co robisz zwykle, a co dzieje się teraz.',
+    level: 'A2',
   },
   {
     id: 'will-vs-going-to',
     categoryId: 'tense-guide',
     title: 'will czy going to?',
     summary: 'Decyzja w chwili mówienia czy wcześniejszy plan.',
+    level: 'A2',
   },
   {
     id: 'present-perfect-vs-past-simple',
     categoryId: 'tense-guide',
     title: 'Present Perfect czy Past Simple?',
     summary: 'Przeszłość ważna teraz czy zamknięta przeszłość z datą.',
+    level: 'B1',
   },
   {
     id: 'articles',
     categoryId: 'nouns-and-articles',
     title: 'Przedimki a / an / the',
     summary: 'Kiedy mówimy a, an albo the, a kiedy nie używamy przedimka wcale.',
+    level: 'A1',
   },
 ] as const satisfies readonly Topic[];
 

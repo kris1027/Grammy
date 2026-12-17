@@ -51,6 +51,7 @@ export function CategoryScreen() {
               topicId={topic.id}
               variant="plain"
               showSummary
+              showLevel
               learned={isLearned(topic.id)}
               onPress={() => openTopic(topic.id)}
             />
