@@ -2,13 +2,11 @@ import { Link, Stack } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { Heading } from '@/ui/heading';
-import { Screen } from '@/ui/screen';
+import { Screen, UNDER_HEADER_EDGES } from '@/ui/screen';
 import { TextLink } from '@/ui/text-link';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 export const BACK_HOME = 'Wróć do strony głównej';
-
-const UNDER_HEADER = ['left', 'right', 'bottom'] as const;
 
 export type NotFoundPageProps = {
   /** Polish, for example `Nie znaleziono lekcji`. */
@@ -26,7 +24,7 @@ export function NotFoundPage({ title }: NotFoundPageProps) {
   const styles = useThemedStyles(themed);
 
   return (
-    <Screen edges={UNDER_HEADER}>
+    <Screen edges={UNDER_HEADER_EDGES}>
       <Stack.Screen options={{ title: '' }} />
       <View style={styles.page}>
         <Heading level={1}>{title}</Heading>

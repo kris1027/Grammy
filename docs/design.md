@@ -75,7 +75,7 @@ One file each, named exports.
 
 | Part | What it is |
 |---|---|
-| `Screen` | Safe area root on `paper`, `lg` side padding, `xl` bottom padding, scrolls by default. Under a native header pass `edges={['left', 'right', 'bottom']}`. `onScroll` and `scrollEventThrottle` (default 16) go straight to the `ScrollView` |
+| `Screen` | Safe area root on `paper`, `lg` side padding, `xl` bottom padding, scrolls by default. Under a native header pass `edges={UNDER_HEADER_EDGES}`. `onScroll` and `scrollEventThrottle` (default 16) go straight to the `ScrollView` |
 | `Heading` | Patrick Hand, levels 1 to 3, `role="heading"`, capped at 1.5 times. Optional `tone` (a text colour key) and `accessibilityLabel` |
 | `AppText` | System font text. Variants `body`, `muted`, `caption`, `strong`, `callout`; `italic`; `tone` picks one of the text colour keys |
 | `SketchCard` | `surface` fill, 2 pt outline, radius `md`, offset shadow. Variant `accent` fills `accentSoft` and only holds `ink`, `inkMuted` or `accentText` text. `fill` grows the card to fill its parent, so cards side by side match heights |

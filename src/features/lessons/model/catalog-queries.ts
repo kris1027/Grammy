@@ -26,6 +26,10 @@ export type CatalogQueries<Id extends string = string, CategoryId extends string
   readonly getLessonExample: (id: unknown) => Example | undefined;
 };
 
+/** Looks items up by id. When two share an id, the first one wins. */
+const byId = <T extends { readonly id: string }>(items: readonly T[]): ReadonlyMap<string, T> =>
+  new Map([...items].reverse().map((item) => [item.id, item]));
+
 /**
  * Builds every catalog lookup from plain data, so tests can pass fixtures.
  * Lookups go through a Map, so ids like "constructor" or "__proto__" find nothing.
@@ -35,12 +39,8 @@ export const createQueries = <Id extends string, CategoryId extends string>(
   topics: readonly Topic<Id>[],
   lessonsById: LessonsById<NoInfer<Id>>,
 ): CatalogQueries<Id, CategoryId> => {
-  const categoryById = new Map<string, Category<CategoryId>>(
-    [...categories].reverse().map((category) => [category.id, category]),
-  );
-  const topicById = new Map<string, Topic<Id>>(
-    [...topics].reverse().map((topic) => [topic.id, topic]),
-  );
+  const categoryById = byId(categories);
+  const topicById = byId(topics);
   const lessonByTopicId = new Map<string, Lesson<Id>>(
     Object.entries<Lesson<Id> | undefined>(lessonsById).flatMap(([id, lesson]) =>
       lesson === undefined ? [] : [[id, lesson] as const],

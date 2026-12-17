@@ -5,7 +5,7 @@ import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
 import { Icon } from '@/ui/icon';
 import { SketchCard } from '@/ui/sketch-card';
-import { withoutFinalPeriod } from '@/ui/spoken-text';
+import { joinLabel, withoutFinalPeriod } from '@/ui/spoken-text';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import type { TopicId } from '../content/catalog';
@@ -69,15 +69,13 @@ export function TopicCard({
   const tile = layout === 'tile';
   const baseLabel =
     accessibilityLabel ??
-    [
+    joinLabel([
       topic.title,
       topic.subtitle,
       showLevel && topic.level !== undefined ? `poziom ${topic.level}` : undefined,
       written ? undefined : NOT_WRITTEN_CAPTION.toLowerCase(),
       showLevel ? withoutFinalPeriod(topic.summary) : undefined,
-    ]
-      .filter((part) => part !== undefined)
-      .join(', ');
+    ]);
   const label = learned ? `${baseLabel}, ${LEARNED_LABEL_PART}` : baseLabel;
 
   const text = (

@@ -1,8 +1,8 @@
 import type { Category } from '@/features/lessons';
-import { withoutFinalPeriod } from '@/ui/spoken-text';
+import { joinLabel, withoutFinalPeriod } from '@/ui/spoken-text';
 
-import { categoryCountLine } from '../category-count-line';
-import { CATEGORY_NOT_READY } from '../grammar-map-copy';
+import { spokenCountLine } from '../category-count-line';
+import { spokenLevel } from '../grammar-map-copy';
 import type { CategoryCounts } from '../model/category-counts';
 
 /** What VoiceOver reads for the whole card (spec 0009, AC-11). */
@@ -11,11 +11,9 @@ export const categoryCardLabel = (
   range: string | undefined,
   counts: CategoryCounts,
 ): string =>
-  [
+  joinLabel([
     category.title,
-    range === undefined ? undefined : `poziom ${range}`,
-    counts.written === 0 ? CATEGORY_NOT_READY.toLowerCase() : categoryCountLine(counts),
+    range === undefined ? undefined : spokenLevel(range),
+    spokenCountLine(counts),
     withoutFinalPeriod(category.summary),
-  ]
-    .filter((part) => part !== undefined)
-    .join(', ');
+  ]);

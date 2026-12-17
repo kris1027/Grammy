@@ -5,14 +5,12 @@ import { getCategory, listTopics, NotFoundPage, openTopic, TopicCard } from '@/f
 import { useProgress } from '@/features/progress';
 import { AppText } from '@/ui/app-text';
 import { Heading } from '@/ui/heading';
-import { Screen } from '@/ui/screen';
+import { Screen, UNDER_HEADER_EDGES } from '@/ui/screen';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import { categoryCountLine } from '../category-count-line';
 import { CATEGORY_NOT_FOUND } from '../grammar-map-copy';
 import { categoryCounts } from '../model/category-counts';
-
-const UNDER_HEADER = ['left', 'right', 'bottom'] as const;
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
@@ -37,7 +35,7 @@ export function CategoryScreen() {
   const topics = listTopics(category.id);
 
   return (
-    <Screen edges={UNDER_HEADER}>
+    <Screen edges={UNDER_HEADER_EDGES}>
       <View style={styles.page}>
         <View style={styles.top}>
           <Heading level={1}>{category.title}</Heading>

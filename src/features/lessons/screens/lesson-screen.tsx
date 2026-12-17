@@ -11,7 +11,7 @@ import {
 import { AppText } from '@/ui/app-text';
 import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
-import { Screen } from '@/ui/screen';
+import { Screen, UNDER_HEADER_EDGES } from '@/ui/screen';
 import { SketchCard } from '@/ui/sketch-card';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
@@ -28,8 +28,6 @@ export const DRAFT_CHIP = 'Wersja robocza';
 export const NOT_WRITTEN_TEXT = 'Ta lekcja jeszcze nie powstała.';
 export const NOT_FOUND_TITLE = 'Nie znaleziono lekcji';
 export const SEE_ALSO = 'Zobacz też';
-
-const UNDER_HEADER = ['left', 'right', 'bottom'] as const;
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
@@ -112,7 +110,7 @@ function TopicPage({ topic, draft, children }: TopicPageProps) {
   };
 
   return (
-    <Screen edges={UNDER_HEADER} onScroll={onScroll}>
+    <Screen edges={UNDER_HEADER_EDGES} onScroll={onScroll}>
       <Stack.Screen options={{ title: titleVisible ? topic.title : '' }} />
       <View style={styles.page}>
         <View testID="page-top" style={styles.top} onLayout={onTopLayout}>

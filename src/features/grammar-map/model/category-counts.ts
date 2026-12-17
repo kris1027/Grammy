@@ -6,6 +6,9 @@ export type CategoryCounts = {
   readonly learned: number;
 };
 
+/** False while a category has no written lesson: its card is muted and has no count. */
+export const hasWrittenLessons = ({ written }: CategoryCounts): boolean => written > 0;
+
 /** Worked out on every render, never stored. */
 export const categoryCounts = (
   topics: readonly TopicStatus<TopicId>[],

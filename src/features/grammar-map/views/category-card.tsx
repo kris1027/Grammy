@@ -9,7 +9,7 @@ import { SketchCard } from '@/ui/sketch-card';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import { categoryCountLine } from '../category-count-line';
-import { categoryCounts } from '../model/category-counts';
+import { categoryCounts, hasWrittenLessons } from '../model/category-counts';
 import { levelRange } from '../model/level-range';
 import { categoryCardLabel } from './category-card-label';
 import { CATEGORY_ICONS, type CardCategoryId } from './category-icons';
@@ -35,7 +35,7 @@ export function CategoryCard({ category, topics, isLearned, onPress }: CategoryC
   const styles = useThemedStyles(themed);
   const counts = categoryCounts(topics, isLearned);
   const range = levelRange(topics);
-  const ready = counts.written > 0;
+  const ready = hasWrittenLessons(counts);
   const iconColor = ready ? 'accentText' : 'inkMuted';
 
   return (
