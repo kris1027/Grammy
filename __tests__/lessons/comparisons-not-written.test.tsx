@@ -3,6 +3,7 @@ import { renderRouter, screen } from 'expo-router/testing-library';
 import { useColorScheme } from 'react-native';
 
 import RootLayout from '@/app/_layout';
+import CategoryRoute from '@/app/category/[id]';
 import HomeScreen from '@/app/index';
 import LessonRoute from '@/app/lesson/[id]';
 import { NOT_WRITTEN_TEXT } from '@/features/lessons/screens/lesson-screen';
@@ -27,6 +28,7 @@ jest.mock('@/features/lessons/views/queries', () => {
 const routes = {
   _layout: RootLayout,
   index: HomeScreen,
+  'category/[id]': CategoryRoute,
   'lesson/[id]': LessonRoute,
 };
 
@@ -40,10 +42,10 @@ afterEach(() => {
 });
 
 test('a missing comparison shows a not written card that opens the not written page (covers: AC-13)', async () => {
-  await renderRouter(routes, { initialUrl: '/' });
+  await renderRouter(routes, { initialUrl: '/category/tense-guide' });
 
   const card = screen.getByRole('link', {
-    name: 'will czy going to?, lekcja jeszcze niegotowa',
+    name: 'will czy going to?, poziom A2, lekcja jeszcze niegotowa, Decyzja w chwili mówienia czy wcześniejszy plan',
   });
   await fireEvent.press(card);
 

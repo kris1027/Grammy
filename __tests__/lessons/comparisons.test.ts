@@ -6,13 +6,17 @@ import {
   type Block,
   TopicId,
 } from '@/features/lessons';
-import { spacing } from '@/ui/theme';
-import { columnMinWidths, tableNeedsScroll } from '@/ui/sketch-table';
 
-// The comparison template from spec 0008. Driven by the `comparisons` category, so a new
-// pair is checked here once its two side names are added to PAIR_SIDES.
+import { MAX_CELL, tableFitsPhone } from '../../test-fixtures/topic-template';
 
-const COMPARISONS = 'comparisons';
+// The comparison template from spec 0008. The pairs share the `tense-guide` category with
+// the guide lesson (spec 0009), so a new pair is listed here and in PAIR_SIDES.
+
+const PAIRS = [
+  'present-simple-vs-continuous',
+  'will-vs-going-to',
+  'present-perfect-vs-past-simple',
+] as const satisfies readonly TopicId[];
 
 /** The `[<A>, <B>]` names of each pair, used in section titles and table headers (AC-3). */
 const PAIR_SIDES: Readonly<Partial<Record<TopicId, readonly [string, string]>>> = {
@@ -50,10 +54,6 @@ const GOING_TO_FORMULA = {
   parts: ['am / is / are', '+ going to', '+ forma podstawowa'],
 };
 
-const MAX_CELL = 40;
-/** The narrowest iPhone (375 points) minus the `Screen` side padding (spec 0008). */
-const PHONE_WIDTH = 375 - 2 * spacing.lg;
-
 const lessonOf = (id: TopicId) => {
   const found = getLesson(id);
   if (found.kind !== 'ok') throw new Error(`${id} is not written`);
@@ -66,22 +66,22 @@ const linksIn = (text: string): readonly string[] =>
 const tablesOf = (blocks: readonly Block[]) =>
   blocks.flatMap((block) => (block.type === 'table' ? [block] : []));
 
-const pairs = listTopics(COMPARISONS).map((topic) => topic.id);
+const pairTopics = listTopics('tense-guide').filter((topic) => topic.id !== 'choosing-a-tense');
 
-test('the category holds the three pairs in order, with no tense slot (covers: AC-1)', () => {
-  expect(listTopics(COMPARISONS).map((t) => [t.id, t.title, t.isWritten])).toEqual([
+test('the guide category holds the three pairs in order, with no tense slot (covers: AC-1, spec 0009 AC-1)', () => {
+  expect(pairTopics.map((t) => [t.id, t.title, t.isWritten])).toEqual([
     ['present-simple-vs-continuous', 'Present Simple czy Continuous?', true],
-    ['present-perfect-vs-past-simple', 'Present Perfect czy Past Simple?', true],
     ['will-vs-going-to', 'will czy going to?', true],
+    ['present-perfect-vs-past-simple', 'Present Perfect czy Past Simple?', true],
   ]);
-  listTopics(COMPARISONS).forEach((topic) => {
+  pairTopics.forEach((topic) => {
     expect(topic.tense).toBeUndefined();
     expect(topic.subtitle).toBeUndefined();
     expect(topic.summary.trim()).not.toBe('');
   });
 });
 
-describe.each(pairs)('comparison %s', (id) => {
+describe.each(PAIRS)('comparison %s', (id) => {
   const sides = PAIR_SIDES[id];
   if (sides === undefined) throw new Error(`add ${id} to PAIR_SIDES`);
   const [a, b] = sides;
@@ -167,13 +167,9 @@ describe.each(pairs)('comparison %s', (id) => {
   });
 
   test('every table fits a 375 point iPhone at the default text size (covers: AC-10)', () => {
-    tablesOf(lesson.sections.flatMap((s) => s.blocks)).forEach((table) => {
-      const header = (table.header ?? []).map(plainText);
-      const rows = table.rows.map((row) => row.map(plainText));
-      const columns = Math.max(header.length, ...rows.map((row) => row.length));
-      const widths = columnMinWidths([header, ...rows], columns, 1);
-      expect(tableNeedsScroll(widths, PHONE_WIDTH)).toBe(false);
-    });
+    tablesOf(lesson.sections.flatMap((s) => s.blocks)).forEach((table) =>
+      expect(tableFitsPhone(table)).toBe(true),
+    );
   });
 
   test('lists its two lessons as related (covers: AC-11)', () => {

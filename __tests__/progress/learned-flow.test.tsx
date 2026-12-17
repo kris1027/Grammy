@@ -5,6 +5,7 @@ import { renderRouter, screen } from 'expo-router/testing-library';
 import { useColorScheme } from 'react-native';
 
 import RootLayout from '@/app/_layout';
+import CategoryRoute from '@/app/category/[id]';
 import HomeScreen from '@/app/index';
 import LessonRoute from '@/app/lesson/[id]';
 import { PROGRESS_KEY } from '@/features/progress/storage';
@@ -24,6 +25,7 @@ jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
 const routes = {
   _layout: RootLayout,
   index: HomeScreen,
+  'category/[id]': CategoryRoute,
   'lesson/[id]': LessonRoute,
 };
 
@@ -142,7 +144,10 @@ test('after a restart the marks and Kontynuuj are there on the first render (cov
   expect(screen.getByRole('link', { name: 'Kontynuuj lekcję: Future Simple' })).toBeOnTheScreen();
   // Articles is learned but is not a tense, so it does not count (AC-3).
   expect(screen.getByText('Nauczone: 1 z 4 gotowych lekcji')).toBeOnTheScreen();
-  expect(screen.getByRole('link', { name: /^Przedimki.*, nauczone$/ })).toBeOnTheScreen();
+  // Its category card counts it instead (spec 0009, AC-4).
+  expect(
+    screen.getByRole('link', { name: /^Rzeczowniki.*Nauczone: 1 z 1 gotowej lekcji/ }),
+  ).toBeOnTheScreen();
 
   await fireEvent.press(screen.getByRole('link', { name: 'Kontynuuj lekcję: Future Simple' }));
 
@@ -319,3 +324,30 @@ test.each(['light', 'dark'] as const)(
     expect(check.props.tintColor).toBe(themes[mode].colors.success);
   },
 );
+
+test('marking a lesson opened from a category updates the page and the home card (covers: spec 0009 AC-10)', async () => {
+  await open('/');
+  await fireEvent.press(screen.getByRole('link', { name: /^Rzeczowniki i przedimki/ }));
+  expect(screen).toHavePathname('/category/nouns-and-articles');
+  expect(screen.getByText('Nauczone: 0 z 1 gotowej lekcji')).toBeOnTheScreen();
+
+  await fireEvent.press(screen.getByRole('link', { name: /^Przedimki/ }));
+  expect(screen).toHavePathname('/lesson/articles');
+  await fireEvent.press(markButton());
+
+  await back();
+  expect(screen).toHavePathname('/category/nouns-and-articles');
+  expect(screen.getByText('Nauczone: 1 z 1 gotowej lekcji')).toBeOnTheScreen();
+  expect(screen.getByRole('link', { name: /^Przedimki.*, nauczone$/ })).toBeOnTheScreen();
+
+  await back();
+  expect(screen).toHavePathname('/');
+  expect(
+    screen.getByRole('link', { name: /^Rzeczowniki.*Nauczone: 1 z 1 gotowej lekcji/ }),
+  ).toBeOnTheScreen();
+  expect(saved()).toEqual({
+    version: 1,
+    learned: [{ topicId: 'articles', learnedAt: expect.any(String) }],
+    lastTopicId: 'articles',
+  });
+});

@@ -1,9 +1,11 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/ui/app-text';
+import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
 import { Icon } from '@/ui/icon';
 import { SketchCard } from '@/ui/sketch-card';
+import { joinLabel, withoutFinalPeriod } from '@/ui/spoken-text';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import type { TopicId } from '../content/catalog';
@@ -23,6 +25,11 @@ export type TopicCardProps = {
   readonly layout?: 'row' | 'tile';
   /** Default false. Shows the topic summary under the subtitle. */
   readonly showSummary?: boolean;
+  /**
+   * Default false. Shows the level under the subtitle, and adds the level and the summary
+   * to the label (spec 0009). Only the category page uses it.
+   */
+  readonly showLevel?: boolean;
   /** Replaces the label built from the title, subtitle and written state. */
   readonly accessibilityLabel?: string;
   /** Default false. Adds the `Nauczone` mark and `, nauczone` to the label (spec 0006). */
@@ -37,6 +44,7 @@ const themed = createThemedStyles(({ spacing }) =>
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     text: { flex: 1, gap: spacing.xs },
     tileText: { gap: spacing.xs },
+    level: { alignSelf: 'flex-start' },
     learned: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
     learnedText: { flexShrink: 1 },
   }),
@@ -48,6 +56,7 @@ export function TopicCard({
   variant,
   layout = 'row',
   showSummary = false,
+  showLevel = false,
   accessibilityLabel,
   learned = false,
   onPress,
@@ -60,9 +69,13 @@ export function TopicCard({
   const tile = layout === 'tile';
   const baseLabel =
     accessibilityLabel ??
-    [topic.title, topic.subtitle, written ? undefined : NOT_WRITTEN_CAPTION.toLowerCase()]
-      .filter((part) => part !== undefined)
-      .join(', ');
+    joinLabel([
+      topic.title,
+      topic.subtitle,
+      showLevel && topic.level !== undefined ? `poziom ${topic.level}` : undefined,
+      written ? undefined : NOT_WRITTEN_CAPTION.toLowerCase(),
+      showLevel ? withoutFinalPeriod(topic.summary) : undefined,
+    ]);
   const label = learned ? `${baseLabel}, ${LEARNED_LABEL_PART}` : baseLabel;
 
   const text = (
@@ -71,6 +84,11 @@ export function TopicCard({
         {topic.title}
       </Heading>
       {topic.subtitle !== undefined && <AppText variant="muted">{topic.subtitle}</AppText>}
+      {showLevel && topic.level !== undefined && (
+        <View style={styles.level}>
+          <Chip>{topic.level}</Chip>
+        </View>
+      )}
       {showSummary && <AppText>{topic.summary}</AppText>}
       {!written && <AppText variant="caption">{NOT_WRITTEN_CAPTION}</AppText>}
       {learned && (

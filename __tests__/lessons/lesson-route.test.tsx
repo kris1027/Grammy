@@ -6,8 +6,8 @@ import RootLayout from '@/app/_layout';
 import HomeScreen from '@/app/index';
 import LessonRoute from '@/app/lesson/[id]';
 import { getLesson } from '@/features/lessons';
+import { BACK_HOME } from '@/features/lessons/screens/not-found-page';
 import {
-  BACK_HOME,
   DRAFT_CHIP,
   NOT_FOUND_TITLE,
   NOT_WRITTEN_TEXT,
@@ -284,4 +284,25 @@ test.each([
   expect(screen.queryByText(DRAFT_CHIP)).not.toBeOnTheScreen();
   expect(screen.getAllByTestId('number-badge', { includeHiddenElements: true })).toHaveLength(8);
   expect(screen.getByRole('heading', { name: SEE_ALSO })).toBeOnTheScreen();
+});
+
+test('a topic outside the tenses shows its level before the draft chip; a tense shows none (spec 0009, covers: AC-8)', async () => {
+  await open('/lesson/articles');
+  const texts = screen.getAllByText(/^(Poziom A1|Wersja robocza)$/);
+  expect(texts.map((node) => node.props.children)).toEqual(['Poziom A1', DRAFT_CHIP]);
+
+  await open('/lesson/present-simple');
+  expect(screen.queryByText(/^Poziom /)).toBeNull();
+});
+
+test('a topic that is not written yet still shows its level (spec 0009, covers: AC-8)', async () => {
+  mockGetLesson.mockImplementation((id) => {
+    const lookup = realGetLesson(id);
+    return lookup.kind === 'ok' ? { kind: 'not-written', topic: lookup.topic } : lookup;
+  });
+  await open('/lesson/articles');
+
+  expect(screen.getByText('Poziom A1')).toBeOnTheScreen();
+  expect(screen.getByText(NOT_WRITTEN_TEXT)).toBeOnTheScreen();
+  expect(screen.queryByText(DRAFT_CHIP)).toBeNull();
 });

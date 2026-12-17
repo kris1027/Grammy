@@ -13,11 +13,14 @@ import { createThemedStyles, useThemedStyles } from './themed-styles';
 
 const ALL_EDGES: readonly Edge[] = ['top', 'right', 'bottom', 'left'];
 
+/** For a screen under a native header, which already covers the top safe area. */
+export const UNDER_HEADER_EDGES: readonly Edge[] = ['left', 'right', 'bottom'];
+
 export type ScreenProps = {
   readonly children: ReactNode;
   /** Default true. */
   readonly scroll?: boolean;
-  /** Default all four. Under a native header pass ['left', 'right', 'bottom']. */
+  /** Default all four. Under a native header pass `UNDER_HEADER_EDGES`. */
   readonly edges?: readonly Edge[];
   /** Passed to the ScrollView. Ignored when `scroll` is false. */
   readonly onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;

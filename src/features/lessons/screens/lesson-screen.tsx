@@ -1,4 +1,4 @@
-import { Link, Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   StyleSheet,
@@ -11,9 +11,8 @@ import {
 import { AppText } from '@/ui/app-text';
 import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
-import { Screen } from '@/ui/screen';
+import { Screen, UNDER_HEADER_EDGES } from '@/ui/screen';
 import { SketchCard } from '@/ui/sketch-card';
-import { TextLink } from '@/ui/text-link';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import type { TopicId } from '../content/catalog';
@@ -22,21 +21,19 @@ import { SectionView } from '../views/block-view';
 import { getLesson } from '../views/queries';
 import { TopicCard } from '../views/topic-card';
 import { isHeaderTitleVisible } from './header-title';
+import { NotFoundPage } from './not-found-page';
 import { openTopic } from './open-topic';
 
 export const DRAFT_CHIP = 'Wersja robocza';
 export const NOT_WRITTEN_TEXT = 'Ta lekcja jeszcze nie powstała.';
 export const NOT_FOUND_TITLE = 'Nie znaleziono lekcji';
-export const BACK_HOME = 'Wróć do strony głównej';
 export const SEE_ALSO = 'Zobacz też';
-
-const UNDER_HEADER = ['left', 'right', 'bottom'] as const;
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
     page: { gap: spacing.xl, paddingTop: spacing.lg },
     top: { gap: spacing.sm },
-    chip: { alignSelf: 'flex-start' },
+    chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
     sections: { gap: spacing.xxl },
     cards: { gap: spacing.md },
   }),
@@ -70,7 +67,7 @@ export function LessonScreen({
     if (shownId !== undefined) onLessonShown?.(shownId);
   }, [shownId, onLessonShown]);
 
-  if (lookup.kind === 'unknown') return <NotFound />;
+  if (lookup.kind === 'unknown') return <NotFoundPage title={NOT_FOUND_TITLE} />;
 
   return (
     <TopicPage
@@ -98,7 +95,7 @@ type TopicPageProps = {
   readonly children: ReactNode;
 };
 
-/** The shared top (title, subtitle, draft chip, summary) and the header title on scroll. */
+/** The shared top (title, subtitle, level and draft chips, summary) and the header title on scroll. */
 function TopicPage({ topic, draft, children }: TopicPageProps) {
   const styles = useThemedStyles(themed);
   const [headingBottom, setHeadingBottom] = useState<number | undefined>(undefined);
@@ -113,15 +110,16 @@ function TopicPage({ topic, draft, children }: TopicPageProps) {
   };
 
   return (
-    <Screen edges={UNDER_HEADER} onScroll={onScroll}>
+    <Screen edges={UNDER_HEADER_EDGES} onScroll={onScroll}>
       <Stack.Screen options={{ title: titleVisible ? topic.title : '' }} />
       <View style={styles.page}>
         <View testID="page-top" style={styles.top} onLayout={onTopLayout}>
           <Heading level={1}>{topic.title}</Heading>
           {topic.subtitle !== undefined && <AppText variant="muted">{topic.subtitle}</AppText>}
-          {draft && (
-            <View style={styles.chip}>
-              <Chip>{DRAFT_CHIP}</Chip>
+          {(topic.level !== undefined || draft) && (
+            <View style={styles.chips}>
+              {topic.level !== undefined && <Chip>{`Poziom ${topic.level}`}</Chip>}
+              {draft && <Chip>{DRAFT_CHIP}</Chip>}
             </View>
           )}
         </View>
@@ -172,21 +170,5 @@ function LessonBody({ currentId, sections, related, isLearned, end }: LessonBody
         </View>
       )}
     </>
-  );
-}
-
-function NotFound() {
-  const styles = useThemedStyles(themed);
-
-  return (
-    <Screen edges={UNDER_HEADER}>
-      <Stack.Screen options={{ title: '' }} />
-      <View style={styles.page}>
-        <Heading level={1}>{NOT_FOUND_TITLE}</Heading>
-        <Link href="/" dismissTo asChild>
-          <TextLink>{BACK_HOME}</TextLink>
-        </Link>
-      </View>
-    </Screen>
   );
 }

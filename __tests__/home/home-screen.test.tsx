@@ -64,7 +64,7 @@ const tileLabels = () =>
     .map((node) => String(node.props.accessibilityLabel))
     .filter(
       (label) =>
-        label !== START_LABEL && label !== GUIDE_CARD_LABEL && !label.startsWith('Przedimki'),
+        label !== START_LABEL && label !== GUIDE_CARD_LABEL && !label.startsWith('Rzeczowniki'),
     );
 
 const headings = () => screen.getAllByRole('heading').map((node) => String(node.props.children));
@@ -225,12 +225,15 @@ test.each([sizes.gridMaxFontScale, 1.35, 3.1])(
   },
 );
 
-test('other topics lists articles, which open their lesson (covers: AC-7)', async () => {
+test('other topics shows a category card, which opens its page (covers: AC-7, spec 0009 AC-3, AC-6)', async () => {
   await render(<HomeScreen />);
 
-  const card = screen.getByRole('link', { name: /^Przedimki a \/ an \/ the/ });
-  await fireEvent.press(card);
-  expect(mockPush).toHaveBeenCalledWith({ pathname: '/lesson/[id]', params: { id: 'articles' } });
+  expect(screen.queryByRole('link', { name: /^Przedimki/ })).toBeNull();
+  await fireEvent.press(screen.getByRole('link', { name: /^Rzeczowniki i przedimki/ }));
+  expect(mockPush).toHaveBeenCalledWith({
+    pathname: '/category/[id]',
+    params: { id: 'nouns-and-articles' },
+  });
 });
 
 test('with only the tenses category, the other topics section is gone (covers: AC-7)', async () => {
@@ -240,7 +243,7 @@ test('with only the tenses category, the other topics section is gone (covers: A
   await render(<HomeScreen />);
 
   expect(screen.queryByRole('heading', { name: 'Inne tematy' })).toBeNull();
-  expect(screen.queryByRole('link', { name: /^Przedimki/ })).toBeNull();
+  expect(screen.queryByRole('link', { name: /^Rzeczowniki/ })).toBeNull();
 });
 
 describe.each([1, 1.35])('missing data at font scale %s (covers: AC-2, AC-9)', (scale) => {
@@ -276,6 +279,13 @@ test.each(['light', 'dark'] as const)('uses the %s theme colours (covers: AC-10)
 });
 
 describe('learned count line (spec 0006, covers: AC-3)', () => {
+  // Category cards have their own count line (spec 0009), so only the map is on screen here.
+  beforeEach(() => {
+    jest
+      .mocked(listCategories)
+      .mockImplementation(() => actual.listCategories().filter((c) => c.id === 'tenses'));
+  });
+
   /** The real grid with only the ids in `written` counted as written. */
   const gridWith = (written: readonly string[]) => () => {
     const grid = actual.getTenseGrid();

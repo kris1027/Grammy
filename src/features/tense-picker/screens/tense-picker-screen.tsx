@@ -19,7 +19,7 @@ import {
 import { useProgress } from '@/features/progress';
 import { AppText } from '@/ui/app-text';
 import { Heading } from '@/ui/heading';
-import { Screen } from '@/ui/screen';
+import { Screen, UNDER_HEADER_EDGES } from '@/ui/screen';
 import { TextLink } from '@/ui/text-link';
 import { sizes, spacing } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
@@ -39,7 +39,6 @@ import { ChoiceCard } from '../views/choice-card';
 import { ChoiceGroup } from '../views/choice-group';
 import { PickerResult } from '../views/picker-result';
 
-const UNDER_HEADER = ['left', 'right', 'bottom'] as const;
 const GUIDE_TOPIC_ID: TopicId = 'choosing-a-tense';
 const PAGE_PADDING_TOP = spacing.lg;
 
@@ -101,7 +100,7 @@ export function TensePickerScreen() {
   };
 
   return (
-    <Screen edges={UNDER_HEADER} scrollRef={scrollRef}>
+    <Screen edges={UNDER_HEADER_EDGES} scrollRef={scrollRef}>
       <View style={styles.page}>
         <View style={styles.intro}>
           <AppText>{PICKER_INTRO}</AppText>

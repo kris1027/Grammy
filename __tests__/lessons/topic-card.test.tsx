@@ -135,3 +135,51 @@ describe('learned mark (spec 0006)', () => {
     expect(mark).toHaveStyle({ flexDirection: 'row' });
   });
 });
+
+describe('level (spec 0009)', () => {
+  test('showLevel adds a bare level chip and reads the level and summary (covers: AC-7, AC-11)', async () => {
+    await render(
+      <TopicCard
+        topicId="articles"
+        variant="plain"
+        showSummary
+        showLevel
+        learned
+        onPress={jest.fn()}
+      />,
+    );
+
+    expect(screen.getByText('A1')).toBeOnTheScreen();
+    expect(
+      screen.getByRole('link', {
+        name: 'Przedimki a / an / the, poziom A1, Kiedy mówimy a, an albo the, a kiedy nie używamy przedimka wcale, nauczone',
+      }),
+    ).toBeOnTheScreen();
+  });
+
+  test('a tense has no chip and no level in its label (covers: AC-7, AC-11)', async () => {
+    await render(
+      <TopicCard
+        topicId="past-continuous"
+        variant="plain"
+        showSummary
+        showLevel
+        onPress={jest.fn()}
+      />,
+    );
+
+    expect(screen.queryByText(/^[ABC][12]$/)).toBeNull();
+    expect(
+      screen.getByRole('link', {
+        name: 'Past Continuous, czas przeszły ciągły, lekcja jeszcze niegotowa, Czynność, która była w trakcie w danym momencie w przeszłości',
+      }),
+    ).toBeOnTheScreen();
+  });
+
+  test('without showLevel a card shows and reads as before, even with its summary (covers: AC-7)', async () => {
+    await render(<TopicCard topicId="articles" variant="plain" showSummary onPress={jest.fn()} />);
+
+    expect(screen.queryByText('A1')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Przedimki a / an / the' })).toBeOnTheScreen();
+  });
+});

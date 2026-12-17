@@ -19,7 +19,7 @@ const lessonWith = (blocks: readonly Block[], extra: Partial<Lesson> = {}): Less
 
 // A small valid set. Each failing fixture below changes one thing.
 const base: Content = {
-  categories: [{ id: 'tenses', title: 'Czasy' }],
+  categories: [{ id: 'tenses', title: 'Czasy', summary: 'S' }],
   topics: [
     {
       id: 'present-simple',
@@ -64,24 +64,30 @@ test('the valid base fixture has no problems', () => {
 const failing: Readonly<Record<ContentRule, Content>> = {
   'duplicate-category-id': {
     ...base,
-    categories: [...base.categories, { id: 'tenses', title: 'Znowu' }],
+    categories: [...base.categories, { id: 'tenses', title: 'Znowu', summary: 'S' }],
   },
   'duplicate-topic-id': {
     ...base,
-    topics: [...base.topics, { id: 'past-simple', categoryId: 'tenses', title: 'X', summary: 'Y' }],
+    topics: [
+      ...base.topics,
+      { id: 'past-simple', categoryId: 'tenses', title: 'X', summary: 'Y', level: 'A1' },
+    ],
   },
   'bad-id-format': {
     ...base,
-    categories: [{ id: 'Tenses', title: 'Czasy' }],
+    categories: [{ id: 'Tenses', title: 'Czasy', summary: 'S' }],
     topics: base.topics.map((t) => ({ ...t, categoryId: 'Tenses' })),
   },
   'unknown-category': {
     ...base,
-    topics: [...base.topics, { id: 'articles', categoryId: 'nouns', title: 'X', summary: 'Y' }],
+    topics: [
+      ...base.topics,
+      { id: 'articles', categoryId: 'nouns', title: 'X', summary: 'Y', level: 'A1' },
+    ],
   },
   'empty-category': {
     ...base,
-    categories: [...base.categories, { id: 'verbs', title: 'Czasowniki' }],
+    categories: [...base.categories, { id: 'verbs', title: 'Czasowniki', summary: 'S' }],
   },
   'lesson-without-topic': {
     ...base,
@@ -98,6 +104,20 @@ const failing: Readonly<Record<ContentRule, Content>> = {
         summary: 'Y',
         tense: { time: 'past', aspect: 'simple' },
       },
+    ],
+  },
+  'missing-level': {
+    ...base,
+    topics: [...base.topics, { id: 'guide', categoryId: 'tenses', title: 'X', summary: 'Y' }],
+  },
+  'level-on-tense': { ...base, topics: base.topics.map((t) => ({ ...t, level: 'A1' as const })) },
+  // The middle topic has no level, so the check must look further back than one topic.
+  'level-order': {
+    ...base,
+    topics: [
+      { id: 'hard', categoryId: 'tenses', title: 'X', summary: 'Y', level: 'B1' },
+      ...base.topics,
+      { id: 'easy', categoryId: 'tenses', title: 'X', summary: 'Y', level: 'A2' },
     ],
   },
   'dead-related': withLesson(lessonWith([{ type: 'text', text: 'x' }], { related: ['nope'] })),
@@ -205,4 +225,19 @@ test.each([3, 5])('accepts %i examples (covers: AC-8)', (count) => {
 
 test('an empty examples block reports only empty-block, not example-count (covers: AC-8)', () => {
   expect(run(withLesson(lessonWith([examples(0)]))).map((p) => p.rule)).toEqual(['empty-block']);
+});
+
+test('levels are compared only inside one category, and equal levels are fine (covers: spec 0009 AC-2)', () => {
+  expect(
+    run({
+      ...base,
+      categories: [...base.categories, { id: 'nouns', title: 'Rzeczowniki', summary: 'S' }],
+      topics: [
+        ...base.topics,
+        { id: 'a', categoryId: 'tenses', title: 'A', summary: 'S', level: 'C1' },
+        { id: 'b', categoryId: 'nouns', title: 'B', summary: 'S', level: 'A1' },
+        { id: 'c', categoryId: 'nouns', title: 'C', summary: 'S', level: 'A1' },
+      ],
+    }),
+  ).toEqual([]);
 });

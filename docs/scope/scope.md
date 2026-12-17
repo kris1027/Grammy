@@ -30,13 +30,14 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 9 | Remaining tense lessons | Slice 2 | done |
 | 10 | How to choose a tense | Slice 2 | done |
 | 11 | Common pairs compared | Slice 2 | done |
-| 12 | Full grammar map | Slice 3 | planned |
+| 12 | Full grammar map | Slice 3 | done |
 | 13 | Verb forms | Slice 4 | planned |
 | 14 | Conditionals, passive and reported speech | Slice 4 | planned |
 | 15 | Nouns, articles and quantifiers | Slice 5 | planned |
 | 16 | Pronouns, adjectives, adverbs and prepositions | Slice 5 | planned |
 | 17 | Sentences and clauses | Slice 5 | planned |
 | 18 | Advanced structures | Slice 6 | planned |
+| 19 | Words and spelling | Slice 5 | planned |
 
 ## Foundations
 
@@ -175,46 +176,60 @@ Side by side explanations of forms that are easy to mix up: Present Simple and P
 
 ## Slice 3: Growing beyond tenses
 
-### 12. Full grammar map · needs a decision
+### 12. Full grammar map · done
 Agree the complete list of topics (including how advanced it goes) and extend the home screen so you can browse them all. This is how you will know when "all English grammar" is covered.
-**Done when:** there is an agreed topic list assigned to features 13 to 18 (or new rows for gaps), and you can browse it by category with tenses still easy to find.
-- [ ] Design it (spec): `/architect full grammar map`
+**Done when:** there is an agreed topic list assigned to features 13 to 19, and you can browse it by category with tenses still easy to find.
+**Spec:** [0009](../specs/0009-full-grammar-map/index.md) · 79 topics in 16 categories, A1 to C1
+**Code:** code in `src/features/grammar-map/`, the catalog in `src/features/lessons/content/catalog.ts`, the lesson template checker in `test-fixtures/topic-template.ts` (tests in `__tests__/grammar-map/`, `__tests__/lessons/`)
+- [x] Design it (spec): `/architect full grammar map`
+- [x] Build it: `/develop full grammar map`
+  - [x] Thin thread: category cards on home, the `/category/[id]` page, comparisons merged into `tense-guide`, and the tests this changes (AC-1, AC-3, AC-4, AC-6, AC-9, AC-10)
+  - [x] Levels: the model, three validator rules, and level labels on cards and lessons (AC-2, AC-4, AC-7, AC-8)
+  - [x] The full list of 79 topics with icons, grey cards for empty categories, and VoiceOver labels (AC-1, AC-2, AC-5, AC-7, AC-11)
+  - [x] Lesson template checker and design notes (AC-12, AC-13, AC-14)
+  - [x] On the iPhone: light, dark, largest text, VoiceOver, kept marks, then your copy and level check (AC-10, AC-11, AC-12, AC-15)
+- [x] Verify it: `/check verify full grammar map`
 
 ## Slice 4: Verbs and key structures
 
-The topics in features 13 to 18 are a first draft. The full grammar map confirms them. If a topic needs a new kind of layout, run `/architect` for it first. Each feature may be split into smaller ones.
+The topics in features 13 to 19 are agreed in spec [0009](../specs/0009-full-grammar-map/index.md): its *Topic list* says what each lesson must cover, and its *Lesson template* sets the shape. If a topic needs a new kind of layout, run `/architect` for it first. Each feature may be split into smaller ones.
 
 ### 13. Verb forms
-Modal verbs, gerunds and infinitives, imperatives, and phrasal verbs.
+14 lessons in `verb-forms` and `modal-verbs`: be and have got, imperatives, be going to, irregular verbs, gerunds and infinitives, used to, stative verbs, phrasal verbs, and modal verbs.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
 - [ ] Build it: `/develop verb forms`
 
 ### 14. Conditionals, passive and reported speech
-Conditionals and wishes, the passive voice, "have something done", and reported speech.
+11 lessons in `conditionals`, `passive` and `reported-speech`: conditionals and wishes, the passive voice, "have something done", and reported speech.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
 - [ ] Build it: `/develop conditionals, passive and reported speech`
 
 ## Slice 5: Words and sentences
 
 ### 15. Nouns, articles and quantifiers
-Singular and plural, countable and uncountable nouns, possessives, a, an, the, and quantity words.
+7 lessons in `nouns-and-articles` and `quantifiers`: singular and plural, countable and uncountable nouns, possessives, a, an, the (a rewrite of the draft), and quantity words.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
 - [ ] Build it: `/develop nouns, articles and quantifiers`
 
 ### 16. Pronouns, adjectives, adverbs and prepositions
-Pronouns and determiners, comparing things, word position for adverbs, and prepositions.
+12 lessons in `pronouns`, `adjectives-and-adverbs` and `prepositions`: pronouns and determiners, comparing things, word position for adverbs, and prepositions.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
 - [ ] Build it: `/develop pronouns, adjectives, adverbs and prepositions`
 
 ### 17. Sentences and clauses
-Word order, questions and negatives, question tags, relative clauses and linking words.
+10 lessons in `sentences-and-questions` and `clauses`: word order, there is and there are, questions and negatives, question tags, relative clauses and linking words.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
 - [ ] Build it: `/develop sentences and clauses`
+
+### 19. Words and spelling
+_From spec 0009._ 3 lessons in `words-and-spelling`: numbers, dates and time, punctuation and capitals, and word formation.
+**Done when:** every topic assigned here on the grammar map has a lesson you have checked.
+- [ ] Build it: `/develop words and spelling`
 
 ## Slice 6: Advanced grammar
 
 ### 18. Advanced structures
-Inversion, cleft sentences, the subjunctive, participle clauses and other advanced topics, explained simply.
+6 lessons in `advanced-grammar`: inversion, cleft sentences, the subjunctive, participle clauses, it's time and I'd rather, and emphasis, explained simply.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
 - [ ] Build it: `/develop advanced structures`
 

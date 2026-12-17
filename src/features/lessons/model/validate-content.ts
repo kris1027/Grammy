@@ -5,7 +5,14 @@ import {
   type LocatedString,
 } from './collect-strings';
 import { findMarkupProblems, parseInline } from './markup';
-import type { Block, Category, Lesson, LessonsById, Topic } from './types';
+import {
+  LEVELS,
+  type Block,
+  type Category,
+  type Lesson,
+  type LessonsById,
+  type Topic,
+} from './types';
 
 export const CONTENT_RULES = [
   'duplicate-category-id',
@@ -15,6 +22,9 @@ export const CONTENT_RULES = [
   'empty-category',
   'lesson-without-topic',
   'duplicate-tense-slot',
+  'missing-level',
+  'level-on-tense',
+  'level-order',
   'dead-related',
   'self-related',
   'duplicate-related',
@@ -104,6 +114,34 @@ const checkCatalog = (
       ),
   ];
 };
+
+/** Levels never go down inside a category, whatever order the categories come in (spec 0009). */
+const isBelowEarlier = (topic: Topic, index: number, topics: readonly Topic[]): boolean => {
+  const level = topic.level;
+  return (
+    level !== undefined &&
+    topics
+      .slice(0, index)
+      .some(
+        (earlier) =>
+          earlier.categoryId === topic.categoryId &&
+          earlier.level !== undefined &&
+          LEVELS.indexOf(earlier.level) > LEVELS.indexOf(level),
+      )
+  );
+};
+
+const checkLevels = (topics: readonly Topic[]): readonly ContentProblem[] => [
+  ...topics
+    .filter((t) => t.tense === undefined && t.level === undefined)
+    .map((t) => problem('missing-level', `topic:${t.id}`, 'topic has no level')),
+  ...topics
+    .filter((t) => t.tense !== undefined && t.level !== undefined)
+    .map((t) => problem('level-on-tense', `topic:${t.id}`, 'a tense topic has no level')),
+  ...topics
+    .filter(isBelowEarlier)
+    .map((t) => problem('level-order', `topic:${t.id}`, `${t.level} comes after a higher level`)),
+];
 
 const checkRelated = (
   topicId: string,
@@ -204,7 +242,7 @@ const checkText = (
     ),
   ]);
 
-/** Every rule from spec 0002 (Validation rules). Returns problems; never throws. */
+/** Every rule from spec 0002 (Validation rules), plus the level rules from spec 0009. Returns problems; never throws. */
 export const validateContent = (
   categories: readonly Category[],
   topics: readonly Topic[],
@@ -220,6 +258,7 @@ export const validateContent = (
       lessons.map(([id]) => id),
     ),
     ...checkCatalog(categories, topics),
+    ...checkLevels(topics),
     ...lessons
       .filter(([id]) => !topicIds.has(id))
       .map(([id]) => problem('lesson-without-topic', `lesson:${id}`, `no topic "${id}"`)),

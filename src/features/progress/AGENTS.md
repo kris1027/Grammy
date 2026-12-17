@@ -4,7 +4,7 @@ Learned marks and resume: which lessons you marked as learned and the last lesso
 
 ## Layout
 
-- `index.ts`: the only door. Other features import from `@/features/progress`, never from a file inside it. It exports `ProgressProvider`, `useProgress`, `LessonWithProgressScreen` and the types `ProgressValue`, `ProgressProviderProps`, `Progress`, `LearnedMark`, `ProgressStorage`.
+- `index.ts`: the only door. Other features import from `@/features/progress`, never from a file inside it. It exports `ProgressProvider`, `useProgress`, `LessonWithProgressScreen`, `learnedCountLine` (the `Nauczone: n z m` wording, shared by the tense map and the grammar map) and the types `ProgressValue`, `ProgressProviderProps`, `Progress`, `LearnedMark`, `ProgressStorage`.
 - `model/progress.ts`: the saved shape (`{ version: 1, learned, lastTopicId? }`) plus pure functions (`parseProgress`, `serializeProgress`, `toggleLearned`, `recordOpened`, `isLearned`). No React, no storage.
 - `storage.ts`: the only file in the app that imports `expo-sqlite/kv-store`. One key, `PROGRESS_KEY` (`grammy.progress`), read and written with the sync calls.
 - `progress-provider.tsx`: `ProgressProvider`, mounted once in `src/app/_layout.tsx`. It reads storage once at launch (a lazy sync read, so the first frame shows saved state) and writes only when the saved text changes. `useProgress()` outside the provider gives the first launch state, it never throws.

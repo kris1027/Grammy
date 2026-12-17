@@ -13,8 +13,10 @@ import {
   type TopicStatus,
 } from './types';
 
-export type CatalogQueries<Id extends string = string> = {
-  readonly listCategories: () => readonly Category[];
+export type CatalogQueries<Id extends string = string, CategoryId extends string = string> = {
+  readonly listCategories: () => readonly Category<CategoryId>[];
+  /** Undefined for anything that is not a category id, whatever its type. */
+  readonly getCategory: (id: unknown) => Category<CategoryId> | undefined;
   readonly listTopics: (categoryId: string) => readonly TopicStatus<Id>[];
   readonly getTopic: (id: unknown) => Topic<Id> | undefined;
   readonly getLesson: (id: unknown) => LessonLookup<Id>;
@@ -24,18 +26,21 @@ export type CatalogQueries<Id extends string = string> = {
   readonly getLessonExample: (id: unknown) => Example | undefined;
 };
 
+/** Looks items up by id. When two share an id, the first one wins. */
+const byId = <T extends { readonly id: string }>(items: readonly T[]): ReadonlyMap<string, T> =>
+  new Map([...items].reverse().map((item) => [item.id, item]));
+
 /**
  * Builds every catalog lookup from plain data, so tests can pass fixtures.
  * Lookups go through a Map, so ids like "constructor" or "__proto__" find nothing.
  */
-export const createQueries = <Id extends string>(
-  categories: readonly Category[],
+export const createQueries = <Id extends string, CategoryId extends string>(
+  categories: readonly Category<CategoryId>[],
   topics: readonly Topic<Id>[],
   lessonsById: LessonsById<NoInfer<Id>>,
-): CatalogQueries<Id> => {
-  const topicById = new Map<string, Topic<Id>>(
-    [...topics].reverse().map((topic) => [topic.id, topic]),
-  );
+): CatalogQueries<Id, CategoryId> => {
+  const categoryById = byId(categories);
+  const topicById = byId(topics);
   const lessonByTopicId = new Map<string, Lesson<Id>>(
     Object.entries<Lesson<Id> | undefined>(lessonsById).flatMap(([id, lesson]) =>
       lesson === undefined ? [] : [[id, lesson] as const],
@@ -80,6 +85,7 @@ export const createQueries = <Id extends string>(
 
   return {
     listCategories: () => categories,
+    getCategory: (id) => (typeof id === 'string' ? categoryById.get(id) : undefined),
     listTopics: (categoryId) =>
       topics.filter((topic) => topic.categoryId === categoryId).map(withStatus),
     getTopic,

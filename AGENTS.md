@@ -53,6 +53,7 @@ Chosen here, installed by `/develop tooling`:
 - Before commit: `simple-git-hooks` plus `lint-staged` lint and format staged files, then run `pnpm typecheck`. `pnpm install` sets up the hook through `prepare`; if the hook goes missing, run `pnpm prepare`.
 - CI: `.github/workflows/ci.yml` runs lint, format check, typecheck and tests on pull requests and pushes to `main`.
 - Jest: `jest.setup.ts` mocks `expo-symbols` as a plain `View` (testID `icon`, keeps `name` and `tintColor`), so tests can check which icon shows. It also mocks `expo-sqlite/kv-store` as an in memory `Map`, which `jest.after-env.ts` clears before each test.
+- Import rules: each feature's `boundaries.test.ts` uses `importsIn` and `isInside` from `test-fixtures/source-imports.ts`, which resolves every import to its real path. Use it for new features too.
 
 ## Git
 
@@ -79,6 +80,7 @@ Declined: `expo-font`, `expo-symbols` Agent Skills (covered by `expo-native-ui`)
 <!-- Nested AGENTS.md files are listed here as they are created -->
 - [src/features/lessons/AGENTS.md](src/features/lessons/AGENTS.md): lesson content model, catalog, how to add a lesson or topic
 - [src/features/home/AGENTS.md](src/features/home/AGENTS.md): the home screen, start card, tense map and `Inne tematy`, where its Polish copy lives
+- [src/features/grammar-map/AGENTS.md](src/features/grammar-map/AGENTS.md): the category cards on home and the `/category/[id]` page, category icons
 - [src/features/tense-picker/AGENTS.md](src/features/tense-picker/AGENTS.md): the two question tense picker at `/choose-tense`, derived from the tense grid, saves nothing
 - [src/features/progress/AGENTS.md](src/features/progress/AGENTS.md): learned marks and the last lesson, the saved shape and the one storage file
 
