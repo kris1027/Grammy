@@ -21,10 +21,13 @@ type Table = Extract<Block, { readonly type: 'table' }>;
 
 /** Short forms whose full stop never ends a sentence. */
 const ABBREVIATIONS = /(?<!\p{L})(np|tzn|tzw|m\.in)\./gu;
+/** These can close a sentence, so their full stop is skipped only before a small letter. */
+const CLOSING_ABBREVIATIONS = /(?<!\p{L})(itd|itp)\.(?=\s+\p{Ll})/gu;
 
 const sentenceCount = (text: string): number =>
   plainText(text)
     .replace(ABBREVIATIONS, '')
+    .replace(CLOSING_ABBREVIATIONS, '')
     .split(/[.!?…]+(?=\s|$)/)
     .filter((sentence) => sentence.trim() !== '').length;
 

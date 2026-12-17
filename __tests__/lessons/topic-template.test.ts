@@ -42,6 +42,14 @@ test.each<[string, Lesson]>([
     ]),
   ],
   [
+    'itd. and itp. in the middle of a sentence',
+    lesson([
+      { ...first, blocks: [text('Jabłka itd. są policzalne. Woda itp. nie. Trzy.'), examples] },
+      ...middle(2),
+      last,
+    ]),
+  ],
+  [
     'a cell of exactly 40 characters, not counting markup',
     lesson([
       first,
@@ -96,6 +104,15 @@ test.each<[string, Lesson, string]>([
       last,
     ]),
     `Tabela: cell over 40 characters: ${'ab '.repeat(13)}ab`,
+  ],
+  [
+    'a fourth sentence after one that ends in itd.',
+    lesson([
+      { ...first, blocks: [text('Jabłka, gruszki itd. Dwa. Trzy. Cztery.'), examples] },
+      ...middle(2),
+      last,
+    ]),
+    'the key point is longer than 3 sentences',
   ],
   [
     'a wide table',
