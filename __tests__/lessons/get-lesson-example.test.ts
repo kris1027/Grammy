@@ -31,7 +31,7 @@ describe('over fixtures', () => {
   ];
   const example = { en: 'One.', pl: 'Jeden.' };
   const lesson = (sections: Lesson['sections']): Lesson => ({ review: 'draft', sections });
-  const queries = createQueries([{ id: 'c', title: 'C' }], topics, {
+  const queries = createQueries([{ id: 'c', title: 'C', summary: 'S' }], topics, {
     written: lesson([
       {
         title: 'A',

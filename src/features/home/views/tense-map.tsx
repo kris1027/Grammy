@@ -11,13 +11,14 @@ import {
   type TopicId,
   type TopicStatus,
 } from '@/features/lessons';
+import { learnedCountLine } from '@/features/progress';
 import { AppText } from '@/ui/app-text';
 import { Heading } from '@/ui/heading';
 import { Icon, type SymbolName } from '@/ui/icon';
 import { sizes } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
-import { learnedCountLine, MAP_HEADING } from '../home-copy';
+import { MAP_HEADING } from '../home-copy';
 
 /** Read together they make a timeline: now, back, forward. Decorative. */
 export const TIME_FRAME_ICONS: Readonly<Record<TenseTime, SymbolName>> = {

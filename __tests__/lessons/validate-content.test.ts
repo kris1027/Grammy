@@ -19,7 +19,7 @@ const lessonWith = (blocks: readonly Block[], extra: Partial<Lesson> = {}): Less
 
 // A small valid set. Each failing fixture below changes one thing.
 const base: Content = {
-  categories: [{ id: 'tenses', title: 'Czasy' }],
+  categories: [{ id: 'tenses', title: 'Czasy', summary: 'S' }],
   topics: [
     {
       id: 'present-simple',
@@ -64,7 +64,7 @@ test('the valid base fixture has no problems', () => {
 const failing: Readonly<Record<ContentRule, Content>> = {
   'duplicate-category-id': {
     ...base,
-    categories: [...base.categories, { id: 'tenses', title: 'Znowu' }],
+    categories: [...base.categories, { id: 'tenses', title: 'Znowu', summary: 'S' }],
   },
   'duplicate-topic-id': {
     ...base,
@@ -72,7 +72,7 @@ const failing: Readonly<Record<ContentRule, Content>> = {
   },
   'bad-id-format': {
     ...base,
-    categories: [{ id: 'Tenses', title: 'Czasy' }],
+    categories: [{ id: 'Tenses', title: 'Czasy', summary: 'S' }],
     topics: base.topics.map((t) => ({ ...t, categoryId: 'Tenses' })),
   },
   'unknown-category': {
@@ -81,7 +81,7 @@ const failing: Readonly<Record<ContentRule, Content>> = {
   },
   'empty-category': {
     ...base,
-    categories: [...base.categories, { id: 'verbs', title: 'Czasowniki' }],
+    categories: [...base.categories, { id: 'verbs', title: 'Czasowniki', summary: 'S' }],
   },
   'lesson-without-topic': {
     ...base,

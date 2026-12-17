@@ -10,7 +10,7 @@ const lesson = (review: Lesson['review']): Lesson => ({
 });
 
 test('listDraftLessons returns only draft lessons, in catalog order (covers: AC-7)', () => {
-  const fixtureCategories: readonly Category[] = [{ id: 'c', title: 'C' }];
+  const fixtureCategories: readonly Category[] = [{ id: 'c', title: 'C', summary: 'S' }];
   const fixtureTopics: readonly Topic[] = ['a', 'b', 'c', 'd'].map((id) => ({
     id,
     categoryId: 'c',
@@ -27,7 +27,7 @@ test('listDraftLessons returns only draft lessons, in catalog order (covers: AC-
 });
 
 test('a new category, topic and lesson work with no change under model/ (covers: AC-6)', () => {
-  const newCategory: Category = { id: 'verbs', title: 'Czasowniki' };
+  const newCategory: Category = { id: 'verbs', title: 'Czasowniki', summary: 'S' };
   const newTopic: Topic = {
     id: 'modal-verbs',
     categoryId: 'verbs',

@@ -13,8 +13,10 @@ import {
   type TopicStatus,
 } from './types';
 
-export type CatalogQueries<Id extends string = string> = {
-  readonly listCategories: () => readonly Category[];
+export type CatalogQueries<Id extends string = string, CategoryId extends string = string> = {
+  readonly listCategories: () => readonly Category<CategoryId>[];
+  /** Undefined for anything that is not a category id, whatever its type. */
+  readonly getCategory: (id: unknown) => Category<CategoryId> | undefined;
   readonly listTopics: (categoryId: string) => readonly TopicStatus<Id>[];
   readonly getTopic: (id: unknown) => Topic<Id> | undefined;
   readonly getLesson: (id: unknown) => LessonLookup<Id>;
@@ -28,11 +30,14 @@ export type CatalogQueries<Id extends string = string> = {
  * Builds every catalog lookup from plain data, so tests can pass fixtures.
  * Lookups go through a Map, so ids like "constructor" or "__proto__" find nothing.
  */
-export const createQueries = <Id extends string>(
-  categories: readonly Category[],
+export const createQueries = <Id extends string, CategoryId extends string>(
+  categories: readonly Category<CategoryId>[],
   topics: readonly Topic<Id>[],
   lessonsById: LessonsById<NoInfer<Id>>,
-): CatalogQueries<Id> => {
+): CatalogQueries<Id, CategoryId> => {
+  const categoryById = new Map<string, Category<CategoryId>>(
+    [...categories].reverse().map((category) => [category.id, category]),
+  );
   const topicById = new Map<string, Topic<Id>>(
     [...topics].reverse().map((topic) => [topic.id, topic]),
   );
@@ -80,6 +85,7 @@ export const createQueries = <Id extends string>(
 
   return {
     listCategories: () => categories,
+    getCategory: (id) => (typeof id === 'string' ? categoryById.get(id) : undefined),
     listTopics: (categoryId) =>
       topics.filter((topic) => topic.categoryId === categoryId).map(withStatus),
     getTopic,

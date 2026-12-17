@@ -11,11 +11,24 @@ export const TENSE_TIME_LABELS: Readonly<Record<TenseTime, string>> = {
 };
 
 export const categories = [
-  { id: 'tenses', title: 'Czasy' },
-  { id: 'tense-guide', title: 'Wybór czasu' },
-  { id: 'comparisons', title: 'Porównania' },
-  { id: 'nouns-and-articles', title: 'Rzeczowniki i przedimki' },
+  {
+    id: 'tenses',
+    title: 'Czasy',
+    summary: 'Dwanaście czasów: kiedy coś się dzieje i jak na to patrzysz.',
+  },
+  {
+    id: 'tense-guide',
+    title: 'Wybór czasu i porównania',
+    summary: 'Który czas wybrać i czym różnią się podobne formy.',
+  },
+  {
+    id: 'nouns-and-articles',
+    title: 'Rzeczowniki i przedimki',
+    summary: 'Liczba mnoga, policzalność, przedimki i posiadanie.',
+  },
 ] as const satisfies readonly Category[];
+
+export type CategoryId = (typeof categories)[number]['id'];
 
 export const topics = [
   {
@@ -122,21 +135,21 @@ export const topics = [
   },
   {
     id: 'present-simple-vs-continuous',
-    categoryId: 'comparisons',
+    categoryId: 'tense-guide',
     title: 'Present Simple czy Continuous?',
     summary: 'Co robisz zwykle, a co dzieje się teraz.',
   },
   {
-    id: 'present-perfect-vs-past-simple',
-    categoryId: 'comparisons',
-    title: 'Present Perfect czy Past Simple?',
-    summary: 'Przeszłość ważna teraz czy zamknięta przeszłość z datą.',
-  },
-  {
     id: 'will-vs-going-to',
-    categoryId: 'comparisons',
+    categoryId: 'tense-guide',
     title: 'will czy going to?',
     summary: 'Decyzja w chwili mówienia czy wcześniejszy plan.',
+  },
+  {
+    id: 'present-perfect-vs-past-simple',
+    categoryId: 'tense-guide',
+    title: 'Present Perfect czy Past Simple?',
+    summary: 'Przeszłość ważna teraz czy zamknięta przeszłość z datą.',
   },
   {
     id: 'articles',

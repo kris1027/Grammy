@@ -8,6 +8,7 @@ import { createQueries } from '../model/catalog-queries';
 
 export const {
   listCategories,
+  getCategory,
   listTopics,
   getTopic,
   getLesson,

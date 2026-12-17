@@ -9,11 +9,10 @@ import { createQueries } from '@/features/lessons/model/catalog-queries';
 import type { Category, Lesson, Topic } from '@/features/lessons/model/types';
 
 describe('real catalog', () => {
-  test('holds 4 categories in a fixed order (covers: AC-2, spec 0007 AC-7, spec 0008 AC-1)', () => {
+  test('holds the categories in a fixed order (covers: AC-2, spec 0009 AC-1)', () => {
     expect(listCategories().map((c) => [c.id, c.title])).toEqual([
       ['tenses', 'Czasy'],
-      ['tense-guide', 'Wybór czasu'],
-      ['comparisons', 'Porównania'],
+      ['tense-guide', 'Wybór czasu i porównania'],
       ['nouns-and-articles', 'Rzeczowniki i przedimki'],
     ]);
   });
@@ -37,8 +36,8 @@ describe('real catalog', () => {
       'future-perfect-continuous',
       'choosing-a-tense',
       'present-simple-vs-continuous',
-      'present-perfect-vs-past-simple',
       'will-vs-going-to',
+      'present-perfect-vs-past-simple',
       'articles',
     ]);
   });
@@ -74,8 +73,8 @@ describe('real catalog', () => {
 
 describe('queries over fixtures', () => {
   const categories: readonly Category[] = [
-    { id: 'a', title: 'A' },
-    { id: 'b', title: 'B' },
+    { id: 'a', title: 'A', summary: 'S' },
+    { id: 'b', title: 'B', summary: 'S' },
   ];
   const topics: readonly Topic[] = [
     {
@@ -105,6 +104,13 @@ describe('queries over fixtures', () => {
       ['one', false],
       ['three', true],
     ]);
+  });
+
+  test('getCategory finds a category and gives undefined for anything else (covers: spec 0009 AC-9)', () => {
+    expect(queries.getCategory('b')).toBe(categories[1]);
+    for (const id of ['nope', '', 'constructor', '__proto__', undefined, null, 1, ['a']]) {
+      expect(queries.getCategory(id)).toBeUndefined();
+    }
   });
 
   test('listTopics returns an empty list for an unknown category', () => {

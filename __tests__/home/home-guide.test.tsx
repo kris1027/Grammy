@@ -3,7 +3,13 @@ import { render, screen } from '@testing-library/react-native';
 import HomeScreen from '@/app/index';
 import { NEXT_HEADING } from '@/features/home/home-copy';
 import { startBlockFor, writtenTopicOrder } from '@/features/home/start-block';
-import { getTenseGrid, TENSE_ASPECTS, TENSE_TIMES, type TopicId } from '@/features/lessons';
+import {
+  getTenseGrid,
+  listCategories,
+  TENSE_ASPECTS,
+  TENSE_TIMES,
+  type TopicId,
+} from '@/features/lessons';
 
 // Home with the real catalog, after the guide lesson joined it (spec 0007).
 
@@ -14,22 +20,23 @@ const TENSE_IDS = TENSE_TIMES.flatMap((time) =>
   }),
 );
 
-test('`Inne tematy` lists `Jak wybrać czas?` under `Wybór czasu`, before articles (covers: AC-7)', async () => {
+const linkLabels = () =>
+  screen.getAllByRole('link').map((node) => String(node.props.accessibilityLabel));
+
+test('`Inne tematy` shows one card per category except the tenses, and no topic cards (covers: spec 0009 AC-3)', async () => {
   await render(<HomeScreen />);
 
   const headings = screen.getAllByRole('heading').map((node) => String(node.props.children));
-  const from = headings.indexOf('Inne tematy');
-  expect(headings.slice(from)).toEqual(
-    expect.arrayContaining(['Inne tematy', 'Wybór czasu', 'Rzeczowniki i przedimki']),
-  );
-  expect(headings.indexOf('Wybór czasu')).toBeLessThan(headings.indexOf('Rzeczowniki i przedimki'));
+  const expected = listCategories().filter((category) => category.id !== 'tenses');
+  expect(headings.slice(headings.indexOf('Inne tematy'))).toEqual([
+    'Inne tematy',
+    ...expected.map((category) => category.title),
+  ]);
 
-  const links = screen.getAllByRole('link').map((node) => String(node.props.accessibilityLabel));
-  const guide = links.findIndex((label) => label.startsWith('Jak wybrać czas?'));
-  const articles = links.findIndex((label) => label.startsWith('Przedimki'));
-  expect(guide).toBeGreaterThan(-1);
-  expect(guide).toBeLessThan(articles);
-  expect(links[guide]).not.toContain('niegotowa');
+  const cards = linkLabels().slice(-expected.length);
+  cards.forEach((label, i) => expect(label.startsWith(`${expected[i]?.title}, `)).toBe(true));
+  // The start card, the guide card and the 12 tiles.
+  expect(linkLabels()).toHaveLength(14 + expected.length);
 });
 
 test('the count line still counts only the 12 tenses (covers: AC-8)', async () => {
@@ -66,37 +73,14 @@ test('the guide can be the `Kontynuuj` lesson (covers: AC-8)', () => {
   ).toEqual({ kind: 'continue', id: 'choosing-a-tense' });
 });
 
-// Spec 0008: the comparisons join home with no home code change.
-
-test('`Inne tematy` lists the three comparisons under `Porównania`, after the guide (covers: spec 0008 AC-2)', async () => {
-  await render(<HomeScreen />);
-
-  const headings = screen.getAllByRole('heading').map((node) => String(node.props.children));
-  const categoryTitles = ['Wybór czasu', 'Porównania', 'Rzeczowniki i przedimki'];
-  expect(headings.filter((title) => categoryTitles.includes(title))).toEqual(categoryTitles);
-
-  const links = screen.getAllByRole('link').map((node) => String(node.props.accessibilityLabel));
-  const at = (title: string) => links.findIndex((label) => label.startsWith(title));
-  const order = [
-    'Jak wybrać czas?',
-    'Present Simple czy Continuous?',
-    'Present Perfect czy Past Simple?',
-    'will czy going to?',
-    'Przedimki',
-  ].map(at);
-  order.forEach((index) => expect(index).toBeGreaterThan(-1));
-  expect([...order].sort((x, y) => x - y)).toEqual(order);
-  order.forEach((index) => expect(links[index]).not.toContain('niegotowa'));
-});
-
-test('the comparisons follow the guide in the written order (covers: spec 0008 AC-12)', () => {
+test('the comparisons follow the guide in the written order (covers: spec 0008 AC-12, spec 0009 AC-10)', () => {
   const order = writtenTopicOrder();
   const guide = order.indexOf('choosing-a-tense');
   expect(order.slice(guide, guide + 5)).toEqual([
     'choosing-a-tense',
     'present-simple-vs-continuous',
-    'present-perfect-vs-past-simple',
     'will-vs-going-to',
+    'present-perfect-vs-past-simple',
     'articles',
   ]);
 });

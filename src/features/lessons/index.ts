@@ -16,13 +16,14 @@ export type {
   Topic,
   TopicStatus,
 } from './model/types';
-export type { TopicId } from './content/catalog';
+export type { CategoryId, TopicId } from './content/catalog';
 export { TENSE_TIME_LABELS } from './content/catalog';
 export { TENSE_ASPECTS, TENSE_TIMES } from './model/types';
 export { parseInline } from './model/markup';
 
 export {
   listCategories,
+  getCategory,
   listTopics,
   getTopic,
   getLesson,
@@ -43,3 +44,5 @@ export type { TopicCardProps } from './views/topic-card';
 export { LessonScreen } from './screens/lesson-screen';
 export type { LessonScreenProps } from './screens/lesson-screen';
 export { openTopic } from './screens/open-topic';
+export { NotFoundPage } from './screens/not-found-page';
+export type { NotFoundPageProps } from './screens/not-found-page';

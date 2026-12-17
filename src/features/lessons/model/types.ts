@@ -11,12 +11,12 @@ export type TenseSlot = {
   readonly aspect: TenseAspect;
 };
 
-export type Category = {
-  readonly id: string;
+export type Category<Id extends string = string> = {
+  readonly id: Id;
   /** Polish. */
   readonly title: string;
   /** Polish. */
-  readonly summary?: string;
+  readonly summary: string;
 };
 
 export type Topic<Id extends string = string> = {

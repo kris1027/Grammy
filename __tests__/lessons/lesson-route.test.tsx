@@ -6,8 +6,8 @@ import RootLayout from '@/app/_layout';
 import HomeScreen from '@/app/index';
 import LessonRoute from '@/app/lesson/[id]';
 import { getLesson } from '@/features/lessons';
+import { BACK_HOME } from '@/features/lessons/screens/not-found-page';
 import {
-  BACK_HOME,
   DRAFT_CHIP,
   NOT_FOUND_TITLE,
   NOT_WRITTEN_TEXT,

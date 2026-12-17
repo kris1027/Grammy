@@ -1,7 +1,7 @@
 import { createQueries } from '@/features/lessons/model/catalog-queries';
 import type { Category, Lesson, Topic } from '@/features/lessons/model/types';
 
-const categories: readonly Category[] = [{ id: 'tenses', title: 'Czasy' }];
+const categories: readonly Category[] = [{ id: 'tenses', title: 'Czasy', summary: 'S' }];
 
 const topics: readonly Topic[] = [
   { id: 'written', categoryId: 'tenses', title: 'Napisany', summary: 'Ma lekcję.' },
