@@ -1,6 +1,7 @@
 import type { LessonsById } from '../../model/types';
 import type { TopicId } from '../catalog';
 import { articles } from './articles';
+import { beAndHaveGot } from './be-and-have-got';
 import { choosingATense } from './choosing-a-tense';
 import { futureContinuous } from './future-continuous';
 import { futurePerfect } from './future-perfect';
@@ -39,4 +40,5 @@ export const lessonsById: LessonsById<TopicId> = {
   'present-perfect-vs-past-simple': presentPerfectVsPastSimple,
   'will-vs-going-to': willVsGoingTo,
   articles,
+  'be-and-have-got': beAndHaveGot,
 };

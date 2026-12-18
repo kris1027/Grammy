@@ -66,14 +66,23 @@ const COMPARISON_IDS = [
   'will-vs-going-to',
 ] as const;
 
-test('the four starter tense lessons are checked; drafts are only feature 9 lessons, the guide, comparisons or Articles (covers: AC-12)', () => {
-  const drafts = listDraftLessons().map((t) => t.id);
-  expect(drafts).not.toContain('present-simple');
-  drafts.forEach((id) =>
-    expect([...REMAINING_TENSE_IDS, ...COMPARISON_IDS, 'choosing-a-tense', 'articles']).toContain(
-      id,
-    ),
-  );
+// Lessons on the light template (spec 0009) start as drafts until you check them.
+const TEMPLATE_CATEGORY_IDS: ReadonlySet<string> = new Set(
+  categories.map((c) => c.id).filter((id) => id !== 'tenses' && id !== 'tense-guide'),
+);
+
+test('the four starter tense lessons are checked; drafts are only feature 9 lessons, the guide, comparisons or template lessons (covers: AC-12)', () => {
+  const drafts = listDraftLessons();
+  expect(drafts.map((t) => t.id)).not.toContain('present-simple');
+  drafts
+    .filter((t) => !TEMPLATE_CATEGORY_IDS.has(t.categoryId))
+    .forEach(({ id }) =>
+      expect<readonly string[]>([
+        ...REMAINING_TENSE_IDS,
+        ...COMPARISON_IDS,
+        'choosing-a-tense',
+      ]).toContain(id),
+    );
 });
 
 const PRESENT_SIMPLE_SECTIONS = [
