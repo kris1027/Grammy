@@ -11,6 +11,7 @@ import { futurePerfectContinuous } from './future-perfect-continuous';
 import { futureSimple } from './future-simple';
 import { gerundsAndInfinitives } from './gerunds-and-infinitives';
 import { imperatives } from './imperatives';
+import { irregularVerbs } from './irregular-verbs';
 import { mayMightMustCant } from './may-might-must-cant';
 import { modalsInThePast } from './modals-in-the-past';
 import { mustAndHaveTo } from './must-and-have-to';
@@ -63,4 +64,5 @@ export const lessonsById: LessonsById<TopicId> = {
   'should-and-had-better': shouldAndHadBetter,
   'may-might-must-cant': mayMightMustCant,
   'modals-in-the-past': modalsInThePast,
+  'irregular-verbs': irregularVerbs,
 };
