@@ -31,7 +31,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 10 | How to choose a tense | Slice 2 | done |
 | 11 | Common pairs compared | Slice 2 | done |
 | 12 | Full grammar map | Slice 3 | done |
-| 13 | Verb forms | Slice 4 | planned |
+| 13 | Verb forms | Slice 4 | done |
 | 14 | Conditionals, passive and reported speech | Slice 4 | planned |
 | 15 | Nouns, articles and quantifiers | Slice 5 | planned |
 | 16 | Pronouns, adjectives, adverbs and prepositions | Slice 5 | planned |
@@ -194,10 +194,17 @@ Agree the complete list of topics (including how advanced it goes) and extend th
 
 The topics in features 13 to 19 are agreed in spec [0009](../specs/0009-full-grammar-map/index.md): its *Topic list* says what each lesson must cover, and its *Lesson template* sets the shape. If a topic needs a new kind of layout, run `/architect` for it first. Each feature may be split into smaller ones.
 
-### 13. Verb forms
+### 13. Verb forms · done
 14 lessons in `verb-forms` and `modal-verbs`: be and have got, imperatives, be going to, irregular verbs, gerunds and infinitives, used to, stative verbs, phrasal verbs, and modal verbs.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
-- [ ] Build it: `/develop verb forms`
+**Spec:** [0009](../specs/0009-full-grammar-map/index.md) · *Topic list* (rows 8 and 9) and *Lesson template*
+**Code:** lessons in `src/features/lessons/content/lessons/`, listed in its `index.ts`
+- [x] Build it: `/develop verb forms`
+  - [x] Thin thread: `be-and-have-got` written to the template, on its category page, template test green
+  - [x] The other verb form lessons: imperatives, be going to, gerunds and infinitives, used to, stative verbs
+  - [x] The 6 modal verb lessons
+  - [x] `irregular-verbs` with its full list, then scroll it on the iPhone in a release build (spec 0009 follow-up)
+  - [x] `phrasal-verbs` with its full list, only after that scroll check passes
 
 ### 14. Conditionals, passive and reported speech
 11 lessons in `conditionals`, `passive` and `reported-speech`: conditionals and wishes, the passive voice, "have something done", and reported speech.
@@ -243,7 +250,6 @@ Left out for now, kept so the plan stays honest.
 - **Android**: iPhone only for now
 - **Longer lasting install**: a paid Apple developer account, if the weekly reinstall annoys you
 - **Hand drawn icons**: a few sketched SVG icons in place of SF Symbols, drawn fresh (from spec 0003)
-- **Present Simple B1 extras**: stative verbs and timetable future (from spec 0004)
 - **Jump to section**: a list at the top of a lesson that jumps to each numbered section, if lessons grow long (from spec 0004)
 
 ## Legend

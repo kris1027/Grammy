@@ -1,21 +1,35 @@
 import type { LessonsById } from '../../model/types';
 import type { TopicId } from '../catalog';
 import { articles } from './articles';
+import { beAndHaveGot } from './be-and-have-got';
+import { beGoingTo } from './be-going-to';
+import { canCouldBeAbleTo } from './can-could-be-able-to';
 import { choosingATense } from './choosing-a-tense';
 import { futureContinuous } from './future-continuous';
 import { futurePerfect } from './future-perfect';
 import { futurePerfectContinuous } from './future-perfect-continuous';
 import { futureSimple } from './future-simple';
+import { gerundsAndInfinitives } from './gerunds-and-infinitives';
+import { imperatives } from './imperatives';
+import { irregularVerbs } from './irregular-verbs';
+import { mayMightMustCant } from './may-might-must-cant';
+import { modalsInThePast } from './modals-in-the-past';
+import { mustAndHaveTo } from './must-and-have-to';
 import { pastContinuous } from './past-continuous';
 import { pastPerfect } from './past-perfect';
 import { pastPerfectContinuous } from './past-perfect-continuous';
 import { pastSimple } from './past-simple';
+import { phrasalVerbs } from './phrasal-verbs';
 import { presentContinuous } from './present-continuous';
 import { presentPerfect } from './present-perfect';
 import { presentPerfectContinuous } from './present-perfect-continuous';
 import { presentPerfectVsPastSimple } from './present-perfect-vs-past-simple';
 import { presentSimple } from './present-simple';
 import { presentSimpleVsContinuous } from './present-simple-vs-continuous';
+import { requestsOffersPermission } from './requests-offers-permission';
+import { shouldAndHadBetter } from './should-and-had-better';
+import { stativeVerbs } from './stative-verbs';
+import { usedTo } from './used-to';
 import { willVsGoingTo } from './will-vs-going-to';
 
 // To add a lesson: write its file in this folder, then import it and add one entry here.
@@ -39,4 +53,18 @@ export const lessonsById: LessonsById<TopicId> = {
   'present-perfect-vs-past-simple': presentPerfectVsPastSimple,
   'will-vs-going-to': willVsGoingTo,
   articles,
+  'be-and-have-got': beAndHaveGot,
+  imperatives,
+  'be-going-to': beGoingTo,
+  'gerunds-and-infinitives': gerundsAndInfinitives,
+  'used-to': usedTo,
+  'stative-verbs': stativeVerbs,
+  'can-could-be-able-to': canCouldBeAbleTo,
+  'requests-offers-permission': requestsOffersPermission,
+  'must-and-have-to': mustAndHaveTo,
+  'should-and-had-better': shouldAndHadBetter,
+  'may-might-must-cant': mayMightMustCant,
+  'modals-in-the-past': modalsInThePast,
+  'irregular-verbs': irregularVerbs,
+  'phrasal-verbs': phrasalVerbs,
 };

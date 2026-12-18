@@ -66,14 +66,75 @@ const COMPARISON_IDS = [
   'will-vs-going-to',
 ] as const;
 
-test('the four starter tense lessons are checked; drafts are only feature 9 lessons, the guide, comparisons or Articles (covers: AC-12)', () => {
-  const drafts = listDraftLessons().map((t) => t.id);
-  expect(drafts).not.toContain('present-simple');
-  drafts.forEach((id) =>
-    expect([...REMAINING_TENSE_IDS, ...COMPARISON_IDS, 'choosing-a-tense', 'articles']).toContain(
-      id,
-    ),
-  );
+// Lessons on the light template (spec 0009) start as drafts until you check them.
+const TEMPLATE_CATEGORY_IDS: ReadonlySet<string> = new Set(
+  categories.map((c) => c.id).filter((id) => id !== 'tenses' && id !== 'tense-guide'),
+);
+
+test('the four starter tense lessons are checked; drafts are only feature 9 lessons, the guide, comparisons or template lessons (covers: AC-12)', () => {
+  const drafts = listDraftLessons();
+  expect(drafts.map((t) => t.id)).not.toContain('present-simple');
+  drafts
+    .filter((t) => !TEMPLATE_CATEGORY_IDS.has(t.categoryId))
+    .forEach(({ id }) =>
+      expect<readonly string[]>([
+        ...REMAINING_TENSE_IDS,
+        ...COMPARISON_IDS,
+        'choosing-a-tense',
+      ]).toContain(id),
+    );
+});
+
+// Feature 13: every verb form and modal verb lesson has been checked, so none may slip back.
+const VERB_FORM_IDS = [
+  'be-and-have-got',
+  'imperatives',
+  'be-going-to',
+  'irregular-verbs',
+  'gerunds-and-infinitives',
+  'used-to',
+  'stative-verbs',
+  'phrasal-verbs',
+  'can-could-be-able-to',
+  'requests-offers-permission',
+  'must-and-have-to',
+  'should-and-had-better',
+  'may-might-must-cant',
+  'modals-in-the-past',
+] as const;
+
+test.each(VERB_FORM_IDS)('feature 13 lesson %s is written and checked', (id) => {
+  const found = getLesson(id);
+  if (found.kind !== 'ok') throw new Error(`${id} is not written`);
+  expect(found.lesson.review).toBe('checked');
+});
+
+// Spec 0009 *Full word lists*: captioned 2 column tables, at most 25 rows each.
+const MAX_WORD_LIST_ROWS = 25;
+const WORD_LISTS = [
+  { id: 'irregular-verbs', minRows: 140 },
+  { id: 'phrasal-verbs', minRows: 100 },
+] as const;
+
+describe.each(WORD_LISTS)('word list lesson $id', ({ id, minRows }) => {
+  const found = getLesson(id);
+  if (found.kind !== 'ok') throw new Error(`${id} is not written`);
+  const listTables = found.lesson.sections
+    .flatMap((section) => section.blocks)
+    .flatMap((block) => (block.type === 'table' && block.caption !== undefined ? [block] : []));
+
+  test('keeps every captioned table at 2 columns and at most 25 rows', () => {
+    listTables.forEach((table) => {
+      expect(table.header).toHaveLength(2);
+      expect(table.rows.length).toBeLessThanOrEqual(MAX_WORD_LIST_ROWS);
+      table.rows.forEach((row) => expect(row).toHaveLength(2));
+    });
+  });
+
+  test('holds the full list', () => {
+    const total = listTables.reduce((sum, table) => sum + table.rows.length, 0);
+    expect(total).toBeGreaterThanOrEqual(minRows);
+  });
 });
 
 const PRESENT_SIMPLE_SECTIONS = [
