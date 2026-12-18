@@ -2,7 +2,7 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: may, might,
-// could, must and can't for guessing now. Polish checked by you.
+// could, must and can't for guessing now.
 
 export const mayMightMustCant: Lesson<TopicId> = {
   review: 'checked',

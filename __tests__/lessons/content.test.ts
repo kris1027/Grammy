@@ -85,6 +85,58 @@ test('the four starter tense lessons are checked; drafts are only feature 9 less
     );
 });
 
+// Feature 13: every verb form and modal verb lesson has been checked, so none may slip back.
+const VERB_FORM_IDS = [
+  'be-and-have-got',
+  'imperatives',
+  'be-going-to',
+  'irregular-verbs',
+  'gerunds-and-infinitives',
+  'used-to',
+  'stative-verbs',
+  'phrasal-verbs',
+  'can-could-be-able-to',
+  'requests-offers-permission',
+  'must-and-have-to',
+  'should-and-had-better',
+  'may-might-must-cant',
+  'modals-in-the-past',
+] as const;
+
+test.each(VERB_FORM_IDS)('feature 13 lesson %s is written and checked', (id) => {
+  const found = getLesson(id);
+  if (found.kind !== 'ok') throw new Error(`${id} is not written`);
+  expect(found.lesson.review).toBe('checked');
+});
+
+// Spec 0009 *Full word lists*: captioned 2 column tables, at most 25 rows each.
+const MAX_WORD_LIST_ROWS = 25;
+const WORD_LISTS = [
+  { id: 'irregular-verbs', minRows: 140 },
+  { id: 'phrasal-verbs', minRows: 100 },
+] as const;
+
+describe.each(WORD_LISTS)('word list lesson $id', ({ id, minRows }) => {
+  const found = getLesson(id);
+  if (found.kind !== 'ok') throw new Error(`${id} is not written`);
+  const listTables = found.lesson.sections
+    .flatMap((section) => section.blocks)
+    .flatMap((block) => (block.type === 'table' && block.caption !== undefined ? [block] : []));
+
+  test('keeps every captioned table at 2 columns and at most 25 rows', () => {
+    listTables.forEach((table) => {
+      expect(table.header).toHaveLength(2);
+      expect(table.rows.length).toBeLessThanOrEqual(MAX_WORD_LIST_ROWS);
+      table.rows.forEach((row) => expect(row).toHaveLength(2));
+    });
+  });
+
+  test('holds the full list', () => {
+    const total = listTables.reduce((sum, table) => sum + table.rows.length, 0);
+    expect(total).toBeGreaterThanOrEqual(minRows);
+  });
+});
+
 const PRESENT_SIMPLE_SECTIONS = [
   'Kiedy używamy',
   'Budowa',

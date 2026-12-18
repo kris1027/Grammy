@@ -2,7 +2,7 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: should,
-// could, must, can't, might, needn't plus have done. Polish checked by you.
+// could, must, can't, might, needn't plus have done.
 
 export const modalsInThePast: Lesson<TopicId> = {
   review: 'checked',

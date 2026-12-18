@@ -2,7 +2,7 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: must or have
-// to, mustn't or don't have to, had to, need to, needn't. Polish checked by you.
+// to, mustn't or don't have to, had to, need to, needn't.
 
 export const mustAndHaveTo: Lesson<TopicId> = {
   review: 'checked',
@@ -110,7 +110,7 @@ export const mustAndHaveTo: Lesson<TopicId> = {
           type: 'mistake',
           wrong: "You mustn't come if you're busy.",
           right: "You don't have to come if you're busy.",
-          note: "Po polsku „nie musisz” i „nie wolno” brzmią podobnie. Mustn't to zakaz, a don't have to to brak obowiązku.",
+          note: "Mustn't wygląda jak „nie musisz”, ale znaczy „nie wolno”. Brak obowiązku to don't have to.",
         },
         {
           type: 'mistake',

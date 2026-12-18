@@ -2,7 +2,7 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: used to,
-// would for habits, be used to, get used to. Polish checked by you.
+// would for habits, be used to, get used to.
 
 export const usedTo: Lesson<TopicId> = {
   review: 'checked',

@@ -2,7 +2,7 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: may I,
-// shall I, would you like, would you mind, be allowed to. Polish checked by you.
+// shall I, would you like, would you mind, be allowed to.
 
 export const requestsOffersPermission: Lesson<TopicId> = {
   review: 'checked',

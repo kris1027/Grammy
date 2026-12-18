@@ -54,7 +54,7 @@ export const lessonsById: LessonsById<TopicId> = {
   'will-vs-going-to': willVsGoingTo,
   articles,
   'be-and-have-got': beAndHaveGot,
-  imperatives: imperatives,
+  imperatives,
   'be-going-to': beGoingTo,
   'gerunds-and-infinitives': gerundsAndInfinitives,
   'used-to': usedTo,

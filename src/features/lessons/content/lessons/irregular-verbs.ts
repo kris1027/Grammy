@@ -4,7 +4,7 @@ import type { TopicId } from '../catalog';
 // A lesson in the light template from spec 0009 (*Lesson template*), with a full word list
 // (*Full word lists*): rules first, then captioned 2 column tables (`Formy`, `Po polsku`),
 // one per pattern, at most 25 rows each. Must cover: how the 3 forms are used, full list of
-// about 150 by pattern. Polish checked by you.
+// about 150 by pattern.
 
 const HEADER = ['Formy', 'Po polsku'] as const;
 
@@ -115,7 +115,6 @@ export const irregularVerbs: Lesson<TopicId> = {
             ['come, came, come', 'przychodzić'],
             ['overcome, overcame, overcome', 'pokonywać'],
             ['run, ran, run', 'biegać'],
-            ['beat, beat, beaten', 'bić, pokonywać'],
           ],
         },
       ],
@@ -287,7 +286,7 @@ export const irregularVerbs: Lesson<TopicId> = {
           caption: 'Druga forma na -ore, trzecia na -orn',
           header: HEADER,
           rows: [
-            ['bear, bore, born', 'znosić, rodzić'],
+            ['bear, bore, borne', 'znosić (urodzony: born)'],
             ['swear, swore, sworn', 'przysięgać, kląć'],
             ['tear, tore, torn', 'drzeć'],
             ['wear, wore, worn', 'nosić (ubranie)'],
@@ -298,6 +297,7 @@ export const irregularVerbs: Lesson<TopicId> = {
           caption: 'Inne z trzecią formą na -en',
           header: HEADER,
           rows: [
+            ['beat, beat, beaten', 'bić, pokonywać'],
             ['bite, bit, bitten', 'gryźć'],
             ['eat, ate, eaten', 'jeść'],
             ['fall, fell, fallen', 'spadać, upadać'],

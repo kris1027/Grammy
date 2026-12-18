@@ -4,7 +4,7 @@ import type { TopicId } from '../catalog';
 // A lesson in the light template from spec 0009 (*Lesson template*), with a full word list
 // (*Full word lists*): rules first, then captioned 2 column tables (`Czasownik`, `Po polsku`),
 // one per particle, at most 25 rows each. Must cover: splitting (turn it off), no split, full
-// list of about 100 by particle. Polish checked by you.
+// list of about 100 by particle.
 
 const HEADER = ['Czasownik', 'Po polsku'] as const;
 
@@ -35,7 +35,7 @@ export const phrasalVerbs: Lesson<TopicId> = {
       blocks: [
         {
           type: 'text',
-          text: 'Większość czasowników z **up, down, out, off, on, back, away** jest **rozdzielna**. Rzeczownik może stać przed małym słowem albo po nim, ale zaimek (it, him, them) zawsze stoi w środku.',
+          text: 'Gdy czasownik z **up, down, out, off, on, back, away** ma dopełnienie, zwykle jest **rozdzielny**. Rzeczownik może stać przed małym słowem albo po nim, ale zaimek (it, him, them) zawsze stoi w środku. Są wyjątki, np. ==get on the bus== (nie: get the bus on).',
         },
         {
           type: 'table',

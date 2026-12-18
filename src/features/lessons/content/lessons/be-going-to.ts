@@ -3,7 +3,7 @@ import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: all forms,
 // was going to, Present Continuous for arrangements, Present Simple for timetables (the
-// timetable part covers the deferred "Present Simple B1 extras"). Polish checked by you.
+// timetable part covers the deferred "Present Simple B1 extras").
 
 export const beGoingTo: Lesson<TopicId> = {
   review: 'checked',

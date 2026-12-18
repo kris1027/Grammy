@@ -3,7 +3,7 @@ import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: which verbs
 // take which, stop doing or stop to do, make and let, want someone to do, I saw him cross or
-// crossing. Polish checked by you.
+// crossing.
 
 export const gerundsAndInfinitives: Lesson<TopicId> = {
   review: 'checked',

@@ -3,7 +3,7 @@ import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: groups,
 // verbs with two meanings (think, have, see). Covers the stative part of the deferred
-// "Present Simple B1 extras". Polish checked by you.
+// "Present Simple B1 extras".
 
 export const stativeVerbs: Lesson<TopicId> = {
   review: 'checked',
@@ -92,7 +92,7 @@ export const stativeVerbs: Lesson<TopicId> = {
           items: [
             { en: 'How are you feeling today?', pl: 'Jak się dziś czujesz?' },
             { en: 'How do you feel today?', pl: 'Jak się dziś czujesz?' },
-            { en: 'Prices are getting higher.', pl: 'Ceny rosną.' },
+            { en: "I'm liking this city more and more.", pl: 'Coraz bardziej lubię to miasto.' },
           ],
         },
       ],

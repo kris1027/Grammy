@@ -2,7 +2,7 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: all forms,
-// have or have got, be for age and feelings (I am 20, I am cold). Polish checked by you.
+// have or have got, be for age and feelings (I am 20, I am cold).
 
 export const beAndHaveGot: Lesson<TopicId> = {
   review: 'checked',
@@ -27,7 +27,7 @@ export const beAndHaveGot: Lesson<TopicId> = {
       ],
     },
     {
-      title: 'Budowa: be',
+      title: 'Budowa',
       blocks: [
         {
           type: 'table',
@@ -71,7 +71,7 @@ export const beAndHaveGot: Lesson<TopicId> = {
       ],
     },
     {
-      title: 'Budowa: have got',
+      title: 'Formy have got',
       blocks: [
         {
           type: 'table',
