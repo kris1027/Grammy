@@ -19,6 +19,7 @@ import { pastContinuous } from './past-continuous';
 import { pastPerfect } from './past-perfect';
 import { pastPerfectContinuous } from './past-perfect-continuous';
 import { pastSimple } from './past-simple';
+import { phrasalVerbs } from './phrasal-verbs';
 import { presentContinuous } from './present-continuous';
 import { presentPerfect } from './present-perfect';
 import { presentPerfectContinuous } from './present-perfect-continuous';
@@ -65,4 +66,5 @@ export const lessonsById: LessonsById<TopicId> = {
   'may-might-must-cant': mayMightMustCant,
   'modals-in-the-past': modalsInThePast,
   'irregular-verbs': irregularVerbs,
+  'phrasal-verbs': phrasalVerbs,
 };
