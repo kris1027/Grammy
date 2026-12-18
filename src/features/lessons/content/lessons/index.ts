@@ -3,6 +3,7 @@ import type { TopicId } from '../catalog';
 import { articles } from './articles';
 import { beAndHaveGot } from './be-and-have-got';
 import { beGoingTo } from './be-going-to';
+import { canCouldBeAbleTo } from './can-could-be-able-to';
 import { choosingATense } from './choosing-a-tense';
 import { futureContinuous } from './future-continuous';
 import { futurePerfect } from './future-perfect';
@@ -10,6 +11,9 @@ import { futurePerfectContinuous } from './future-perfect-continuous';
 import { futureSimple } from './future-simple';
 import { gerundsAndInfinitives } from './gerunds-and-infinitives';
 import { imperatives } from './imperatives';
+import { mayMightMustCant } from './may-might-must-cant';
+import { modalsInThePast } from './modals-in-the-past';
+import { mustAndHaveTo } from './must-and-have-to';
 import { pastContinuous } from './past-continuous';
 import { pastPerfect } from './past-perfect';
 import { pastPerfectContinuous } from './past-perfect-continuous';
@@ -20,6 +24,8 @@ import { presentPerfectContinuous } from './present-perfect-continuous';
 import { presentPerfectVsPastSimple } from './present-perfect-vs-past-simple';
 import { presentSimple } from './present-simple';
 import { presentSimpleVsContinuous } from './present-simple-vs-continuous';
+import { requestsOffersPermission } from './requests-offers-permission';
+import { shouldAndHadBetter } from './should-and-had-better';
 import { stativeVerbs } from './stative-verbs';
 import { usedTo } from './used-to';
 import { willVsGoingTo } from './will-vs-going-to';
@@ -51,4 +57,10 @@ export const lessonsById: LessonsById<TopicId> = {
   'gerunds-and-infinitives': gerundsAndInfinitives,
   'used-to': usedTo,
   'stative-verbs': stativeVerbs,
+  'can-could-be-able-to': canCouldBeAbleTo,
+  'requests-offers-permission': requestsOffersPermission,
+  'must-and-have-to': mustAndHaveTo,
+  'should-and-had-better': shouldAndHadBetter,
+  'may-might-must-cant': mayMightMustCant,
+  'modals-in-the-past': modalsInThePast,
 };
