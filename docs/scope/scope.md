@@ -250,7 +250,6 @@ Left out for now, kept so the plan stays honest.
 - **Android**: iPhone only for now
 - **Longer lasting install**: a paid Apple developer account, if the weekly reinstall annoys you
 - **Hand drawn icons**: a few sketched SVG icons in place of SF Symbols, drawn fresh (from spec 0003)
-- **Present Simple B1 extras**: stative verbs and timetable future (from spec 0004)
 - **Jump to section**: a list at the top of a lesson that jumps to each numbered section, if lessons grow long (from spec 0004)
 
 ## Legend
