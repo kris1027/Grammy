@@ -201,7 +201,7 @@ The topics in features 13 to 19 are agreed in spec [0009](../specs/0009-full-gra
 **Code:** lessons in `src/features/lessons/content/lessons/`, listed in its `index.ts`
 - [ ] Build it: `/develop verb forms`
   - [x] Thin thread: `be-and-have-got` written to the template, on its category page, template test green
-  - [ ] The other verb form lessons: imperatives, be going to, gerunds and infinitives, used to, stative verbs
+  - [x] The other verb form lessons: imperatives, be going to, gerunds and infinitives, used to, stative verbs
   - [ ] The 6 modal verb lessons
   - [ ] `irregular-verbs` with its full list, then scroll it on the iPhone in a release build (spec 0009 follow-up)
   - [ ] `phrasal-verbs` with its full list, only after that scroll check passes
