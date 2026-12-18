@@ -2,10 +2,10 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: used to,
-// would for habits, be used to, get used to. AI draft, for you to check.
+// would for habits, be used to, get used to. Polish checked by you.
 
 export const usedTo: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['past-simple', 'gerunds-and-infinitives'],
   sections: [
     {

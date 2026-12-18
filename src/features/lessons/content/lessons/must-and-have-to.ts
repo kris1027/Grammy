@@ -2,10 +2,10 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: must or have
-// to, mustn't or don't have to, had to, need to, needn't. AI draft, for you to check.
+// to, mustn't or don't have to, had to, need to, needn't. Polish checked by you.
 
 export const mustAndHaveTo: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['should-and-had-better', 'may-might-must-cant', 'requests-offers-permission'],
   sections: [
     {

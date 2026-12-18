@@ -2,10 +2,10 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: all forms,
-// have or have got, be for age and feelings (I am 20, I am cold). AI draft, for you to check.
+// have or have got, be for age and feelings (I am 20, I am cold). Polish checked by you.
 
 export const beAndHaveGot: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['present-simple', 'questions', 'negatives'],
   sections: [
     {

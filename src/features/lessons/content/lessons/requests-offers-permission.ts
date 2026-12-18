@@ -2,10 +2,10 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: may I,
-// shall I, would you like, would you mind, be allowed to. AI draft, for you to check.
+// shall I, would you like, would you mind, be allowed to. Polish checked by you.
 
 export const requestsOffersPermission: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['can-could-be-able-to', 'imperatives', 'gerunds-and-infinitives'],
   sections: [
     {

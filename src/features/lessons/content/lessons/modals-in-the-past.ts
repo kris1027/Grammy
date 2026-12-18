@@ -2,10 +2,10 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: should,
-// could, must, can't, might, needn't plus have done. AI draft, for you to check.
+// could, must, can't, might, needn't plus have done. Polish checked by you.
 
 export const modalsInThePast: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['may-might-must-cant', 'should-and-had-better', 'irregular-verbs', 'third-conditional'],
   sections: [
     {

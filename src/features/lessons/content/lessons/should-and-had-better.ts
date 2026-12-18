@@ -2,10 +2,10 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: should,
-// ought to, had better, be supposed to. AI draft, for you to check.
+// ought to, had better, be supposed to. Polish checked by you.
 
 export const shouldAndHadBetter: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['must-and-have-to', 'modals-in-the-past'],
   sections: [
     {

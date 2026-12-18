@@ -3,10 +3,10 @@ import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: which verbs
 // take which, stop doing or stop to do, make and let, want someone to do, I saw him cross or
-// crossing. AI draft, for you to check.
+// crossing. Polish checked by you.
 
 export const gerundsAndInfinitives: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['dependent-prepositions', 'stative-verbs', 'used-to'],
   sections: [
     {

@@ -2,10 +2,10 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: don't,
-// let's, let me, making it polite. AI draft, for you to check.
+// let's, let me, making it polite. Polish checked by you.
 
 export const imperatives: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['requests-offers-permission', 'present-simple'],
   sections: [
     {

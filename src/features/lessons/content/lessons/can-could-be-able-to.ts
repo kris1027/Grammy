@@ -2,10 +2,10 @@ import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: no -s and
-// no to after modals, could or was able to, future with be able to. AI draft, for you to check.
+// no to after modals, could or was able to, future with be able to. Polish checked by you.
 
 export const canCouldBeAbleTo: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['requests-offers-permission', 'may-might-must-cant'],
   sections: [
     {

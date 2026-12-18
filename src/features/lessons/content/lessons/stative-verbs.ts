@@ -3,10 +3,10 @@ import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: groups,
 // verbs with two meanings (think, have, see). Covers the stative part of the deferred
-// "Present Simple B1 extras". AI draft, for you to check.
+// "Present Simple B1 extras". Polish checked by you.
 
 export const stativeVerbs: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['present-simple-vs-continuous', 'present-continuous', 'present-simple'],
   sections: [
     {

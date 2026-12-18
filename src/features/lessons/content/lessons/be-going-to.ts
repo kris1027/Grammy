@@ -3,10 +3,10 @@ import type { TopicId } from '../catalog';
 
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: all forms,
 // was going to, Present Continuous for arrangements, Present Simple for timetables (the
-// timetable part covers the deferred "Present Simple B1 extras"). AI draft, for you to check.
+// timetable part covers the deferred "Present Simple B1 extras"). Polish checked by you.
 
 export const beGoingTo: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['will-vs-going-to', 'future-simple', 'present-continuous', 'present-simple'],
   sections: [
     {

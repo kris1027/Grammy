@@ -4,12 +4,12 @@ import type { TopicId } from '../catalog';
 // A lesson in the light template from spec 0009 (*Lesson template*), with a full word list
 // (*Full word lists*): rules first, then captioned 2 column tables (`Czasownik`, `Po polsku`),
 // one per particle, at most 25 rows each. Must cover: splitting (turn it off), no split, full
-// list of about 100 by particle. AI draft, for you to check.
+// list of about 100 by particle. Polish checked by you.
 
 const HEADER = ['Czasownik', 'Po polsku'] as const;
 
 export const phrasalVerbs: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['irregular-verbs', 'dependent-prepositions', 'gerunds-and-infinitives'],
   sections: [
     {

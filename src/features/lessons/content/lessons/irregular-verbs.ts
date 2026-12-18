@@ -4,12 +4,12 @@ import type { TopicId } from '../catalog';
 // A lesson in the light template from spec 0009 (*Lesson template*), with a full word list
 // (*Full word lists*): rules first, then captioned 2 column tables (`Formy`, `Po polsku`),
 // one per pattern, at most 25 rows each. Must cover: how the 3 forms are used, full list of
-// about 150 by pattern. AI draft, for you to check.
+// about 150 by pattern. Polish checked by you.
 
 const HEADER = ['Formy', 'Po polsku'] as const;
 
 export const irregularVerbs: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['past-simple', 'present-perfect', 'passive-voice', 'modals-in-the-past'],
   sections: [
     {
