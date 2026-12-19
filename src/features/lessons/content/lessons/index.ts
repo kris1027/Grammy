@@ -5,6 +5,7 @@ import { beAndHaveGot } from './be-and-have-got';
 import { beGoingTo } from './be-going-to';
 import { canCouldBeAbleTo } from './can-could-be-able-to';
 import { choosingATense } from './choosing-a-tense';
+import { countableAndUncountable } from './countable-and-uncountable';
 import { firstConditional } from './first-conditional';
 import { futureContinuous } from './future-continuous';
 import { futurePerfect } from './future-perfect';
@@ -25,6 +26,8 @@ import { pastPerfect } from './past-perfect';
 import { pastPerfectContinuous } from './past-perfect-continuous';
 import { pastSimple } from './past-simple';
 import { phrasalVerbs } from './phrasal-verbs';
+import { pluralNouns } from './plural-nouns';
+import { possessiveSAndOf } from './possessive-s-and-of';
 import { presentContinuous } from './present-continuous';
 import { presentPerfect } from './present-perfect';
 import { presentPerfectContinuous } from './present-perfect-continuous';
@@ -63,7 +66,10 @@ export const lessonsById: LessonsById<TopicId> = {
   'present-simple-vs-continuous': presentSimpleVsContinuous,
   'present-perfect-vs-past-simple': presentPerfectVsPastSimple,
   'will-vs-going-to': willVsGoingTo,
+  'plural-nouns': pluralNouns,
+  'countable-and-uncountable': countableAndUncountable,
   articles,
+  'possessive-s-and-of': possessiveSAndOf,
   'be-and-have-got': beAndHaveGot,
   imperatives,
   'be-going-to': beGoingTo,
