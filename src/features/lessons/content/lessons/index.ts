@@ -1,11 +1,15 @@
 import type { LessonsById } from '../../model/types';
 import type { TopicId } from '../catalog';
+import { adjectives } from './adjectives';
+import { adverbPosition } from './adverb-position';
+import { adverbs } from './adverbs';
 import { allEveryEachBoth } from './all-every-each-both';
 import { articles } from './articles';
 import { beAndHaveGot } from './be-and-have-got';
 import { beGoingTo } from './be-going-to';
 import { canCouldBeAbleTo } from './can-could-be-able-to';
 import { choosingATense } from './choosing-a-tense';
+import { comparativesAndSuperlatives } from './comparatives-and-superlatives';
 import { countableAndUncountable } from './countable-and-uncountable';
 import { firstConditional } from './first-conditional';
 import { futureContinuous } from './future-continuous';
@@ -48,6 +52,7 @@ import { somethingAnythingNothing } from './something-anything-nothing';
 import { stativeVerbs } from './stative-verbs';
 import { thirdConditional } from './third-conditional';
 import { thisThatTheseThose } from './this-that-these-those';
+import { tooEnoughSoSuch } from './too-enough-so-such';
 import { usedTo } from './used-to';
 import { willVsGoingTo } from './will-vs-going-to';
 import { wishAndIfOnly } from './wish-and-if-only';
@@ -84,6 +89,11 @@ export const lessonsById: LessonsById<TopicId> = {
   'this-that-these-those': thisThatTheseThose,
   'something-anything-nothing': somethingAnythingNothing,
   'reflexive-pronouns': reflexivePronouns,
+  adjectives,
+  'comparatives-and-superlatives': comparativesAndSuperlatives,
+  adverbs,
+  'adverb-position': adverbPosition,
+  'too-enough-so-such': tooEnoughSoSuch,
   'be-and-have-got': beAndHaveGot,
   imperatives,
   'be-going-to': beGoingTo,
