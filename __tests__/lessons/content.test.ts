@@ -125,6 +125,20 @@ const CHECKED_LESSONS_BY_FEATURE = {
     'much-many-few-little',
     'all-every-each-both',
   ],
+  16: [
+    'personal-and-possessive-pronouns',
+    'this-that-these-those',
+    'something-anything-nothing',
+    'reflexive-pronouns',
+    'adjectives',
+    'comparatives-and-superlatives',
+    'adverbs',
+    'adverb-position',
+    'too-enough-so-such',
+    'prepositions-of-time',
+    'prepositions-of-place-and-movement',
+    'dependent-prepositions',
+  ],
 } as const;
 
 const CHECKED_LESSONS = Object.entries(CHECKED_LESSONS_BY_FEATURE).flatMap(([feature, ids]) =>
