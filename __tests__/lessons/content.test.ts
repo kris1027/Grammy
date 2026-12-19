@@ -139,6 +139,18 @@ const CHECKED_LESSONS_BY_FEATURE = {
     'prepositions-of-place-and-movement',
     'dependent-prepositions',
   ],
+  17: [
+    'word-order',
+    'there-is-there-are',
+    'questions',
+    'negatives',
+    'question-tags',
+    'indirect-questions',
+    'linking-words',
+    'time-clauses',
+    'relative-clauses',
+    'contrast-reason-and-purpose',
+  ],
 } as const;
 
 const CHECKED_LESSONS = Object.entries(CHECKED_LESSONS_BY_FEATURE).flatMap(([feature, ids]) =>

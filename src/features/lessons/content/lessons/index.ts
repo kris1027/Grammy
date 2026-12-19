@@ -10,6 +10,7 @@ import { beGoingTo } from './be-going-to';
 import { canCouldBeAbleTo } from './can-could-be-able-to';
 import { choosingATense } from './choosing-a-tense';
 import { comparativesAndSuperlatives } from './comparatives-and-superlatives';
+import { contrastReasonAndPurpose } from './contrast-reason-and-purpose';
 import { countableAndUncountable } from './countable-and-uncountable';
 import { dependentPrepositions } from './dependent-prepositions';
 import { firstConditional } from './first-conditional';
@@ -20,12 +21,15 @@ import { futureSimple } from './future-simple';
 import { gerundsAndInfinitives } from './gerunds-and-infinitives';
 import { haveSomethingDone } from './have-something-done';
 import { imperatives } from './imperatives';
+import { indirectQuestions } from './indirect-questions';
 import { irregularVerbs } from './irregular-verbs';
+import { linkingWords } from './linking-words';
 import { mayMightMustCant } from './may-might-must-cant';
 import { mixedConditionals } from './mixed-conditionals';
 import { modalsInThePast } from './modals-in-the-past';
 import { muchManyFewLittle } from './much-many-few-little';
 import { mustAndHaveTo } from './must-and-have-to';
+import { negatives } from './negatives';
 import { passiveTensesAndModals } from './passive-tenses-and-modals';
 import { passiveVoice } from './passive-voice';
 import { pastContinuous } from './past-continuous';
@@ -44,7 +48,10 @@ import { presentPerfectContinuous } from './present-perfect-continuous';
 import { presentPerfectVsPastSimple } from './present-perfect-vs-past-simple';
 import { presentSimple } from './present-simple';
 import { presentSimpleVsContinuous } from './present-simple-vs-continuous';
+import { questionTags } from './question-tags';
+import { questions } from './questions';
 import { reflexivePronouns } from './reflexive-pronouns';
+import { relativeClauses } from './relative-clauses';
 import { reportedQuestionsAndRequests } from './reported-questions-and-requests';
 import { reportedStatements } from './reported-statements';
 import { requestsOffersPermission } from './requests-offers-permission';
@@ -53,12 +60,15 @@ import { shouldAndHadBetter } from './should-and-had-better';
 import { someAndAny } from './some-and-any';
 import { somethingAnythingNothing } from './something-anything-nothing';
 import { stativeVerbs } from './stative-verbs';
+import { thereIsThereAre } from './there-is-there-are';
 import { thirdConditional } from './third-conditional';
 import { thisThatTheseThose } from './this-that-these-those';
+import { timeClauses } from './time-clauses';
 import { tooEnoughSoSuch } from './too-enough-so-such';
 import { usedTo } from './used-to';
 import { willVsGoingTo } from './will-vs-going-to';
 import { wishAndIfOnly } from './wish-and-if-only';
+import { wordOrder } from './word-order';
 import { zeroConditional } from './zero-conditional';
 
 // To add a lesson: write its file in this folder, then import it and add one entry here.
@@ -81,6 +91,12 @@ export const lessonsById: LessonsById<TopicId> = {
   'present-simple-vs-continuous': presentSimpleVsContinuous,
   'present-perfect-vs-past-simple': presentPerfectVsPastSimple,
   'will-vs-going-to': willVsGoingTo,
+  'word-order': wordOrder,
+  'there-is-there-are': thereIsThereAre,
+  questions,
+  negatives,
+  'question-tags': questionTags,
+  'indirect-questions': indirectQuestions,
   'plural-nouns': pluralNouns,
   'countable-and-uncountable': countableAndUncountable,
   articles,
@@ -125,4 +141,8 @@ export const lessonsById: LessonsById<TopicId> = {
   'have-something-done': haveSomethingDone,
   'reported-statements': reportedStatements,
   'reported-questions-and-requests': reportedQuestionsAndRequests,
+  'linking-words': linkingWords,
+  'time-clauses': timeClauses,
+  'relative-clauses': relativeClauses,
+  'contrast-reason-and-purpose': contrastReasonAndPurpose,
 };

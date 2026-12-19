@@ -35,7 +35,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 14 | Conditionals, passive and reported speech | Slice 4 | done |
 | 15 | Nouns, articles and quantifiers | Slice 5 | done |
 | 16 | Pronouns, adjectives, adverbs and prepositions | Slice 5 | done |
-| 17 | Sentences and clauses | Slice 5 | planned |
+| 17 | Sentences and clauses | Slice 5 | done |
 | 18 | Advanced structures | Slice 6 | planned |
 | 19 | Words and spelling | Slice 5 | planned |
 
@@ -241,10 +241,15 @@ The topics in features 13 to 19 are agreed in spec [0009](../specs/0009-full-gra
   - [x] The 3 preposition lessons: time, place and movement, dependent prepositions
   - [x] Your check of the 12 lessons, then flip each to `checked`
 
-### 17. Sentences and clauses
+### 17. Sentences and clauses · done
 10 lessons in `sentences-and-questions` and `clauses`: word order, there is and there are, questions and negatives, question tags, relative clauses and linking words.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
-- [ ] Build it: `/develop sentences and clauses`
+**Spec:** [0009](../specs/0009-full-grammar-map/index.md) · *Topic list* (rows 2 and 14) and *Lesson template*
+**Code:** lessons in `src/features/lessons/content/lessons/`, listed in its `index.ts`
+- [x] Build it: `/develop sentences and clauses`
+  - [x] The 6 sentence and question lessons: word order, there is and there are, questions, negatives, question tags, indirect questions
+  - [x] The 4 clause lessons: linking words, time clauses, relative clauses, contrast, reason and purpose
+  - [x] Your check of the 10 lessons, then flip each to `checked`
 
 ### 19. Words and spelling
 _From spec 0009._ 3 lessons in `words-and-spelling`: numbers, dates and time, punctuation and capitals, and word formation.
