@@ -268,8 +268,8 @@ _From spec 0009._ 3 lessons in `words-and-spelling`: numbers, dates and time, pu
 **Spec:** [0009](../specs/0009-full-grammar-map/index.md) · *Topic list* (row 15) and *Lesson template*
 **Code:** lessons in `src/features/lessons/content/lessons/`, listed in its `index.ts`
 - [ ] Build it: `/develop advanced structures`
-  - [ ] The 2 B2 lessons: it's time and I'd rather, emphasis and ellipsis
-  - [ ] The 4 C1 lessons: inversion, cleft sentences, participle clauses, the subjunctive
+  - [x] The 2 B2 lessons: it's time and I'd rather, emphasis and ellipsis
+  - [x] The 4 C1 lessons: inversion, cleft sentences, participle clauses, the subjunctive
   - [ ] Your check of the 6 lessons, then flip each to `checked`
 
 ## Deferred
