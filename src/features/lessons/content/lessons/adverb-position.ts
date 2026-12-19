@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // manner, time, still, already, yet.
 
 export const adverbPosition: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['adverbs', 'word-order', 'present-perfect'],
   sections: [
     {

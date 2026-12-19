@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // more, the -est and most, irregular, as … as, than, much bigger, the more … the more.
 
 export const comparativesAndSuperlatives: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['adjectives', 'adverbs', 'too-enough-so-such'],
   sections: [
     {

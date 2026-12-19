@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // or well, hard or hardly, comparing adverbs.
 
 export const adverbs: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['adjectives', 'adverb-position', 'comparatives-and-superlatives'],
   sections: [
     {

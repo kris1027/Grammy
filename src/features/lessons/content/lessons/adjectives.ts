@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // after be and look, order of several, bored or boring, very or absolutely (good, excellent).
 
 export const adjectives: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['comparatives-and-superlatives', 'adverbs', 'too-enough-so-such'],
   sections: [
     {

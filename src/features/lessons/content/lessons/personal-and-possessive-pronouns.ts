@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // object, my or mine, it for things, its or it's.
 
 export const personalAndPossessivePronouns: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['possessive-s-and-of', 'reflexive-pronouns', 'this-that-these-those'],
   sections: [
     {

@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // far, with and without a noun, one and ones.
 
 export const thisThatTheseThose: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['personal-and-possessive-pronouns', 'plural-nouns', 'articles'],
   sections: [
     {

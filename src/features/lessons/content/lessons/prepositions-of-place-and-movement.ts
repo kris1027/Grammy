@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // for places, to or no to (go home), across, through, by car.
 
 export const prepositionsOfPlaceAndMovement: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['prepositions-of-time', 'there-is-there-are', 'dependent-prepositions'],
   sections: [
     {

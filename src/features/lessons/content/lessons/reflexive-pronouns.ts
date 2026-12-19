@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // no reflexive (wash, meet, feel), by myself, each other.
 
 export const reflexivePronouns: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['personal-and-possessive-pronouns', 'phrasal-verbs'],
   sections: [
     {

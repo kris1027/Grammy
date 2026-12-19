@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // differ from Polish, preposition plus -ing, like or as, by or with for how something is done.
 
 export const dependentPrepositions: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['gerunds-and-infinitives', 'phrasal-verbs', 'passive-voice'],
   sections: [
     {

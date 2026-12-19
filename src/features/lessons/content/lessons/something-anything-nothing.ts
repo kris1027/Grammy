@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // no and every with one, thing and where; singular verb.
 
 export const somethingAnythingNothing: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['some-and-any', 'negatives', 'all-every-each-both'],
   sections: [
     {

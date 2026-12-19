@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // enough, so or such, so … that, quite and rather, What a …! and How …!
 
 export const tooEnoughSoSuch: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['adjectives', 'much-many-few-little', 'comparatives-and-superlatives'],
   sections: [
     {

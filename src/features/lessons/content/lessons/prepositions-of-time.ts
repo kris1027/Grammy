@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // preposition (next week), for, since, during, by or until.
 
 export const prepositionsOfTime: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['prepositions-of-place-and-movement', 'present-perfect', 'numbers-dates-and-time'],
   sections: [
     {
