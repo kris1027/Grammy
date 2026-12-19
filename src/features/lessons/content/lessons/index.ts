@@ -5,16 +5,21 @@ import { beAndHaveGot } from './be-and-have-got';
 import { beGoingTo } from './be-going-to';
 import { canCouldBeAbleTo } from './can-could-be-able-to';
 import { choosingATense } from './choosing-a-tense';
+import { firstConditional } from './first-conditional';
 import { futureContinuous } from './future-continuous';
 import { futurePerfect } from './future-perfect';
 import { futurePerfectContinuous } from './future-perfect-continuous';
 import { futureSimple } from './future-simple';
 import { gerundsAndInfinitives } from './gerunds-and-infinitives';
+import { haveSomethingDone } from './have-something-done';
 import { imperatives } from './imperatives';
 import { irregularVerbs } from './irregular-verbs';
 import { mayMightMustCant } from './may-might-must-cant';
+import { mixedConditionals } from './mixed-conditionals';
 import { modalsInThePast } from './modals-in-the-past';
 import { mustAndHaveTo } from './must-and-have-to';
+import { passiveTensesAndModals } from './passive-tenses-and-modals';
+import { passiveVoice } from './passive-voice';
 import { pastContinuous } from './past-continuous';
 import { pastPerfect } from './past-perfect';
 import { pastPerfectContinuous } from './past-perfect-continuous';
@@ -26,11 +31,17 @@ import { presentPerfectContinuous } from './present-perfect-continuous';
 import { presentPerfectVsPastSimple } from './present-perfect-vs-past-simple';
 import { presentSimple } from './present-simple';
 import { presentSimpleVsContinuous } from './present-simple-vs-continuous';
+import { reportedQuestionsAndRequests } from './reported-questions-and-requests';
+import { reportedStatements } from './reported-statements';
 import { requestsOffersPermission } from './requests-offers-permission';
+import { secondConditional } from './second-conditional';
 import { shouldAndHadBetter } from './should-and-had-better';
 import { stativeVerbs } from './stative-verbs';
+import { thirdConditional } from './third-conditional';
 import { usedTo } from './used-to';
 import { willVsGoingTo } from './will-vs-going-to';
+import { wishAndIfOnly } from './wish-and-if-only';
+import { zeroConditional } from './zero-conditional';
 
 // To add a lesson: write its file in this folder, then import it and add one entry here.
 // The key is the topic id from ../catalog.ts.
@@ -67,4 +78,15 @@ export const lessonsById: LessonsById<TopicId> = {
   'modals-in-the-past': modalsInThePast,
   'irregular-verbs': irregularVerbs,
   'phrasal-verbs': phrasalVerbs,
+  'zero-conditional': zeroConditional,
+  'first-conditional': firstConditional,
+  'second-conditional': secondConditional,
+  'third-conditional': thirdConditional,
+  'wish-and-if-only': wishAndIfOnly,
+  'mixed-conditionals': mixedConditionals,
+  'passive-voice': passiveVoice,
+  'passive-tenses-and-modals': passiveTensesAndModals,
+  'have-something-done': haveSomethingDone,
+  'reported-statements': reportedStatements,
+  'reported-questions-and-requests': reportedQuestionsAndRequests,
 };
