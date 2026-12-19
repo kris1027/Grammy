@@ -236,9 +236,9 @@ The topics in features 13 to 19 are agreed in spec [0009](../specs/0009-full-gra
 **Spec:** [0009](../specs/0009-full-grammar-map/index.md) · *Topic list* (rows 5, 6 and 7) and *Lesson template*
 **Code:** lessons in `src/features/lessons/content/lessons/`, listed in its `index.ts`
 - [ ] Build it: `/develop pronouns, adjectives, adverbs and prepositions`
-  - [ ] The 4 pronoun lessons: I and me, this and that, something and anything, myself and each other
-  - [ ] The 5 adjective and adverb lessons: adjectives, comparing, adverbs, adverb position, too and enough
-  - [ ] The 3 preposition lessons: time, place and movement, dependent prepositions
+  - [x] The 4 pronoun lessons: I and me, this and that, something and anything, myself and each other
+  - [x] The 5 adjective and adverb lessons: adjectives, comparing, adverbs, adverb position, too and enough
+  - [x] The 3 preposition lessons: time, place and movement, dependent prepositions
   - [ ] Your check of the 12 lessons, then flip each to `checked`
 
 ### 17. Sentences and clauses
