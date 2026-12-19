@@ -75,7 +75,7 @@ describe('real catalog', () => {
       [
         'plural-nouns | A1 | Plural Nouns',
         'countable-and-uncountable | A1 | Countable and Uncountable Nouns',
-        'articles | A1 | Przedimki a / an / the',
+        'articles | A1 | a, an, the',
         "possessive-s-and-of | A2 | 's and of",
       ],
     ],
@@ -217,7 +217,6 @@ describe('real catalog', () => {
       'present-simple-vs-continuous',
       'will-vs-going-to',
       'present-perfect-vs-past-simple',
-      'articles',
     ]);
   });
 

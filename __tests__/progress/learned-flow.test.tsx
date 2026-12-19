@@ -331,14 +331,16 @@ test('marking a lesson opened from a category updates the page and the home card
   expect(screen).toHavePathname('/category/nouns-and-articles');
   expect(screen.getByText('Nauczone: 0 z 1 gotowej lekcji')).toBeOnTheScreen();
 
-  await fireEvent.press(screen.getByRole('link', { name: /^Przedimki/ }));
+  await fireEvent.press(screen.getByRole('link', { name: /^a, an, the, przedimki/ }));
   expect(screen).toHavePathname('/lesson/articles');
   await fireEvent.press(markButton());
 
   await back();
   expect(screen).toHavePathname('/category/nouns-and-articles');
   expect(screen.getByText('Nauczone: 1 z 1 gotowej lekcji')).toBeOnTheScreen();
-  expect(screen.getByRole('link', { name: /^Przedimki.*, nauczone$/ })).toBeOnTheScreen();
+  expect(
+    screen.getByRole('link', { name: /^a, an, the, przedimki.*, nauczone$/ }),
+  ).toBeOnTheScreen();
 
   await back();
   expect(screen).toHavePathname('/');
