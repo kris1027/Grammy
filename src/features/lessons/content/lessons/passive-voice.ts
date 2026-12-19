@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // and past simple, by, when to use it, Polish forms with „się” and „-no”.
 
 export const passiveVoice: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['passive-tenses-and-modals', 'have-something-done', 'irregular-verbs'],
   sections: [
     {

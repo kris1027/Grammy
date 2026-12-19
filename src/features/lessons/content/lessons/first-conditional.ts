@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // after if, modals and imperatives, unless, as long as, in case.
 
 export const firstConditional: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['zero-conditional', 'second-conditional', 'future-simple', 'time-clauses'],
   sections: [
     {

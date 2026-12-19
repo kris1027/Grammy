@@ -6,7 +6,7 @@ import type { TopicId } from '../catalog';
 // the past.
 
 export const reportedStatements: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['reported-questions-and-requests', 'past-perfect', 'indirect-questions'],
   sections: [
     {

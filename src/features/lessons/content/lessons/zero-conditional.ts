@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // comma rule.
 
 export const zeroConditional: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['first-conditional', 'present-simple'],
   sections: [
     {

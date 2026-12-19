@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // perfect, would for annoyance, wish or hope.
 
 export const wishAndIfOnly: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['second-conditional', 'third-conditional', 'past-perfect'],
   sections: [
     {

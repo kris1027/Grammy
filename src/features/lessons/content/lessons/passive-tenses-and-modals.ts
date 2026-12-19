@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // continuous, perfect, modals, two objects (I was given), It is said that, He is said to, get.
 
 export const passiveTensesAndModals: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['passive-voice', 'have-something-done', 'modals-in-the-past'],
   sections: [
     {

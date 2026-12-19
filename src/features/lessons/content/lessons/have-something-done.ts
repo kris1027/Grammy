@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // get, tenses, bad events (had my phone stolen).
 
 export const haveSomethingDone: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['passive-voice', 'passive-tenses-and-modals', 'irregular-verbs'],
   sections: [
     {

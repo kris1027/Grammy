@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // would have done, could have, might have.
 
 export const thirdConditional: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['second-conditional', 'mixed-conditionals', 'past-perfect', 'modals-in-the-past'],
   sections: [
     {

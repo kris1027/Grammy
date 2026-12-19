@@ -4,7 +4,7 @@ import type { TopicId } from '../catalog';
 // A lesson in the light template from spec 0009 (*Lesson template*). Must cover: both mixes.
 
 export const mixedConditionals: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['second-conditional', 'third-conditional'],
   sections: [
     {

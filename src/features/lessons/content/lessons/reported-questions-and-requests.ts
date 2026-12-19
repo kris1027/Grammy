@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // word order, if, ask and tell someone to, suggest, promise, admit.
 
 export const reportedQuestionsAndRequests: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['reported-statements', 'indirect-questions', 'questions'],
   sections: [
     {

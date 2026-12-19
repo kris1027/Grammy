@@ -109,6 +109,27 @@ test.each(VERB_FORM_IDS)('feature 13 lesson %s is written and checked', (id) => 
   expect(found.lesson.review).toBe('checked');
 });
 
+// Feature 14: every conditional, passive and reported speech lesson has been checked.
+const CONDITIONAL_PASSIVE_REPORTED_IDS = [
+  'zero-conditional',
+  'first-conditional',
+  'second-conditional',
+  'third-conditional',
+  'wish-and-if-only',
+  'mixed-conditionals',
+  'passive-voice',
+  'passive-tenses-and-modals',
+  'have-something-done',
+  'reported-statements',
+  'reported-questions-and-requests',
+] as const;
+
+test.each(CONDITIONAL_PASSIVE_REPORTED_IDS)('feature 14 lesson %s is written and checked', (id) => {
+  const found = getLesson(id);
+  if (found.kind !== 'ok') throw new Error(`${id} is not written`);
+  expect(found.lesson.review).toBe('checked');
+});
+
 // Spec 0009 *Full word lists*: captioned 2 column tables, at most 25 rows each.
 const MAX_WORD_LIST_ROWS = 25;
 const WORD_LISTS = [
