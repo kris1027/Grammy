@@ -85,46 +85,44 @@ test('the four starter tense lessons are checked; drafts are only feature 9 less
     );
 });
 
-// Feature 13: every verb form and modal verb lesson has been checked, so none may slip back.
-const VERB_FORM_IDS = [
-  'be-and-have-got',
-  'imperatives',
-  'be-going-to',
-  'irregular-verbs',
-  'gerunds-and-infinitives',
-  'used-to',
-  'stative-verbs',
-  'phrasal-verbs',
-  'can-could-be-able-to',
-  'requests-offers-permission',
-  'must-and-have-to',
-  'should-and-had-better',
-  'may-might-must-cant',
-  'modals-in-the-past',
-] as const;
+// Features 13 and 14: every lesson they wrote has been checked, so none may slip back to draft.
+const CHECKED_LESSONS_BY_FEATURE = {
+  13: [
+    'be-and-have-got',
+    'imperatives',
+    'be-going-to',
+    'irregular-verbs',
+    'gerunds-and-infinitives',
+    'used-to',
+    'stative-verbs',
+    'phrasal-verbs',
+    'can-could-be-able-to',
+    'requests-offers-permission',
+    'must-and-have-to',
+    'should-and-had-better',
+    'may-might-must-cant',
+    'modals-in-the-past',
+  ],
+  14: [
+    'zero-conditional',
+    'first-conditional',
+    'second-conditional',
+    'third-conditional',
+    'wish-and-if-only',
+    'mixed-conditionals',
+    'passive-voice',
+    'passive-tenses-and-modals',
+    'have-something-done',
+    'reported-statements',
+    'reported-questions-and-requests',
+  ],
+} as const;
 
-test.each(VERB_FORM_IDS)('feature 13 lesson %s is written and checked', (id) => {
-  const found = getLesson(id);
-  if (found.kind !== 'ok') throw new Error(`${id} is not written`);
-  expect(found.lesson.review).toBe('checked');
-});
+const CHECKED_LESSONS = Object.entries(CHECKED_LESSONS_BY_FEATURE).flatMap(([feature, ids]) =>
+  ids.map((id) => ({ feature, id })),
+);
 
-// Feature 14: every conditional, passive and reported speech lesson has been checked.
-const CONDITIONAL_PASSIVE_REPORTED_IDS = [
-  'zero-conditional',
-  'first-conditional',
-  'second-conditional',
-  'third-conditional',
-  'wish-and-if-only',
-  'mixed-conditionals',
-  'passive-voice',
-  'passive-tenses-and-modals',
-  'have-something-done',
-  'reported-statements',
-  'reported-questions-and-requests',
-] as const;
-
-test.each(CONDITIONAL_PASSIVE_REPORTED_IDS)('feature 14 lesson %s is written and checked', (id) => {
+test.each(CHECKED_LESSONS)('feature $feature lesson $id is written and checked', ({ id }) => {
   const found = getLesson(id);
   if (found.kind !== 'ok') throw new Error(`${id} is not written`);
   expect(found.lesson.review).toBe('checked');
