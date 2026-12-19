@@ -33,7 +33,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 12 | Full grammar map | Slice 3 | done |
 | 13 | Verb forms | Slice 4 | done |
 | 14 | Conditionals, passive and reported speech | Slice 4 | done |
-| 15 | Nouns, articles and quantifiers | Slice 5 | in-progress |
+| 15 | Nouns, articles and quantifiers | Slice 5 | done |
 | 16 | Pronouns, adjectives, adverbs and prepositions | Slice 5 | planned |
 | 17 | Sentences and clauses | Slice 5 | planned |
 | 18 | Advanced structures | Slice 6 | planned |
@@ -219,7 +219,7 @@ The topics in features 13 to 19 are agreed in spec [0009](../specs/0009-full-gra
 
 ## Slice 5: Words and sentences
 
-### 15. Nouns, articles and quantifiers · in-progress
+### 15. Nouns, articles and quantifiers · done
 7 lessons in `nouns-and-articles` and `quantifiers`: singular and plural, countable and uncountable nouns, possessives, a, an, the (a rewrite of the draft), and quantity words.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
 **Spec:** [0009](../specs/0009-full-grammar-map/index.md) · *Topic list* (rows 3 and 4) and *Lesson template*
