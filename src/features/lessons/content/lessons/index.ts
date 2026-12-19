@@ -27,6 +27,7 @@ import { pastContinuous } from './past-continuous';
 import { pastPerfect } from './past-perfect';
 import { pastPerfectContinuous } from './past-perfect-continuous';
 import { pastSimple } from './past-simple';
+import { personalAndPossessivePronouns } from './personal-and-possessive-pronouns';
 import { phrasalVerbs } from './phrasal-verbs';
 import { pluralNouns } from './plural-nouns';
 import { possessiveSAndOf } from './possessive-s-and-of';
@@ -36,14 +37,17 @@ import { presentPerfectContinuous } from './present-perfect-continuous';
 import { presentPerfectVsPastSimple } from './present-perfect-vs-past-simple';
 import { presentSimple } from './present-simple';
 import { presentSimpleVsContinuous } from './present-simple-vs-continuous';
+import { reflexivePronouns } from './reflexive-pronouns';
 import { reportedQuestionsAndRequests } from './reported-questions-and-requests';
 import { reportedStatements } from './reported-statements';
 import { requestsOffersPermission } from './requests-offers-permission';
 import { secondConditional } from './second-conditional';
 import { shouldAndHadBetter } from './should-and-had-better';
 import { someAndAny } from './some-and-any';
+import { somethingAnythingNothing } from './something-anything-nothing';
 import { stativeVerbs } from './stative-verbs';
 import { thirdConditional } from './third-conditional';
+import { thisThatTheseThose } from './this-that-these-those';
 import { usedTo } from './used-to';
 import { willVsGoingTo } from './will-vs-going-to';
 import { wishAndIfOnly } from './wish-and-if-only';
@@ -76,6 +80,10 @@ export const lessonsById: LessonsById<TopicId> = {
   'some-and-any': someAndAny,
   'much-many-few-little': muchManyFewLittle,
   'all-every-each-both': allEveryEachBoth,
+  'personal-and-possessive-pronouns': personalAndPossessivePronouns,
+  'this-that-these-those': thisThatTheseThose,
+  'something-anything-nothing': somethingAnythingNothing,
+  'reflexive-pronouns': reflexivePronouns,
   'be-and-have-got': beAndHaveGot,
   imperatives,
   'be-going-to': beGoingTo,
