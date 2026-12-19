@@ -6,7 +6,7 @@ import type { TopicId } from '../catalog';
 // which content.test.ts checks across this lesson and Present Simple.
 
 export const articles: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['countable-and-uncountable', 'plural-nouns', 'some-and-any'],
   sections: [
     {

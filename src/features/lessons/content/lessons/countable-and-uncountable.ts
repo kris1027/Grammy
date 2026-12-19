@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // differ from Polish (advice, information, money), a piece of, two meanings (a coffee).
 
 export const countableAndUncountable: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['plural-nouns', 'articles', 'some-and-any', 'much-many-few-little'],
   sections: [
     {

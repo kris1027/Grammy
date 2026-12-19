@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // a friend of mine, noun plus noun (a car door).
 
 export const possessiveSAndOf: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['plural-nouns', 'personal-and-possessive-pronouns', 'articles'],
   sections: [
     {

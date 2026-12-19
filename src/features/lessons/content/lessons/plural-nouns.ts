@@ -6,7 +6,7 @@ import type { TopicId } from '../catalog';
 // is or are).
 
 export const pluralNouns: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['countable-and-uncountable', 'articles', 'possessive-s-and-of'],
   sections: [
     {

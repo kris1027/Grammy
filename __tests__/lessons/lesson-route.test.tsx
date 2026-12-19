@@ -287,6 +287,11 @@ test.each([
 });
 
 test('a topic outside the tenses shows its level before the draft chip; a tense shows none (spec 0009, covers: AC-8)', async () => {
+  // Every written lesson is checked now, so this one is made a draft here.
+  mockGetLesson.mockImplementation((id) => {
+    const found = realGetLesson(id);
+    return found.kind === 'ok' ? { ...found, lesson: { ...found.lesson, review: 'draft' } } : found;
+  });
   await open('/lesson/articles');
   const texts = screen.getAllByText(/^(Poziom A1|Wersja robocza)$/);
   expect(texts.map((node) => node.props.children)).toEqual(['Poziom A1', DRAFT_CHIP]);

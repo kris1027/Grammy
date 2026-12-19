@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // some, any meaning „dowolny”, no and none.
 
 export const someAndAny: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['countable-and-uncountable', 'much-many-few-little', 'something-anything-nothing'],
   sections: [
     {

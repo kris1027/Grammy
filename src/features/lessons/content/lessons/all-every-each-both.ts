@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // either, neither, most of, verb number, other, another and the other.
 
 export const allEveryEachBoth: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['much-many-few-little', 'some-and-any', 'plural-nouns'],
   sections: [
     {

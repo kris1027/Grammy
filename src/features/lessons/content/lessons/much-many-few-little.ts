@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // plenty of, few or a few, less and fewer.
 
 export const muchManyFewLittle: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['countable-and-uncountable', 'some-and-any', 'all-every-each-both'],
   sections: [
     {
