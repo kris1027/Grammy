@@ -34,7 +34,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 13 | Verb forms | Slice 4 | done |
 | 14 | Conditionals, passive and reported speech | Slice 4 | done |
 | 15 | Nouns, articles and quantifiers | Slice 5 | done |
-| 16 | Pronouns, adjectives, adverbs and prepositions | Slice 5 | in-progress |
+| 16 | Pronouns, adjectives, adverbs and prepositions | Slice 5 | done |
 | 17 | Sentences and clauses | Slice 5 | planned |
 | 18 | Advanced structures | Slice 6 | planned |
 | 19 | Words and spelling | Slice 5 | planned |
@@ -230,7 +230,7 @@ The topics in features 13 to 19 are agreed in spec [0009](../specs/0009-full-gra
   - [x] The 3 quantifier lessons: some and any, much and many, all and every
   - [x] Your check of the 7 lessons, then flip each to `checked`
 
-### 16. Pronouns, adjectives, adverbs and prepositions · in-progress
+### 16. Pronouns, adjectives, adverbs and prepositions · done
 12 lessons in `pronouns`, `adjectives-and-adverbs` and `prepositions`: pronouns and determiners, comparing things, word position for adverbs, and prepositions.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
 **Spec:** [0009](../specs/0009-full-grammar-map/index.md) · *Topic list* (rows 5, 6 and 7) and *Lesson template*
