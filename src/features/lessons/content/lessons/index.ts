@@ -11,6 +11,7 @@ import { canCouldBeAbleTo } from './can-could-be-able-to';
 import { choosingATense } from './choosing-a-tense';
 import { comparativesAndSuperlatives } from './comparatives-and-superlatives';
 import { countableAndUncountable } from './countable-and-uncountable';
+import { dependentPrepositions } from './dependent-prepositions';
 import { firstConditional } from './first-conditional';
 import { futureContinuous } from './future-continuous';
 import { futurePerfect } from './future-perfect';
@@ -35,6 +36,8 @@ import { personalAndPossessivePronouns } from './personal-and-possessive-pronoun
 import { phrasalVerbs } from './phrasal-verbs';
 import { pluralNouns } from './plural-nouns';
 import { possessiveSAndOf } from './possessive-s-and-of';
+import { prepositionsOfPlaceAndMovement } from './prepositions-of-place-and-movement';
+import { prepositionsOfTime } from './prepositions-of-time';
 import { presentContinuous } from './present-continuous';
 import { presentPerfect } from './present-perfect';
 import { presentPerfectContinuous } from './present-perfect-continuous';
@@ -94,6 +97,9 @@ export const lessonsById: LessonsById<TopicId> = {
   adverbs,
   'adverb-position': adverbPosition,
   'too-enough-so-such': tooEnoughSoSuch,
+  'prepositions-of-time': prepositionsOfTime,
+  'prepositions-of-place-and-movement': prepositionsOfPlaceAndMovement,
+  'dependent-prepositions': dependentPrepositions,
   'be-and-have-got': beAndHaveGot,
   imperatives,
   'be-going-to': beGoingTo,
