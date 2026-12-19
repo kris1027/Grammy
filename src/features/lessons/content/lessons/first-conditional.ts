@@ -52,7 +52,7 @@ export const firstConditional: Lesson<TopicId> = {
         },
         {
           type: 'tip',
-          text: 'Po polsku mówisz „jeśli **będzie** padać”, w czasie przyszłym. Po angielsku po if **nie ma will**: ==If it rains==, a nie If it will rain. Tak samo po when, as soon as, before i after: ==I’ll call you when I get home.==',
+          text: "Po polsku mówisz „jeśli **będzie** padać”, w czasie przyszłym. Po angielsku po if **nie ma will**: ==If it rains==, a nie If it will rain. Tak samo po when, as soon as, before i after: ==I'll call you when I get home.==",
         },
       ],
     },
@@ -104,7 +104,7 @@ export const firstConditional: Lesson<TopicId> = {
             {
               en: "I'll go unless it rains.",
               pl: 'Pójdę, chyba że będzie padać.',
-              note: 'To samo co: if it doesn’t rain.',
+              note: "To samo co: if it doesn't rain.",
             },
             {
               en: 'You can borrow my car as long as you drive carefully.',
@@ -119,7 +119,7 @@ export const firstConditional: Lesson<TopicId> = {
         },
         {
           type: 'tip',
-          text: '**Unless** już zawiera przeczenie, więc po nim zdanie jest twierdzące. **In case** to nie to samo co if: ==I’ll take a coat in case it gets cold== znaczy, że biorę płaszcz tak czy inaczej, na zapas.',
+          text: "**Unless** już zawiera przeczenie, więc po nim zdanie jest twierdzące. **In case** to nie to samo co if: ==I'll take a coat in case it gets cold== znaczy, że biorę płaszcz tak czy inaczej, na zapas.",
         },
       ],
     },

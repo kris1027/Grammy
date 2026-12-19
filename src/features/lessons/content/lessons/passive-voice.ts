@@ -82,7 +82,7 @@ export const passiveVoice: Lesson<TopicId> = {
       blocks: [
         {
           type: 'text',
-          text: 'Gdy chcesz powiedzieć, kto to zrobił, dodajesz **by**. Robisz to tylko wtedy, gdy ta osoba to ważna, nowa informacja.',
+          text: 'Gdy chcesz powiedzieć, kto to zrobił, dodajesz **by**. Robisz to tylko wtedy, gdy to, kto to zrobił, jest ważną, nową informacją.',
         },
         {
           type: 'examples',

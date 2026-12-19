@@ -27,8 +27,13 @@ export const passiveTensesAndModals: Lesson<TopicId> = {
       ],
     },
     {
-      title: 'W innych czasach',
+      title: 'Budowa',
       blocks: [
+        {
+          type: 'formula',
+          label: 'W każdym czasie',
+          parts: ['be w tym czasie', '+ trzecia forma'],
+        },
         {
           type: 'table',
           header: ['Czas', 'Strona bierna'],

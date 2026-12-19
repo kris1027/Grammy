@@ -38,15 +38,25 @@ export const mixedConditionals: Lesson<TopicId> = {
       ],
     },
     {
-      title: 'Wtedy przyczyna, teraz skutek',
+      title: 'Budowa',
       blocks: [
         {
           type: 'table',
           header: ['Warunek (if)', 'Skutek'],
           rows: [
-            ['Past Perfect', 'would + forma podstawowa'],
-            ["If I'd slept more,", "I wouldn't be tired."],
+            ['Past Perfect (wtedy)', 'would + forma podstawowa (teraz)'],
+            ['forma przeszła (zawsze)', 'would have + 3. forma (wtedy)'],
           ],
+        },
+      ],
+    },
+    {
+      title: 'Wtedy przyczyna, teraz skutek',
+      blocks: [
+        {
+          type: 'table',
+          header: ['Warunek (if)', 'Skutek'],
+          rows: [["If I'd slept more,", "I wouldn't be tired."]],
         },
         {
           type: 'examples',
@@ -73,10 +83,7 @@ export const mixedConditionals: Lesson<TopicId> = {
         {
           type: 'table',
           header: ['Warunek (if)', 'Skutek'],
-          rows: [
-            ['Past Simple', 'would have + 3. forma'],
-            ["If I weren't afraid,", "I'd have gone."],
-          ],
+          rows: [["If I weren't afraid,", "I'd have gone."]],
         },
         {
           type: 'examples',

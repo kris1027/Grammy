@@ -22,12 +22,12 @@ export const reportedStatements: Lesson<TopicId> = {
             {
               en: 'She said she was tired.',
               pl: 'Powiedziała, że jest zmęczona.',
-              note: 'Jej słowa: I’m tired.',
+              note: "Jej słowa: I'm tired.",
             },
             {
               en: 'He said he would call me.',
               pl: 'Powiedział, że do mnie zadzwoni.',
-              note: 'Jego słowa: I’ll call you.',
+              note: "Jego słowa: I'll call you.",
             },
             {
               en: 'They told us they had missed the train.',
@@ -91,7 +91,7 @@ export const reportedStatements: Lesson<TopicId> = {
             'Gdy czasownik wprowadzający jest w **teraźniejszości**: ==He says he is tired.==',
             'Gdy to **wciąż prawda**: ==She said she lives in Poznań== (i dalej tam mieszka).',
             'Przy **prawdach ogólnych**: ==The teacher said the Earth is round.==',
-            '**Would**, **could**, **should**, **might** i **had better** zostają bez zmian.',
+            '**Would**, **could**, **should**, **might** i **had better** zostają bez zmian. **Must** możesz zostawić albo zmienić na **had to**.',
           ],
         },
         {
@@ -121,7 +121,7 @@ export const reportedStatements: Lesson<TopicId> = {
             {
               en: 'She said she would help me.',
               pl: 'Powiedziała, że mi pomoże.',
-              note: 'Jej słowa: I’ll help you.',
+              note: "Jej słowa: I'll help you.",
             },
             { en: 'I knew it would rain.', pl: 'Wiedziałem, że będzie padać.' },
             { en: 'He promised he would come back.', pl: 'Obiecał, że wróci.' },
@@ -149,7 +149,7 @@ export const reportedStatements: Lesson<TopicId> = {
         },
         {
           type: 'tip',
-          text: 'Zmieniasz je tylko wtedy, gdy powtarzasz w innym czasie albo miejscu. Gdy powtarzasz jeszcze tego samego dnia, ==tomorrow== zostaje: ==He said he’d come tomorrow.==',
+          text: "Zmieniasz je tylko wtedy, gdy powtarzasz w innym czasie albo miejscu. Gdy powtarzasz jeszcze tego samego dnia, ==tomorrow== zostaje: ==He said he'd come tomorrow.==",
         },
       ],
     },

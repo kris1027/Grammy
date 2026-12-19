@@ -52,7 +52,7 @@ export const secondConditional: Lesson<TopicId> = {
         },
         {
           type: 'tip',
-          text: 'Forma przeszła nie oznacza tu przeszłości. ==If I had a car== znaczy „gdybym miał samochód” dzisiaj. **’d** w skutku to skrót od would.',
+          text: "Forma przeszła nie oznacza tu przeszłości. ==If I had a car== znaczy „gdybym miał samochód” dzisiaj. **'d** w skutku to skrót od would.",
         },
       ],
     },

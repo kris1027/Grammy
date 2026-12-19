@@ -71,7 +71,7 @@ export const thirdConditional: Lesson<TopicId> = {
         },
         {
           type: 'tip',
-          text: '**’d** po if to **had**, a w skutku to **would**: ==If I’d known, I’d have come.== Would have w mowie brzmi jak „wudof”, ale piszesz would have, nigdy „would of”.',
+          text: "**'d** po if to **had**, a w skutku to **would**: ==If I'd known, I'd have come.== Would have w mowie brzmi jak „wudof”, ale piszesz would have, nigdy „would of”.",
         },
       ],
     },
@@ -125,7 +125,7 @@ export const thirdConditional: Lesson<TopicId> = {
           type: 'mistake',
           wrong: 'If you had told me, I would of helped.',
           right: 'If you had told me, I would have helped.',
-          note: 'Of to tylko brzmienie skrótu would’ve. Piszesz have.',
+          note: "Of to tylko brzmienie skrótu would've. Piszesz have.",
         },
       ],
     },

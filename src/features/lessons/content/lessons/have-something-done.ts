@@ -65,7 +65,7 @@ export const haveSomethingDone: Lesson<TopicId> = {
         },
         {
           type: 'tip',
-          text: 'Zmienia się tylko **have**. Przeczenia i pytania robisz jak przy zwykłym have, z do i did: ==Did you have your hair cut?== ==I didn’t have it repaired.==',
+          text: "Zmienia się tylko **have**. Przeczenia i pytania robisz jak przy zwykłym have, z do i did: ==Did you have your hair cut?== ==I didn't have it repaired.==",
         },
       ],
     },
@@ -116,7 +116,7 @@ export const haveSomethingDone: Lesson<TopicId> = {
           type: 'mistake',
           wrong: "I cut my hair at the hairdresser's.",
           right: "I had my hair cut at the hairdresser's.",
-          note: 'Fryzjer to robi, więc have something done.',
+          note: 'Fryzjer to robi, więc lepiej have something done. W mowie usłyszysz też I cut my hair, ale to zwykle znaczy, że strzyżesz się sam.',
         },
         {
           type: 'mistake',

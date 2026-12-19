@@ -27,6 +27,20 @@ export const wishAndIfOnly: Lesson<TopicId> = {
       ],
     },
     {
+      title: 'Budowa',
+      blocks: [
+        {
+          type: 'table',
+          header: ['O czym mówisz', 'Po wish i if only'],
+          rows: [
+            ['teraz', 'forma przeszła'],
+            ['przeszłość', 'had + trzecia forma'],
+            ['coś cię irytuje', 'ktoś + would + forma podstawowa'],
+          ],
+        },
+      ],
+    },
+    {
       title: 'Teraz: wish + forma przeszła',
       blocks: [
         {
@@ -96,7 +110,7 @@ export const wishAndIfOnly: Lesson<TopicId> = {
           type: 'table',
           header: ['Forma', 'Znaczenie'],
           rows: [
-            ['hope + Present Simple', 'realna nadzieja'],
+            ['hope + Present Simple albo will', 'realna nadzieja'],
             ['wish + forma przeszła', 'nierealne życzenie'],
           ],
         },
@@ -108,6 +122,7 @@ export const wishAndIfOnly: Lesson<TopicId> = {
               en: "I hope it doesn't rain tomorrow.",
               pl: 'Mam nadzieję, że jutro nie będzie padać.',
             },
+            { en: 'I hope you will like it.', pl: 'Mam nadzieję, że ci się spodoba.' },
             { en: 'I wish I could help you.', pl: 'Szkoda, że nie mogę ci pomóc.' },
           ],
         },

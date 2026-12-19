@@ -35,6 +35,21 @@ export const reportedQuestionsAndRequests: Lesson<TopicId> = {
       ],
     },
     {
+      title: 'Budowa',
+      blocks: [
+        {
+          type: 'formula',
+          label: 'Pytanie',
+          parts: ['asked', '+ słowo pytające albo if', '+ osoba', '+ czasownik'],
+        },
+        {
+          type: 'formula',
+          label: 'Prośba albo polecenie',
+          parts: ['ask / tell', '+ osoba', '+ (not) to', '+ forma podstawowa'],
+        },
+      ],
+    },
+    {
       title: 'Pytania z where, what, why',
       blocks: [
         {
@@ -118,12 +133,12 @@ export const reportedQuestionsAndRequests: Lesson<TopicId> = {
             {
               en: 'She suggested going to the cinema.',
               pl: 'Zaproponowała, żebyśmy poszli do kina.',
-              note: 'Jej słowa: Let’s go to the cinema.',
+              note: "Jej słowa: Let's go to the cinema.",
             },
             {
               en: 'He promised to call me.',
               pl: 'Obiecał, że do mnie zadzwoni.',
-              note: 'Jego słowa: I’ll call you.',
+              note: "Jego słowa: I'll call you.",
             },
             {
               en: 'He admitted breaking the window.',

@@ -22,7 +22,7 @@ export const zeroConditional: Lesson<TopicId> = {
             { en: 'If it rains, the grass gets wet.', pl: 'Kiedy pada, trawa robi się mokra.' },
             {
               en: "If I drink coffee at night, I can't sleep.",
-              pl: 'Jeśli piję kawę wieczorem, nie mogę spać.',
+              pl: 'Jeśli piję kawę w nocy, nie mogę spać.',
             },
             {
               en: 'Plants die if they get no water.',
