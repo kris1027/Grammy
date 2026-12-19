@@ -93,7 +93,7 @@ test('the comparisons follow the guide in the written order (covers: spec 0008 A
     'present-simple-vs-continuous',
     'will-vs-going-to',
     'present-perfect-vs-past-simple',
-    'plural-nouns',
+    'word-order',
   ]);
 });
 
