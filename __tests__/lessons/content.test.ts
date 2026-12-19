@@ -151,6 +151,14 @@ const CHECKED_LESSONS_BY_FEATURE = {
     'relative-clauses',
     'contrast-reason-and-purpose',
   ],
+  18: [
+    'its-time-and-id-rather',
+    'emphasis-and-ellipsis',
+    'inversion',
+    'cleft-sentences',
+    'participle-clauses',
+    'subjunctive',
+  ],
   19: ['numbers-dates-and-time', 'punctuation-and-capitals', 'word-formation'],
 } as const;
 

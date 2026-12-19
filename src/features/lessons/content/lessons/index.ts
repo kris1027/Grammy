@@ -9,10 +9,12 @@ import { beAndHaveGot } from './be-and-have-got';
 import { beGoingTo } from './be-going-to';
 import { canCouldBeAbleTo } from './can-could-be-able-to';
 import { choosingATense } from './choosing-a-tense';
+import { cleftSentences } from './cleft-sentences';
 import { comparativesAndSuperlatives } from './comparatives-and-superlatives';
 import { contrastReasonAndPurpose } from './contrast-reason-and-purpose';
 import { countableAndUncountable } from './countable-and-uncountable';
 import { dependentPrepositions } from './dependent-prepositions';
+import { emphasisAndEllipsis } from './emphasis-and-ellipsis';
 import { firstConditional } from './first-conditional';
 import { futureContinuous } from './future-continuous';
 import { futurePerfect } from './future-perfect';
@@ -22,7 +24,9 @@ import { gerundsAndInfinitives } from './gerunds-and-infinitives';
 import { haveSomethingDone } from './have-something-done';
 import { imperatives } from './imperatives';
 import { indirectQuestions } from './indirect-questions';
+import { inversion } from './inversion';
 import { irregularVerbs } from './irregular-verbs';
+import { itsTimeAndIdRather } from './its-time-and-id-rather';
 import { linkingWords } from './linking-words';
 import { mayMightMustCant } from './may-might-must-cant';
 import { mixedConditionals } from './mixed-conditionals';
@@ -31,6 +35,7 @@ import { muchManyFewLittle } from './much-many-few-little';
 import { mustAndHaveTo } from './must-and-have-to';
 import { negatives } from './negatives';
 import { numbersDatesAndTime } from './numbers-dates-and-time';
+import { participleClauses } from './participle-clauses';
 import { passiveTensesAndModals } from './passive-tenses-and-modals';
 import { passiveVoice } from './passive-voice';
 import { pastContinuous } from './past-continuous';
@@ -41,7 +46,6 @@ import { personalAndPossessivePronouns } from './personal-and-possessive-pronoun
 import { phrasalVerbs } from './phrasal-verbs';
 import { pluralNouns } from './plural-nouns';
 import { possessiveSAndOf } from './possessive-s-and-of';
-import { punctuationAndCapitals } from './punctuation-and-capitals';
 import { prepositionsOfPlaceAndMovement } from './prepositions-of-place-and-movement';
 import { prepositionsOfTime } from './prepositions-of-time';
 import { presentContinuous } from './present-continuous';
@@ -50,6 +54,7 @@ import { presentPerfectContinuous } from './present-perfect-continuous';
 import { presentPerfectVsPastSimple } from './present-perfect-vs-past-simple';
 import { presentSimple } from './present-simple';
 import { presentSimpleVsContinuous } from './present-simple-vs-continuous';
+import { punctuationAndCapitals } from './punctuation-and-capitals';
 import { questionTags } from './question-tags';
 import { questions } from './questions';
 import { reflexivePronouns } from './reflexive-pronouns';
@@ -62,6 +67,7 @@ import { shouldAndHadBetter } from './should-and-had-better';
 import { someAndAny } from './some-and-any';
 import { somethingAnythingNothing } from './something-anything-nothing';
 import { stativeVerbs } from './stative-verbs';
+import { subjunctive } from './subjunctive';
 import { thereIsThereAre } from './there-is-there-are';
 import { thirdConditional } from './third-conditional';
 import { thisThatTheseThose } from './this-that-these-those';
@@ -151,4 +157,10 @@ export const lessonsById: LessonsById<TopicId> = {
   'numbers-dates-and-time': numbersDatesAndTime,
   'punctuation-and-capitals': punctuationAndCapitals,
   'word-formation': wordFormation,
+  'its-time-and-id-rather': itsTimeAndIdRather,
+  'emphasis-and-ellipsis': emphasisAndEllipsis,
+  inversion,
+  'cleft-sentences': cleftSentences,
+  'participle-clauses': participleClauses,
+  subjunctive,
 };
