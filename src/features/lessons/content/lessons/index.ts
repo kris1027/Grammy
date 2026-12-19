@@ -10,6 +10,7 @@ import { beGoingTo } from './be-going-to';
 import { canCouldBeAbleTo } from './can-could-be-able-to';
 import { choosingATense } from './choosing-a-tense';
 import { comparativesAndSuperlatives } from './comparatives-and-superlatives';
+import { contrastReasonAndPurpose } from './contrast-reason-and-purpose';
 import { countableAndUncountable } from './countable-and-uncountable';
 import { dependentPrepositions } from './dependent-prepositions';
 import { firstConditional } from './first-conditional';
@@ -22,6 +23,7 @@ import { haveSomethingDone } from './have-something-done';
 import { imperatives } from './imperatives';
 import { indirectQuestions } from './indirect-questions';
 import { irregularVerbs } from './irregular-verbs';
+import { linkingWords } from './linking-words';
 import { mayMightMustCant } from './may-might-must-cant';
 import { mixedConditionals } from './mixed-conditionals';
 import { modalsInThePast } from './modals-in-the-past';
@@ -49,6 +51,7 @@ import { presentSimpleVsContinuous } from './present-simple-vs-continuous';
 import { questionTags } from './question-tags';
 import { questions } from './questions';
 import { reflexivePronouns } from './reflexive-pronouns';
+import { relativeClauses } from './relative-clauses';
 import { reportedQuestionsAndRequests } from './reported-questions-and-requests';
 import { reportedStatements } from './reported-statements';
 import { requestsOffersPermission } from './requests-offers-permission';
@@ -60,6 +63,7 @@ import { stativeVerbs } from './stative-verbs';
 import { thereIsThereAre } from './there-is-there-are';
 import { thirdConditional } from './third-conditional';
 import { thisThatTheseThose } from './this-that-these-those';
+import { timeClauses } from './time-clauses';
 import { tooEnoughSoSuch } from './too-enough-so-such';
 import { usedTo } from './used-to';
 import { willVsGoingTo } from './will-vs-going-to';
@@ -137,4 +141,8 @@ export const lessonsById: LessonsById<TopicId> = {
   'have-something-done': haveSomethingDone,
   'reported-statements': reportedStatements,
   'reported-questions-and-requests': reportedQuestionsAndRequests,
+  'linking-words': linkingWords,
+  'time-clauses': timeClauses,
+  'relative-clauses': relativeClauses,
+  'contrast-reason-and-purpose': contrastReasonAndPurpose,
 };
