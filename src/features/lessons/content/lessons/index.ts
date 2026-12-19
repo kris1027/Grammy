@@ -1,5 +1,6 @@
 import type { LessonsById } from '../../model/types';
 import type { TopicId } from '../catalog';
+import { allEveryEachBoth } from './all-every-each-both';
 import { articles } from './articles';
 import { beAndHaveGot } from './be-and-have-got';
 import { beGoingTo } from './be-going-to';
@@ -18,6 +19,7 @@ import { irregularVerbs } from './irregular-verbs';
 import { mayMightMustCant } from './may-might-must-cant';
 import { mixedConditionals } from './mixed-conditionals';
 import { modalsInThePast } from './modals-in-the-past';
+import { muchManyFewLittle } from './much-many-few-little';
 import { mustAndHaveTo } from './must-and-have-to';
 import { passiveTensesAndModals } from './passive-tenses-and-modals';
 import { passiveVoice } from './passive-voice';
@@ -39,6 +41,7 @@ import { reportedStatements } from './reported-statements';
 import { requestsOffersPermission } from './requests-offers-permission';
 import { secondConditional } from './second-conditional';
 import { shouldAndHadBetter } from './should-and-had-better';
+import { someAndAny } from './some-and-any';
 import { stativeVerbs } from './stative-verbs';
 import { thirdConditional } from './third-conditional';
 import { usedTo } from './used-to';
@@ -70,6 +73,9 @@ export const lessonsById: LessonsById<TopicId> = {
   'countable-and-uncountable': countableAndUncountable,
   articles,
   'possessive-s-and-of': possessiveSAndOf,
+  'some-and-any': someAndAny,
+  'much-many-few-little': muchManyFewLittle,
+  'all-every-each-both': allEveryEachBoth,
   'be-and-have-got': beAndHaveGot,
   imperatives,
   'be-going-to': beGoingTo,
