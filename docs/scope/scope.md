@@ -36,7 +36,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 15 | Nouns, articles and quantifiers | Slice 5 | done |
 | 16 | Pronouns, adjectives, adverbs and prepositions | Slice 5 | done |
 | 17 | Sentences and clauses | Slice 5 | done |
-| 18 | Advanced structures | Slice 6 | planned |
+| 18 | Advanced structures | Slice 6 | in-progress |
 | 19 | Words and spelling | Slice 5 | done |
 
 ## Foundations
@@ -262,10 +262,15 @@ _From spec 0009._ 3 lessons in `words-and-spelling`: numbers, dates and time, pu
 
 ## Slice 6: Advanced grammar
 
-### 18. Advanced structures
+### 18. Advanced structures · in-progress
 6 lessons in `advanced-grammar`: inversion, cleft sentences, the subjunctive, participle clauses, it's time and I'd rather, and emphasis, explained simply.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
+**Spec:** [0009](../specs/0009-full-grammar-map/index.md) · *Topic list* (row 15) and *Lesson template*
+**Code:** lessons in `src/features/lessons/content/lessons/`, listed in its `index.ts`
 - [ ] Build it: `/develop advanced structures`
+  - [ ] The 2 B2 lessons: it's time and I'd rather, emphasis and ellipsis
+  - [ ] The 4 C1 lessons: inversion, cleft sentences, participle clauses, the subjunctive
+  - [ ] Your check of the 6 lessons, then flip each to `checked`
 
 ## Deferred
 Left out for now, kept so the plan stays honest.
