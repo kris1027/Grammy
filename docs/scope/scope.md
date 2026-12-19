@@ -256,9 +256,9 @@ _From spec 0009._ 3 lessons in `words-and-spelling`: numbers, dates and time, pu
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
 **Spec:** [0009](../specs/0009-full-grammar-map/index.md) · *Topic list* (row 10) and *Lesson template*
 **Code:** lessons in `src/features/lessons/content/lessons/`, listed in its `index.ts`
-- [ ] Build it: `/develop words and spelling`
+- [x] Build it: `/develop words and spelling`
   - [x] The 3 lessons: numbers, dates and time, punctuation and capitals, word formation
-  - [ ] Your check of the 3 lessons, then flip each to `checked`
+  - [x] Your check of the 3 lessons, then flip each to `checked`
 
 ## Slice 6: Advanced grammar
 
