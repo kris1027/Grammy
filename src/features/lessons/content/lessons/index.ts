@@ -31,6 +31,8 @@ import { presentPerfectContinuous } from './present-perfect-continuous';
 import { presentPerfectVsPastSimple } from './present-perfect-vs-past-simple';
 import { presentSimple } from './present-simple';
 import { presentSimpleVsContinuous } from './present-simple-vs-continuous';
+import { reportedQuestionsAndRequests } from './reported-questions-and-requests';
+import { reportedStatements } from './reported-statements';
 import { requestsOffersPermission } from './requests-offers-permission';
 import { secondConditional } from './second-conditional';
 import { shouldAndHadBetter } from './should-and-had-better';
@@ -85,4 +87,6 @@ export const lessonsById: LessonsById<TopicId> = {
   'passive-voice': passiveVoice,
   'passive-tenses-and-modals': passiveTensesAndModals,
   'have-something-done': haveSomethingDone,
+  'reported-statements': reportedStatements,
+  'reported-questions-and-requests': reportedQuestionsAndRequests,
 };

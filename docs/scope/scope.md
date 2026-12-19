@@ -212,9 +212,9 @@ The topics in features 13 to 19 are agreed in spec [0009](../specs/0009-full-gra
 **Spec:** [0009](../specs/0009-full-grammar-map/index.md) · *Topic list* (rows 11, 12 and 13) and *Lesson template*
 **Code:** lessons in `src/features/lessons/content/lessons/`, listed in its `index.ts`
 - [ ] Build it: `/develop conditionals, passive and reported speech`
-  - [ ] The 6 conditional lessons: zero, first, second, third, I wish and if only, mixed
-  - [ ] The 3 passive lessons: passive voice, passive tenses and modals, have something done
-  - [ ] The 2 reported speech lessons: statements, questions and requests
+  - [x] The 6 conditional lessons: zero, first, second, third, I wish and if only, mixed
+  - [x] The 3 passive lessons: passive voice, passive tenses and modals, have something done
+  - [x] The 2 reported speech lessons: statements, questions and requests
   - [ ] Your check of the 11 lessons, then flip each to `checked`
 
 ## Slice 5: Words and sentences
