@@ -224,11 +224,11 @@ The topics in features 13 to 19 are agreed in spec [0009](../specs/0009-full-gra
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
 **Spec:** [0009](../specs/0009-full-grammar-map/index.md) · *Topic list* (rows 3 and 4) and *Lesson template*
 **Code:** lessons in `src/features/lessons/content/lessons/`, listed in its `index.ts`
-- [ ] Build it: `/develop nouns, articles and quantifiers`
+- [x] Build it: `/develop nouns, articles and quantifiers`
   - [x] Thin thread: `articles` rewritten to the template, retitled `a, an, the`, template exception removed
   - [x] The other 3 noun lessons: plural nouns, countable and uncountable, 's and of
   - [x] The 3 quantifier lessons: some and any, much and many, all and every
-  - [ ] Your check of the 7 lessons, then flip each to `checked`
+  - [x] Your check of the 7 lessons, then flip each to `checked`
 
 ### 16. Pronouns, adjectives, adverbs and prepositions
 12 lessons in `pronouns`, `adjectives-and-adverbs` and `prepositions`: pronouns and determiners, comparing things, word position for adverbs, and prepositions.
