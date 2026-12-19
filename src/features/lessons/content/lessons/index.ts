@@ -30,6 +30,7 @@ import { modalsInThePast } from './modals-in-the-past';
 import { muchManyFewLittle } from './much-many-few-little';
 import { mustAndHaveTo } from './must-and-have-to';
 import { negatives } from './negatives';
+import { numbersDatesAndTime } from './numbers-dates-and-time';
 import { passiveTensesAndModals } from './passive-tenses-and-modals';
 import { passiveVoice } from './passive-voice';
 import { pastContinuous } from './past-continuous';
@@ -40,6 +41,7 @@ import { personalAndPossessivePronouns } from './personal-and-possessive-pronoun
 import { phrasalVerbs } from './phrasal-verbs';
 import { pluralNouns } from './plural-nouns';
 import { possessiveSAndOf } from './possessive-s-and-of';
+import { punctuationAndCapitals } from './punctuation-and-capitals';
 import { prepositionsOfPlaceAndMovement } from './prepositions-of-place-and-movement';
 import { prepositionsOfTime } from './prepositions-of-time';
 import { presentContinuous } from './present-continuous';
@@ -68,6 +70,7 @@ import { tooEnoughSoSuch } from './too-enough-so-such';
 import { usedTo } from './used-to';
 import { willVsGoingTo } from './will-vs-going-to';
 import { wishAndIfOnly } from './wish-and-if-only';
+import { wordFormation } from './word-formation';
 import { wordOrder } from './word-order';
 import { zeroConditional } from './zero-conditional';
 
@@ -145,4 +148,7 @@ export const lessonsById: LessonsById<TopicId> = {
   'time-clauses': timeClauses,
   'relative-clauses': relativeClauses,
   'contrast-reason-and-purpose': contrastReasonAndPurpose,
+  'numbers-dates-and-time': numbersDatesAndTime,
+  'punctuation-and-capitals': punctuationAndCapitals,
+  'word-formation': wordFormation,
 };
