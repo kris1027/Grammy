@@ -384,7 +384,7 @@ Tracer Bullet: first one category all the way from the catalog to its page, then
 - [x] Feature 15: rewrite `articles` to the template, retitle it `a, an, the` with the subtitle `przedimki`, and remove it from the template exceptions.
 - [x] Feature 13: after `irregular-verbs` is in, scroll it on the iPhone in a release build. If it stutters, take it to `/architect` before writing `phrasal-verbs`.
 - [x] Feature 13: `stative-verbs` and the timetable part of `be-going-to` cover the deferred "Present Simple B1 extras" in the scope, so that line can go once they are written.
-- [ ] Features 13 and 16 are the largest (14 and 12 lessons). Splitting them per category with `/scope` would give you smaller batches to check.
+- [x] Features 13 and 16 are the largest (14 and 12 lessons). Splitting them per category with `/scope` would give you smaller batches to check. Closed without a split: both shipped whole, each built and checked in per category milestones.
 - [ ] Search (deferred in the scope) is worth another look once most lessons are written.
 - [x] `/sync` after the build: update the lessons and home `AGENTS.md`, and add one for `grammar-map`.
 
