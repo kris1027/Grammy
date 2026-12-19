@@ -11,12 +11,15 @@ import { futurePerfect } from './future-perfect';
 import { futurePerfectContinuous } from './future-perfect-continuous';
 import { futureSimple } from './future-simple';
 import { gerundsAndInfinitives } from './gerunds-and-infinitives';
+import { haveSomethingDone } from './have-something-done';
 import { imperatives } from './imperatives';
 import { irregularVerbs } from './irregular-verbs';
 import { mayMightMustCant } from './may-might-must-cant';
 import { mixedConditionals } from './mixed-conditionals';
 import { modalsInThePast } from './modals-in-the-past';
 import { mustAndHaveTo } from './must-and-have-to';
+import { passiveTensesAndModals } from './passive-tenses-and-modals';
+import { passiveVoice } from './passive-voice';
 import { pastContinuous } from './past-continuous';
 import { pastPerfect } from './past-perfect';
 import { pastPerfectContinuous } from './past-perfect-continuous';
@@ -79,4 +82,7 @@ export const lessonsById: LessonsById<TopicId> = {
   'third-conditional': thirdConditional,
   'wish-and-if-only': wishAndIfOnly,
   'mixed-conditionals': mixedConditionals,
+  'passive-voice': passiveVoice,
+  'passive-tenses-and-modals': passiveTensesAndModals,
+  'have-something-done': haveSomethingDone,
 };
