@@ -32,7 +32,7 @@ The lesson content model: the shape every lesson follows, the catalog of categor
 
 - `pnpm typecheck` catches a misspelled topic id in `related` or `lessonsById`.
 - `__tests__/lessons/content.test.ts` runs `validateContent` on the real content and fails on any problem (dead link, ragged table, bad markup, empty text and so on). The "every tense has a grid slot" rule lives in `catalog.test.ts`, not in the validator.
-- `content.test.ts` keeps the four starter tenses and the 14 feature 13 lessons `checked`. Other drafts are allowed for any lesson outside `tenses` and `tense-guide` (new template lessons start as `draft`), and inside those two only for the tenses, guide and comparisons it lists. It also holds the full word list rule (2 columns, at most 25 rows per captioned table) for `irregular-verbs` and `phrasal-verbs`.
+- `content.test.ts` keeps the four starter tenses, the 14 feature 13 lessons and the 11 feature 14 lessons `checked`. Other drafts are allowed for any lesson outside `tenses` and `tense-guide` (new template lessons start as `draft`), and inside those two only for the tenses, guide and comparisons it lists. It also holds the full word list rule (2 columns, at most 25 rows per captioned table) for `irregular-verbs` and `phrasal-verbs`.
 - All 12 tenses are written now, so tests that need unwritten topics (muted tiles, counts, the next lesson card) mock `@/features/lessons/views/queries` with `test-fixtures/starter-lessons.ts`: the catalog as it was after feature 7, with only the four starter tenses and Articles written, and only the `tenses` and `nouns-and-articles` categories.
 - Lookups by id use a `Map` or `Object.hasOwn`, never a bare property read, so `'constructor'` and `'__proto__'` come back `unknown`.
 
