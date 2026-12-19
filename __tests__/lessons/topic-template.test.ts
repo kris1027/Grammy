@@ -5,8 +5,8 @@ import { findTemplateProblems } from '../../test-fixtures/topic-template';
 
 // The light lesson template from spec 0009 (covers: AC-13).
 
-/** Written before the template. Feature 15 rewrites it and empties this list. */
-const EXCEPTIONS: readonly TopicId[] = ['articles'];
+/** Lessons written before the template. Empty since feature 15 rewrote `articles`. */
+const EXCEPTIONS: readonly TopicId[] = [];
 
 /** These keep their own templates: specs 0004, 0007 and 0008. */
 const OTHER_TEMPLATES: readonly string[] = ['tenses', 'tense-guide'];

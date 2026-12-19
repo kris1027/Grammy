@@ -228,7 +228,7 @@ test.each([sizes.gridMaxFontScale, 1.35, 3.1])(
 test('other topics shows a category card, which opens its page (covers: AC-7, spec 0009 AC-3, AC-6)', async () => {
   await render(<HomeScreen />);
 
-  expect(screen.queryByRole('link', { name: /^Przedimki/ })).toBeNull();
+  expect(screen.queryByRole('link', { name: /^a, an, the, przedimki/ })).toBeNull();
   await fireEvent.press(screen.getByRole('link', { name: /^Rzeczowniki i przedimki/ }));
   expect(mockPush).toHaveBeenCalledWith({
     pathname: '/category/[id]',

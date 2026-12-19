@@ -264,7 +264,8 @@ export const topics = [
   {
     id: 'articles',
     categoryId: 'nouns-and-articles',
-    title: 'Przedimki a / an / the',
+    title: 'a, an, the',
+    subtitle: 'przedimki',
     summary: 'Kiedy mówimy a, an albo the, a kiedy nie używamy przedimka wcale.',
     level: 'A1',
   },

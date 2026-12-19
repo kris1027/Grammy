@@ -152,7 +152,7 @@ describe('level (spec 0009)', () => {
     expect(screen.getByText('A1')).toBeOnTheScreen();
     expect(
       screen.getByRole('link', {
-        name: 'Przedimki a / an / the, poziom A1, Kiedy mówimy a, an albo the, a kiedy nie używamy przedimka wcale, nauczone',
+        name: 'a, an, the, przedimki, poziom A1, Kiedy mówimy a, an albo the, a kiedy nie używamy przedimka wcale, nauczone',
       }),
     ).toBeOnTheScreen();
   });
@@ -180,6 +180,6 @@ describe('level (spec 0009)', () => {
     await render(<TopicCard topicId="articles" variant="plain" showSummary onPress={jest.fn()} />);
 
     expect(screen.queryByText('A1')).toBeNull();
-    expect(screen.getByRole('link', { name: 'Przedimki a / an / the' })).toBeOnTheScreen();
+    expect(screen.getByRole('link', { name: 'a, an, the, przedimki' })).toBeOnTheScreen();
   });
 });

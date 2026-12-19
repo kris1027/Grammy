@@ -1,48 +1,60 @@
 import type { Lesson } from '../../model/types';
 import type { TopicId } from '../catalog';
 
-// Short AI draft. Stays a draft until its own feature (15).
+// A lesson in the light template from spec 0009 (*Lesson template*). Must cover: a and an,
+// the, no article, general or specific, names of places. It also keeps all 7 block types,
+// which content.test.ts checks across this lesson and Present Simple.
 
 export const articles: Lesson<TopicId> = {
-  review: 'draft',
-  related: ['present-simple'],
+  review: 'checked',
+  related: ['countable-and-uncountable', 'plural-nouns', 'some-and-any'],
   sections: [
     {
-      title: 'Podstawy',
+      title: 'Najważniejsze',
       blocks: [
         {
           type: 'text',
-          text: 'W języku polskim nie ma przedimków, dlatego to jeden z trudniejszych tematów. Przedimek stoi przed rzeczownikiem i mówi, czy chodzi o coś **dowolnego**, czy o coś **konkretnego**.',
+          text: 'W polskim nie ma przedimków, a w angielskim prawie każdy rzeczownik ma coś przed sobą. **a / an** znaczy „jakiś, jeden z wielu”, a **the** znaczy „ten konkretny, wiadomo który”. Gdy mówisz ogólnie o rzeczach w liczbie mnogiej albo niepoliczalnych, nie stawiasz przedimka wcale.',
         },
         {
-          type: 'table',
-          header: ['Przedimek', 'Kiedy', 'Przykład'],
-          rows: [
-            ['a', 'przed dźwiękiem spółgłoskowym', 'a book, a university'],
-            ['an', 'przed dźwiękiem samogłoskowym', 'an apple, an hour'],
-            ['the', 'gdy wiadomo, o którą rzecz chodzi', 'the book on the table'],
+          type: 'examples',
+          items: [
+            {
+              en: 'I have a dog.',
+              pl: 'Mam psa.',
+              note: 'Jakiegoś psa, pierwszy raz o nim mówię.',
+            },
+            {
+              en: 'The dog is in the garden.',
+              pl: 'Pies jest w ogrodzie.',
+              note: 'Ten pies, o którym już wiemy.',
+            },
+            { en: 'Dogs are friendly.', pl: 'Psy są przyjazne.', note: 'Psy w ogóle.' },
+            { en: 'She is an engineer.', pl: 'Ona jest inżynierką.' },
           ],
         },
       ],
     },
     {
-      title: 'A czy an?',
+      title: 'Budowa',
       blocks: [
         {
-          type: 'tip',
-          text: 'Liczy się **dźwięk**, a nie litera: ==an hour== (h jest nieme), ale ==a university== (wymawiamy „ju”).',
+          type: 'formula',
+          label: 'Jedna rzecz',
+          parts: ['a / an', '+ rzeczownik policzalny w liczbie pojedynczej'],
         },
         {
-          type: 'examples',
-          items: [
-            { en: 'I have an idea.', pl: 'Mam pomysł.' },
-            {
-              en: 'She is a teacher.',
-              pl: 'Ona jest nauczycielką.',
-              note: 'Przed zawodem zawsze stoi a albo an.',
-            },
-            { en: 'He eats an orange every day.', pl: 'On je pomarańczę codziennie.' },
+          type: 'table',
+          header: ['Przedimek', 'Z czym', 'Przykład'],
+          rows: [
+            ['a / an', 'jedna rzecz, policzalna', 'a car, an egg'],
+            ['the', 'każdy rzeczownik', 'the car, the cars'],
+            ['bez', 'liczba mnoga, ogólnie', 'cars, water'],
           ],
+        },
+        {
+          type: 'tip',
+          text: 'O wyborze **a** albo **an** decyduje **dźwięk**, nie litera: ==an hour== (h jest nieme), ale ==a university== i ==a European== (wymawiamy „ju”).',
         },
       ],
     },
@@ -52,9 +64,11 @@ export const articles: Lesson<TopicId> = {
         {
           type: 'list',
           items: [
-            'Rzecz, o której już była mowa.',
-            'Rzecz jedyna w swoim rodzaju: the sun, the moon.',
-            'Rzecz, o którą chodzi, wiadomo z kontekstu.',
+            'Rzecz, o której już była mowa: I bought a car. **The** car is red.',
+            'Jedyna w swoim rodzaju: **the** sun, **the** moon, **the** internet.',
+            'Wiadomo z sytuacji, o którą chodzi: Close **the** door, please.',
+            'Rzecz określona dalszą częścią zdania: **the** man in the red coat.',
+            'Stopień najwyższy i kolejność: **the** best, **the** first.',
           ],
         },
         {
@@ -64,9 +78,75 @@ export const articles: Lesson<TopicId> = {
               en: 'I bought a car. The car is red.',
               pl: 'Kupiłem samochód. Ten samochód jest czerwony.',
             },
-            { en: 'The sun is hot.', pl: 'Słońce jest gorące.' },
-            { en: 'Please close the door.', pl: 'Proszę, zamknij drzwi.' },
+            { en: 'The sun is very hot today.', pl: 'Słońce jest dziś bardzo gorące.' },
+            {
+              en: 'The book on the table is mine.',
+              pl: 'Książka na stole jest moja.',
+              note: 'Wiadomo, którą książkę masz na myśli.',
+            },
+            { en: 'It was the best day of my life.', pl: 'To był najlepszy dzień mojego życia.' },
           ],
+        },
+      ],
+    },
+    {
+      title: 'Bez przedimka: ogólnie czy konkretnie?',
+      blocks: [
+        {
+          type: 'text',
+          text: 'Gdy mówisz o czymś **ogólnie**, w liczbie mnogiej albo o rzeczy niepoliczalnej, przedimka nie ma. Gdy mówisz o **konkretnych** rzeczach, stawiasz **the**. Bez przedimka są też zwykle posiłki, sporty, języki i przedmioty w szkole.',
+        },
+        {
+          type: 'examples',
+          items: [
+            {
+              en: 'I like music.',
+              pl: 'Lubię muzykę.',
+              note: 'Muzykę w ogóle, więc bez przedimka.',
+            },
+            {
+              en: 'I like the music in this film.',
+              pl: 'Lubię muzykę w tym filmie.',
+              note: 'Konkretną muzykę, więc the.',
+            },
+            { en: 'Cats sleep a lot.', pl: 'Koty dużo śpią.' },
+            { en: 'We have lunch at one.', pl: 'Jemy obiad o pierwszej.' },
+            {
+              en: 'She plays tennis and speaks French.',
+              pl: 'Ona gra w tenisa i mówi po francusku.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Nazwy miejsc',
+      blocks: [
+        {
+          type: 'table',
+          header: ['Bez the', 'Z the'],
+          rows: [
+            ['większość krajów: Poland', 'nazwy z of, states: the USA'],
+            ['miasta: London, Kraków', 'rzeki: the Vistula, the Thames'],
+            ['jeziora: Lake Como', 'morza, oceany: the Baltic Sea'],
+            ['pojedyncze góry: Mount Everest', 'pasma górskie: the Alps'],
+            ['ulice: Oxford Street', 'hotele, kina: the Hilton'],
+          ],
+        },
+        {
+          type: 'examples',
+          items: [
+            {
+              en: 'We live in Poland, near the Vistula.',
+              pl: 'Mieszkamy w Polsce, niedaleko Wisły.',
+            },
+            { en: 'She works in the UK.', pl: 'Ona pracuje w Wielkiej Brytanii.' },
+            { en: 'They went skiing in the Alps.', pl: 'Pojechali na narty w Alpy.' },
+          ],
+        },
+        {
+          type: 'tip',
+          text: 'Uwaga na słowa jak ==school==, ==work==, ==home==, ==bed==: mówisz ==go to school== i ==go to bed== bez przedimka, gdy chodzi o zwykły cel tego miejsca.',
         },
       ],
     },
@@ -77,13 +157,25 @@ export const articles: Lesson<TopicId> = {
           type: 'mistake',
           wrong: 'I am student.',
           right: 'I am a student.',
-          note: 'Przed policzalnym rzeczownikiem w liczbie pojedynczej musi stać przedimek.',
+          note: 'Przed policzalnym rzeczownikiem w liczbie pojedynczej musi coś stać, a przed zawodem stoi a albo an.',
+        },
+        {
+          type: 'mistake',
+          wrong: 'The life is beautiful.',
+          right: 'Life is beautiful.',
+          note: 'Mówisz o życiu w ogóle, więc bez the.',
         },
         {
           type: 'mistake',
           wrong: 'She plays the tennis.',
           right: 'She plays tennis.',
-          note: 'Przed nazwami sportów nie używamy przedimka.',
+          note: 'Przed nazwami sportów nie stawiamy przedimka.',
+        },
+        {
+          type: 'mistake',
+          wrong: 'I waited for a hour.',
+          right: 'I waited for an hour.',
+          note: 'W hour nie słychać h, więc zaczyna się od samogłoski i mówisz an.',
         },
       ],
     },

@@ -1,10 +1,12 @@
 import type { LessonsById } from '../../model/types';
 import type { TopicId } from '../catalog';
+import { allEveryEachBoth } from './all-every-each-both';
 import { articles } from './articles';
 import { beAndHaveGot } from './be-and-have-got';
 import { beGoingTo } from './be-going-to';
 import { canCouldBeAbleTo } from './can-could-be-able-to';
 import { choosingATense } from './choosing-a-tense';
+import { countableAndUncountable } from './countable-and-uncountable';
 import { firstConditional } from './first-conditional';
 import { futureContinuous } from './future-continuous';
 import { futurePerfect } from './future-perfect';
@@ -17,6 +19,7 @@ import { irregularVerbs } from './irregular-verbs';
 import { mayMightMustCant } from './may-might-must-cant';
 import { mixedConditionals } from './mixed-conditionals';
 import { modalsInThePast } from './modals-in-the-past';
+import { muchManyFewLittle } from './much-many-few-little';
 import { mustAndHaveTo } from './must-and-have-to';
 import { passiveTensesAndModals } from './passive-tenses-and-modals';
 import { passiveVoice } from './passive-voice';
@@ -25,6 +28,8 @@ import { pastPerfect } from './past-perfect';
 import { pastPerfectContinuous } from './past-perfect-continuous';
 import { pastSimple } from './past-simple';
 import { phrasalVerbs } from './phrasal-verbs';
+import { pluralNouns } from './plural-nouns';
+import { possessiveSAndOf } from './possessive-s-and-of';
 import { presentContinuous } from './present-continuous';
 import { presentPerfect } from './present-perfect';
 import { presentPerfectContinuous } from './present-perfect-continuous';
@@ -36,6 +41,7 @@ import { reportedStatements } from './reported-statements';
 import { requestsOffersPermission } from './requests-offers-permission';
 import { secondConditional } from './second-conditional';
 import { shouldAndHadBetter } from './should-and-had-better';
+import { someAndAny } from './some-and-any';
 import { stativeVerbs } from './stative-verbs';
 import { thirdConditional } from './third-conditional';
 import { usedTo } from './used-to';
@@ -63,7 +69,13 @@ export const lessonsById: LessonsById<TopicId> = {
   'present-simple-vs-continuous': presentSimpleVsContinuous,
   'present-perfect-vs-past-simple': presentPerfectVsPastSimple,
   'will-vs-going-to': willVsGoingTo,
+  'plural-nouns': pluralNouns,
+  'countable-and-uncountable': countableAndUncountable,
   articles,
+  'possessive-s-and-of': possessiveSAndOf,
+  'some-and-any': someAndAny,
+  'much-many-few-little': muchManyFewLittle,
+  'all-every-each-both': allEveryEachBoth,
   'be-and-have-got': beAndHaveGot,
   imperatives,
   'be-going-to': beGoingTo,

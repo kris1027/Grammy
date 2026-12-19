@@ -85,7 +85,7 @@ test('the four starter tense lessons are checked; drafts are only feature 9 less
     );
 });
 
-// Features 13 and 14: every lesson they wrote has been checked, so none may slip back to draft.
+// Features 13, 14 and 15: every lesson they wrote has been checked, so none may slip back to draft.
 const CHECKED_LESSONS_BY_FEATURE = {
   13: [
     'be-and-have-got',
@@ -115,6 +115,15 @@ const CHECKED_LESSONS_BY_FEATURE = {
     'have-something-done',
     'reported-statements',
     'reported-questions-and-requests',
+  ],
+  15: [
+    'plural-nouns',
+    'countable-and-uncountable',
+    'articles',
+    'possessive-s-and-of',
+    'some-and-any',
+    'much-many-few-little',
+    'all-every-each-both',
   ],
 } as const;
 
