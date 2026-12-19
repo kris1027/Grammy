@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // I'd rather, I'd sooner, as if.
 
 export const itsTimeAndIdRather: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['wish-and-if-only', 'second-conditional', 'past-simple'],
   sections: [
     {

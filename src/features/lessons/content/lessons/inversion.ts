@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // openers, not only, Had I known, Should you need.
 
 export const inversion: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['questions', 'third-conditional', 'second-conditional', 'cleft-sentences'],
   sections: [
     {

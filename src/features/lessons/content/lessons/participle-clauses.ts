@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // participle, having done, shortened relative clauses, same subject rule.
 
 export const participleClauses: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['relative-clauses', 'time-clauses', 'passive-voice'],
   sections: [
     {

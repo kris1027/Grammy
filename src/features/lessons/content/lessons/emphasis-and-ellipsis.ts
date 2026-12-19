@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // emphasis, leaving out verbs, so and not (I hope not), to on its own.
 
 export const emphasisAndEllipsis: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['questions', 'question-tags', 'cleft-sentences'],
   sections: [
     {

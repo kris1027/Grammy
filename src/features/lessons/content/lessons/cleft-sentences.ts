@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // what clefts, the reason why, all I want.
 
 export const cleftSentences: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['relative-clauses', 'emphasis-and-ellipsis', 'inversion'],
   sections: [
     {

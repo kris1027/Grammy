@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // insist, recommend, it is essential that, should instead, fixed phrases.
 
 export const subjunctive: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['second-conditional', 'should-and-had-better', 'gerunds-and-infinitives'],
   sections: [
     {
