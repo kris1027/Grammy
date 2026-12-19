@@ -32,7 +32,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 11 | Common pairs compared | Slice 2 | done |
 | 12 | Full grammar map | Slice 3 | done |
 | 13 | Verb forms | Slice 4 | done |
-| 14 | Conditionals, passive and reported speech | Slice 4 | planned |
+| 14 | Conditionals, passive and reported speech | Slice 4 | in-progress |
 | 15 | Nouns, articles and quantifiers | Slice 5 | planned |
 | 16 | Pronouns, adjectives, adverbs and prepositions | Slice 5 | planned |
 | 17 | Sentences and clauses | Slice 5 | planned |
@@ -206,10 +206,16 @@ The topics in features 13 to 19 are agreed in spec [0009](../specs/0009-full-gra
   - [x] `irregular-verbs` with its full list, then scroll it on the iPhone in a release build (spec 0009 follow-up)
   - [x] `phrasal-verbs` with its full list, only after that scroll check passes
 
-### 14. Conditionals, passive and reported speech
+### 14. Conditionals, passive and reported speech · in-progress
 11 lessons in `conditionals`, `passive` and `reported-speech`: conditionals and wishes, the passive voice, "have something done", and reported speech.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
+**Spec:** [0009](../specs/0009-full-grammar-map/index.md) · *Topic list* (rows 11, 12 and 13) and *Lesson template*
+**Code:** lessons in `src/features/lessons/content/lessons/`, listed in its `index.ts`
 - [ ] Build it: `/develop conditionals, passive and reported speech`
+  - [ ] The 6 conditional lessons: zero, first, second, third, I wish and if only, mixed
+  - [ ] The 3 passive lessons: passive voice, passive tenses and modals, have something done
+  - [ ] The 2 reported speech lessons: statements, questions and requests
+  - [ ] Your check of the 11 lessons, then flip each to `checked`
 
 ## Slice 5: Words and sentences
 
