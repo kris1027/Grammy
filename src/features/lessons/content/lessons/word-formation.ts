@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // prefixes, endings for nouns, adjectives and verbs, compound nouns.
 
 export const wordFormation: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['adjectives', 'adverbs', 'plural-nouns'],
   sections: [
     {

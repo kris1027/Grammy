@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // and ordinal, years, half past, decimal point and comma, hundred without -s.
 
 export const numbersDatesAndTime: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['prepositions-of-time', 'punctuation-and-capitals'],
   sections: [
     {

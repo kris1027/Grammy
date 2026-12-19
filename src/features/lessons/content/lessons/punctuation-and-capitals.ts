@@ -6,7 +6,7 @@ import type { TopicId } from '../catalog';
 // marks.
 
 export const punctuationAndCapitals: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['possessive-s-and-of', 'relative-clauses', 'linking-words'],
   sections: [
     {
