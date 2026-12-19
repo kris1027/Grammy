@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // special cases, short agreement (So do I, Neither do I).
 
 export const questionTags: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['questions', 'negatives'],
   sections: [
     {

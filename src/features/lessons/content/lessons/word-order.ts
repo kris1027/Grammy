@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // always needed, SVO, place before time, two objects (give me it / give it to me).
 
 export const wordOrder: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['questions', 'adverb-position', 'personal-and-possessive-pronouns'],
   sections: [
     {

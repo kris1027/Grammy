@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // word order, if and whether.
 
 export const indirectQuestions: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['questions', 'reported-questions-and-requests', 'requests-offers-permission'],
   sections: [
     {

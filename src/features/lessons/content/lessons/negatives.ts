@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // n't, no double negative, no, never, nobody.
 
 export const negatives: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['something-anything-nothing', 'some-and-any', 'questions'],
   sections: [
     {

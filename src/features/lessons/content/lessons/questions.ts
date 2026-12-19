@@ -6,7 +6,7 @@ import type { TopicId } from '../catalog';
 // negative questions (Don't you like it?).
 
 export const questions: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['word-order', 'negatives', 'indirect-questions', 'question-tags'],
   sections: [
     {

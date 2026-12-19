@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // with past and future, there is or it is.
 
 export const thereIsThereAre: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['some-and-any', 'countable-and-uncountable', 'word-order'],
   sections: [
     {

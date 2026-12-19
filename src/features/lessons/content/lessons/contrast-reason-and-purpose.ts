@@ -6,7 +6,7 @@ import type { TopicId } from '../catalog';
 // result; to, in order to, so that; both … and, either … or, neither … nor.
 
 export const contrastReasonAndPurpose: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['linking-words', 'relative-clauses', 'gerunds-and-infinitives'],
   sections: [
     {

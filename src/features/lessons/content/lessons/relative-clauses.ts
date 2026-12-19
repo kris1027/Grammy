@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // that, where, whose, commas or no commas, which about a whole sentence.
 
 export const relativeClauses: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['linking-words', 'participle-clauses', 'personal-and-possessive-pronouns'],
   sections: [
     {

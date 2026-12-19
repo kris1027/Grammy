@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // as soon as, until, by the time, while.
 
 export const timeClauses: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['first-conditional', 'linking-words', 'past-continuous'],
   sections: [
     {

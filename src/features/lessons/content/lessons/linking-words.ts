@@ -5,7 +5,7 @@ import type { TopicId } from '../catalog';
 // or, because, so, also, too.
 
 export const linkingWords: Lesson<TopicId> = {
-  review: 'draft',
+  review: 'checked',
   related: ['time-clauses', 'contrast-reason-and-purpose', 'punctuation-and-capitals'],
   sections: [
     {
