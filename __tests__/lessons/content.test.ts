@@ -151,6 +151,7 @@ const CHECKED_LESSONS_BY_FEATURE = {
     'relative-clauses',
     'contrast-reason-and-purpose',
   ],
+  19: ['numbers-dates-and-time', 'punctuation-and-capitals', 'word-formation'],
 } as const;
 
 const CHECKED_LESSONS = Object.entries(CHECKED_LESSONS_BY_FEATURE).flatMap(([feature, ids]) =>
