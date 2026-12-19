@@ -37,7 +37,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 16 | Pronouns, adjectives, adverbs and prepositions | Slice 5 | done |
 | 17 | Sentences and clauses | Slice 5 | done |
 | 18 | Advanced structures | Slice 6 | planned |
-| 19 | Words and spelling | Slice 5 | planned |
+| 19 | Words and spelling | Slice 5 | in-progress |
 
 ## Foundations
 
@@ -251,10 +251,14 @@ The topics in features 13 to 19 are agreed in spec [0009](../specs/0009-full-gra
   - [x] The 4 clause lessons: linking words, time clauses, relative clauses, contrast, reason and purpose
   - [x] Your check of the 10 lessons, then flip each to `checked`
 
-### 19. Words and spelling
+### 19. Words and spelling · in-progress
 _From spec 0009._ 3 lessons in `words-and-spelling`: numbers, dates and time, punctuation and capitals, and word formation.
 **Done when:** every topic assigned here on the grammar map has a lesson you have checked.
+**Spec:** [0009](../specs/0009-full-grammar-map/index.md) · *Topic list* (row 10) and *Lesson template*
+**Code:** lessons in `src/features/lessons/content/lessons/`, listed in its `index.ts`
 - [ ] Build it: `/develop words and spelling`
+  - [ ] The 3 lessons: numbers, dates and time, punctuation and capitals, word formation
+  - [ ] Your check of the 3 lessons, then flip each to `checked`
 
 ## Slice 6: Advanced grammar
 
