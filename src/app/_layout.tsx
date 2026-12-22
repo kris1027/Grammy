@@ -3,11 +3,10 @@ import { StatusBar } from 'expo-status-bar';
 
 import { ProgressProvider } from '@/features/progress';
 import { PICKER_TITLE } from '@/features/tense-picker';
-import { fonts } from '@/ui/fonts';
 import { useTheme } from '@/ui/use-theme';
 
 export default function RootLayout() {
-  const { scheme, colors } = useTheme();
+  const { scheme, colors, typeScale } = useTheme();
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
 
   return (
@@ -32,7 +31,11 @@ export default function RootLayout() {
             headerStyle: { backgroundColor: colors.page },
             headerShadowVisible: false,
             headerTintColor: colors.accentText,
-            headerTitleStyle: { fontFamily: fonts.hand, color: colors.ink },
+            headerTitleStyle: {
+              fontSize: typeScale.headline.fontSize,
+              fontWeight: typeScale.headline.fontWeight,
+              color: colors.ink,
+            },
             headerBackTitle: 'Wstecz',
             headerBackButtonDisplayMode: 'default',
           }}

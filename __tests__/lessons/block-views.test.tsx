@@ -94,7 +94,7 @@ describe('BlockView (covers: AC-6, AC-7)', () => {
     expect(screen.getByText('he')).toHaveStyle({ fontSize: 16 });
   });
 
-  test('examples block shows English strong, Polish muted and the note in italic caption', async () => {
+  test('examples block shows English strong, Polish muted and the note in caption', async () => {
     await render(
       <BlockView
         block={{
@@ -105,7 +105,7 @@ describe('BlockView (covers: AC-6, AC-7)', () => {
     );
     expect(screen.getByText('She works.')).toHaveStyle({ fontWeight: '600' });
     expect(screen.getByText('Ona pracuje.')).toHaveStyle({ color: colors.inkMuted });
-    expect(screen.getByText('Uwaga.')).toHaveStyle({ fontSize: 13, fontStyle: 'italic' });
+    expect(screen.getByText('Uwaga.')).toHaveStyle({ fontSize: 13 });
   });
 
   test('tip block: the bulb reads "Wskazówka" and its topic link stays reachable', async () => {

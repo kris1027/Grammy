@@ -18,9 +18,9 @@ export type HeadingProps = {
 
 const themed = createThemedStyles(({ colors, typeScale }) =>
   StyleSheet.create({
-    1: { ...typeScale.display, color: colors.ink },
+    1: { ...typeScale.largeTitle, color: colors.ink },
     2: { ...typeScale.title, color: colors.ink },
-    3: { ...typeScale.heading, color: colors.ink },
+    3: { ...typeScale.headline, color: colors.ink },
   }),
 );
 
@@ -35,7 +35,7 @@ const tones = createThemedStyles(({ colors }) =>
   }),
 );
 
-/** Patrick Hand heading. Grows with Dynamic Type up to 1.5 times. */
+/** System bold heading. Grows with Dynamic Type up to 1.5 times. */
 export function Heading({ level, children, tone, accessibilityLabel }: HeadingProps) {
   const styles = useThemedStyles(themed);
   const toneStyles = useThemedStyles(tones);
@@ -44,7 +44,7 @@ export function Heading({ level, children, tone, accessibilityLabel }: HeadingPr
     <Text
       role="heading"
       accessibilityLabel={accessibilityLabel}
-      maxFontSizeMultiplier={sizes.maxHeadingScale}
+      maxFontSizeMultiplier={sizes.maxTitleScale}
       style={[styles[level], tone !== undefined && toneStyles[tone]]}
     >
       {children}

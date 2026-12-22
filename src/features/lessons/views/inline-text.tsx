@@ -11,7 +11,6 @@ import { getLesson } from './queries';
 export type InlineTextProps = {
   readonly text: string;
   readonly variant?: TextVariant;
-  readonly italic?: boolean;
   /** Without it links are styled but not pressable. */
   readonly onOpenTopic?: (id: TopicId) => void;
   readonly style?: StyleProp<TextStyle>;
@@ -32,7 +31,6 @@ const themed = createThemedStyles(({ colors, typeScale }) =>
 export function InlineText({
   text,
   variant = 'body',
-  italic,
   onOpenTopic,
   style,
   language,
@@ -42,7 +40,6 @@ export function InlineText({
   return (
     <AppText
       variant={variant}
-      italic={italic}
       style={style}
       accessibilityLanguage={language === 'en' ? 'en-US' : undefined}
     >

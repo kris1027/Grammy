@@ -14,11 +14,11 @@ const themed = createThemedStyles(({ colors, typeScale }) =>
       justifyContent: 'center',
       backgroundColor: colors.accent,
     },
-    number: { ...typeScale.heading, color: colors.onAccent, textAlign: 'center' },
+    number: { ...typeScale.headline, color: colors.onAccent, textAlign: 'center' },
   }),
 );
 
-/** An orange circle with a dark hand written number. */
+/** An orange circle with a dark number. */
 export function NumberBadge({ value }: NumberBadgeProps) {
   const styles = useThemedStyles(themed);
   const { fontScale } = useWindowDimensions();

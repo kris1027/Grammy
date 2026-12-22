@@ -3,7 +3,6 @@ import { Text, useColorScheme, useWindowDimensions } from 'react-native';
 
 import { AppText } from '@/ui/app-text';
 import { Chip } from '@/ui/chip';
-import { fonts } from '@/ui/fonts';
 import { Heading } from '@/ui/heading';
 import { Icon } from '@/ui/icon';
 import { NumberBadge } from '@/ui/number-badge';
@@ -53,10 +52,10 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
     expect(screen.root).toHaveStyle({ backgroundColor: colors.page });
   });
 
-  test('Heading is a Patrick Hand heading in ink that stops growing at 1.5x (covers: AC-4)', async () => {
+  test('Heading is a bold system heading in ink that stops growing at 1.5x (covers: AC-4)', async () => {
     await render(<Heading level={2}>Budowa</Heading>);
     const heading = screen.getByRole('heading', { name: 'Budowa' });
-    expect(heading).toHaveStyle({ fontFamily: fonts.hand, fontSize: 28, color: colors.ink });
+    expect(heading).toHaveStyle({ fontSize: 22, fontWeight: '700', color: colors.ink });
     expect(heading.props.maxFontSizeMultiplier).toBe(1.5);
   });
 
@@ -73,7 +72,6 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
     );
     expect(screen.getByText('zwykły')).toHaveStyle({ fontSize: 17, color: colors.ink });
     expect(screen.getByText('zwykły').props.maxFontSizeMultiplier).toBeUndefined();
-    expect(screen.getByText('zwykły')).not.toHaveStyle({ fontFamily: fonts.hand });
     expect(screen.getByText('wyciszony')).toHaveStyle({ color: colors.inkMuted });
     expect(screen.getByText('mocny')).toHaveStyle({ fontWeight: '600' });
     expect(screen.getByText('błąd')).toHaveStyle({ fontSize: 13, color: colors.error });
@@ -98,13 +96,13 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
     expect(accent).toHaveStyle({ backgroundColor: colors.accentSoft });
   });
 
-  test('NumberBadge is an orange circle with a dark hand written number', async () => {
+  test('NumberBadge is an orange circle with a dark number', async () => {
     await render(<NumberBadge value={3} />);
     expect(screen.getByTestId('number-badge')).toHaveStyle({
       backgroundColor: colors.accent,
       width: 32,
     });
-    expect(screen.getByText('3')).toHaveStyle({ fontFamily: fonts.hand, color: colors.onAccent });
+    expect(screen.getByText('3')).toHaveStyle({ color: colors.onAccent });
   });
 
   test('Chip is an outlined pill', async () => {

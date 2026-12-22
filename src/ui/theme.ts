@@ -3,8 +3,6 @@
 
 import { StyleSheet } from 'react-native';
 
-import { fonts } from './fonts';
-
 const lightColors = {
   page: '#F2F2F7',
   card: '#FFFFFF',
@@ -61,24 +59,29 @@ export const sizes = {
   minColumn: 64,
   /** Default icon size. */
   icon: 20,
-  /** Patrick Hand headings stop growing here. */
-  maxHeadingScale: 1.5,
+  /** Titles, card titles and section numbers stop growing here. */
+  maxTitleScale: 1.5,
   /** Icons, badges and dots stop growing here. */
   maxGraphicScale: 2,
   /** Minimum height of anything you can press (Apple's 44 point touch target). */
   minTouch: 44,
   /** At or above this text size the tense map shows one tile per row instead of two. */
   gridMaxFontScale: 1.2,
+  /** At or above this text size a card stacks its icon tile above the text. */
+  rowStackFontScale: 1.5,
 } as const;
 
-/** Points before Dynamic Type. Patrick Hand has one weight, so its styles set no fontWeight. */
+/** Points before Dynamic Type, all in the system font, so no style names a font family. */
 export const typeScale = {
-  display: { fontFamily: fonts.hand, fontSize: 34, lineHeight: 40 },
-  title: { fontFamily: fonts.hand, fontSize: 28, lineHeight: 34 },
-  heading: { fontFamily: fonts.hand, fontSize: 22, lineHeight: 28 },
+  largeTitle: { fontSize: 34, lineHeight: 41, fontWeight: '700' },
+  title: { fontSize: 22, lineHeight: 28, fontWeight: '700' },
+  headline: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
   body: { fontSize: 17, lineHeight: 24 },
   strong: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
-  callout: { fontSize: 16, lineHeight: 22 },
+  /** An English example sentence: body at medium weight. */
+  example: { fontSize: 17, lineHeight: 24, fontWeight: '500' },
+  callout: { fontSize: 16, lineHeight: 21 },
+  subhead: { fontSize: 15, lineHeight: 20 },
   caption: { fontSize: 13, lineHeight: 18 },
 } as const;
 

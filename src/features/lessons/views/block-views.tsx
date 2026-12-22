@@ -83,7 +83,7 @@ export function ExamplesBlock({
             <InlineText text={item.en} variant="strong" language="en" onOpenTopic={onOpenTopic} />
             <InlineText text={item.pl} variant="muted" onOpenTopic={onOpenTopic} />
             {item.note !== undefined && (
-              <InlineText text={item.note} variant="caption" italic onOpenTopic={onOpenTopic} />
+              <InlineText text={item.note} variant="caption" onOpenTopic={onOpenTopic} />
             )}
           </View>
         </View>

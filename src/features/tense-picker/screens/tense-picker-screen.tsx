@@ -21,7 +21,7 @@ import { AppText } from '@/ui/app-text';
 import { Heading } from '@/ui/heading';
 import { Screen, UNDER_HEADER_EDGES } from '@/ui/screen';
 import { TextLink } from '@/ui/text-link';
-import { sizes, spacing } from '@/ui/theme';
+import { spacing } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import { ANNOUNCE_DELAY_MS, pickTense, type Answers } from '../pick-tense';
@@ -42,12 +42,11 @@ import { PickerResult } from '../views/picker-result';
 const GUIDE_TOPIC_ID: TopicId = 'choosing-a-tense';
 const PAGE_PADDING_TOP = spacing.lg;
 
-const themed = createThemedStyles(({ spacing, typeScale }) =>
+const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
     page: { gap: spacing.xl, paddingTop: PAGE_PADDING_TOP },
     block: { gap: spacing.md },
     intro: { gap: spacing.xs },
-    name: { ...typeScale.heading },
   }),
 );
 
@@ -124,9 +123,7 @@ export function TensePickerScreen() {
                 label={`${TENSE_TIME_LABELS[time]}, ${TIME_HINTS[time]}`}
                 onPress={() => setAnswers((prev) => ({ ...prev, time }))}
               >
-                <AppText style={styles.name} maxFontSizeMultiplier={sizes.maxHeadingScale}>
-                  {TENSE_TIME_LABELS[time]}
-                </AppText>
+                <AppText variant="headline">{TENSE_TIME_LABELS[time]}</AppText>
                 <AppText variant="muted">{TIME_HINTS[time]}</AppText>
               </ChoiceCard>
             ))}
@@ -145,9 +142,7 @@ export function TensePickerScreen() {
                   label={`${choice.name}, ${choice.aspectName}. ${choice.line} ${choice.example.en} ${choice.example.pl}`}
                   onPress={() => setAnswers((prev) => ({ ...prev, aspect }))}
                 >
-                  <AppText style={styles.name} maxFontSizeMultiplier={sizes.maxHeadingScale}>
-                    {choice.name}
-                  </AppText>
+                  <AppText variant="headline">{choice.name}</AppText>
                   <AppText variant="caption">{choice.aspectName}</AppText>
                   <AppText>{choice.line}</AppText>
                   <AppText variant="strong" accessibilityLanguage="en-US">

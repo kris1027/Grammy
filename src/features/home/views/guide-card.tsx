@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/ui/app-text';
 import { Icon } from '@/ui/icon';
 import { SketchCard } from '@/ui/sketch-card';
-import { sizes } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import { GUIDE_CARD_LABEL, GUIDE_CARD_LINE, GUIDE_CARD_TITLE } from '../home-copy';
@@ -12,12 +11,11 @@ export type GuideCardProps = {
   readonly onPress: () => void;
 };
 
-const themed = createThemedStyles(({ spacing, typeScale }) =>
+const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
     pressed: { opacity: 0.6 },
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     text: { flex: 1, gap: spacing.xs },
-    title: { ...typeScale.heading },
   }),
 );
 
@@ -39,9 +37,7 @@ export function GuideCard({ onPress }: GuideCardProps) {
         <View style={styles.row}>
           <Icon name="signpost.right" color="accentText" />
           <View style={styles.text}>
-            <AppText style={styles.title} maxFontSizeMultiplier={sizes.maxHeadingScale}>
-              {GUIDE_CARD_TITLE}
-            </AppText>
+            <AppText variant="headline">{GUIDE_CARD_TITLE}</AppText>
             <AppText variant="muted">{GUIDE_CARD_LINE}</AppText>
           </View>
         </View>
