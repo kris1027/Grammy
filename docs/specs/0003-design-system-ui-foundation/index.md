@@ -1,7 +1,7 @@
 # 0003. Design system and UI foundation: sketch accents on a paper theme
 
 **Date**: 2026-11-27
-**Status**: Accepted
+**Status**: Superseded by [0010](../0010-readable-native-redesign/index.md)
 
 ## Summary
 
