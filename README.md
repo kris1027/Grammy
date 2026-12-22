@@ -22,8 +22,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/tense-map.jpg" alt="The tense map: present and past blocks of four tiles, two of them marked Nauczone" width="250">
-  <img src="docs/screenshots/lesson.jpg" alt="Present Perfect lesson: the summary bubble and section 1, Kiedy używamy, with examples" width="250">
+  <img src="docs/screenshots/tense-map.jpg" alt="The tense map: present and past blocks of four tiles, two of them with a green learned check" width="250">
+  <img src="docs/screenshots/lesson.jpg" alt="Present Perfect lesson: the summary card and section 1, Kiedy używamy, with examples" width="250">
   <img src="docs/screenshots/lesson-dark.jpg" alt="Second Conditional lesson in dark mode, level B1, with English examples and Polish translations" width="250">
 </p>
 
@@ -51,15 +51,15 @@ The stack and the project rules live in [AGENTS.md](AGENTS.md); installed versio
 
 ## Screenshots
 
-Captured on 2026-12-19 in the iOS Simulator (iPhone 18 Pro) from a Release build, with a few lessons already marked as learned.
+Captured on 2026-12-22 in the iOS Simulator (iPhone 18 Pro) from a Release build, with a few lessons already marked as learned.
 
 | Home | Tense map | Tense picker | Category page |
 | --- | --- | --- | --- |
-| ![Home: the Kontynuuj card, the intro bubble about the 12 tenses and the tense picker card](docs/screenshots/home.jpg) | ![The tense map: present and past blocks of four tiles, two of them marked Nauczone](docs/screenshots/tense-map.jpg) | ![The tense picker after choosing the past and an ongoing action: it suggests Past Continuous](docs/screenshots/picker.jpg) | ![The modal verbs category: three lessons with their A1 and A2 levels](docs/screenshots/category.jpg) |
+| ![Home: the Kontynuuj card, the short intro about the 12 tenses and the tense picker card](docs/screenshots/home.jpg) | ![The tense map: present and past blocks of four tiles, two of them with a green learned check](docs/screenshots/tense-map.jpg) | ![The tense picker after choosing the past and an ongoing action: it suggests Past Continuous](docs/screenshots/picker.jpg) | ![The modal verbs category: lessons with their A1 and A2 levels](docs/screenshots/category.jpg) |
 
 | Lesson | Home, dark | Lesson, dark |
 | --- | --- | --- |
-| ![Present Perfect lesson: the summary bubble and section 1, Kiedy używamy, with examples](docs/screenshots/lesson.jpg) | ![Home in dark mode, offering to continue the Second Conditional lesson](docs/screenshots/home-dark.jpg) | ![Second Conditional lesson in dark mode, level B1, with English examples and Polish translations](docs/screenshots/lesson-dark.jpg) |
+| ![Present Perfect lesson: the summary card and section 1, Kiedy używamy, with examples](docs/screenshots/lesson.jpg) | ![Home in dark mode, offering to continue the Second Conditional lesson](docs/screenshots/home-dark.jpg) | ![Second Conditional lesson in dark mode, level B1, with English examples and Polish translations](docs/screenshots/lesson-dark.jpg) |
 
 ## Development status
 
