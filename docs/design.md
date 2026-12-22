@@ -1,19 +1,33 @@
 # Grammy design system
 
-source: spec [0003](specs/0003-design-system-ui-foundation/index.md) · tokens live in [`src/ui/theme.ts`](../src/ui/theme.ts)
+source: spec [0010](specs/0010-readable-native-redesign/index.md) · tokens live in [`src/ui/theme.ts`](../src/ui/theme.ts)
 
 ## Character
 
-A warm notebook. Light mode is paper, dark mode is a warm chalkboard. Ink is near black (or chalk in dark mode), and orange is a marker: it fills number circles, bullets, the bubble stripe and the soft highlight, but it is never small text. Headings are hand written (Patrick Hand); everything you read for long is the iPhone's own system font, so it stays crisp, fully Polish and grows with your text size.
-
-The look is our own. Nothing is copied or traced from the sketch picture: no reused illustrations, icons or exact layouts, and the palette values are ours.
+A calm native iPhone app, close to Apple's own. Light mode is a light grey page with white cards, dark mode is a black page with dark grey cards. The iPhone's own font is used everywhere, so text stays crisp, fully Polish, and follows your text size and Bold Text settings. There are no outlines, no shadows and no drawn decoration. Orange is the one accent, and it always means something (see *The orange rule*).
 
 ## Build mandate
 
-- Every screen assembles the shared parts in `src/ui` and the lesson views in `src/features/lessons`. A screen never invents a colour, font size, spacing or fixed size.
+- Every screen assembles the shared parts in `src/ui` and the lesson views in `src/features/lessons`. A screen never invents a colour, font size, font weight, spacing or fixed size.
 - Styles use `StyleSheet.create` with theme values. For colours that change with light and dark, build styles with `createThemedStyles((theme) => StyleSheet.create({...}))` at module level and pick them with `useThemedStyles(themed)` inside the component. For a one off value, `useTheme()` returns the whole theme.
 - Both schemes are first class. Check every new part in light and dark on the iPhone, on the real screens that use it.
 - All visible text and accessibility labels are Polish.
+
+## The orange rule
+
+Orange (`accent`, `accentSoft`, `accentText`) appears only on:
+
+- links and highlights in text
+- section numbers in a lesson
+- the start card on home, with its small capital heading
+- the chosen answer and the result card in the tense picker
+- `IconTile`
+- the tip card and its light bulb
+- the learned button while the lesson is not learned
+- the header back button
+- the time frame icons on the tense map
+
+Nothing else is orange: not dots, chevrons, separators, chips, signs in a formula, or a table header. If a new screen needs orange, first ask what it tells the learner.
 
 ## Tokens
 
@@ -25,49 +39,68 @@ Same keys in both schemes.
 
 | Key | Use | Light | Dark |
 |---|---|---|---|
-| `paper` | Screen background | `#FBF6EC` | `#1F1C1A` |
-| `surface` | Card, bubble, table fill | `#FFFDF8` | `#2A2623` |
-| `ink` | Main text, headings | `#2B2622` | `#F3EDE4` |
-| `inkMuted` | Polish translations, captions, unwritten links | `#6B6158` | `#B8AEA3` |
-| `outline` | Card, bubble, chip and table borders | `#2B2622` | `#D9D0C4` |
-| `shadow` | Solid offset shadow | `#2B2622` | `#0F0D0C` |
-| `accent` | Orange fill: number circles, bullets, bubble stripe | `#F5A524` | `#F0A83A` |
-| `onAccent` | Text on `accent` | `#2B2622` | `#1F1C1A` |
-| `accentSoft` | Highlight marker, table header, `accent` card fill | `#FFE1A8` | `#4A3311` |
-| `accentText` | Links, header back button, any orange text | `#A34A00` | `#FFB866` |
-| `error` | Mistake: wrong line icon and label | `#B3261E` | `#FF8A80` |
-| `success` | Mistake: right line icon and label; learned marks (spec 0006, darkened from `#2E7D32` so it passes on `accentSoft`) | `#27732B` | `#81C784` |
+| `page` | Screen background, header, splash | `#F2F2F7` | `#000000` |
+| `card` | Cards, tables, examples, chips on the page | `#FFFFFF` | `#1C1C1E` |
+| `fill` | Table header row, chips inside a card, muted icon tiles | `#F2F2F7` | `#2C2C2E` |
+| `divider` | Hairlines between rows (decorative) | `#E3E3E8` | `#38383A` |
+| `ink` | Main text | `#1C1C1E` | `#F2F2F7` |
+| `inkMuted` | Polish lines, subtitles, captions, notes, dots, chevrons | `#4A4A50` | `#B8B8BE` |
+| `accent` | Orange fill: icon tiles, learned button | `#F5A524` | `#F0A83A` |
+| `onAccent` | Text and icons on `accent` | `#1C1C1E` | `#000000` |
+| `accentText` | Links, highlights, section numbers, eyebrow, back button | `#7A3000` | `#FFB25C` |
+| `accentSoft` | Start card, tip card, picker choice and result | `#FFEBD2` | `#35250F` |
+| `successSoft` | Learned button once learned | `#E2F2E5` | `#12301A` |
+| `error` | Mistake: wrong icon and label | `#C62828` | `#FF8A80` |
+| `success` | Mistake: right icon and label, learned checks | `#1E7B34` | `#7BD88F` |
 
-Text colours (`TEXT_COLOR_KEYS`): `ink`, `inkMuted`, `accentText`, `onAccent`, `error`, `success`. Every pair a part can draw is listed in `CONTRAST_PAIRS`, and Jest checks each one in both schemes (text at least 4.5:1, outlines and icons at least 3:1). A new colour pair means a new `CONTRAST_PAIRS` entry.
+### The contrast rule
 
-### Spacing, radius, border, shadow
+Every colour pair a part can draw is listed in `CONTRAST_PAIRS`, and Jest checks each one in both schemes against `MIN_CONTRAST`:
+
+| Kind | Minimum | What it covers |
+|---|---|---|
+| `text` | 7:1 | Everything you read |
+| `status` | 4.5:1 | Only the labels `Błędnie` and `Poprawnie`, on `card` |
+| `graphic` | 4.5:1 | Icons, checks, chevrons, the symbol on an icon tile |
+
+A new pair means a new entry. Text colours are the keys in `TEXT_COLOR_KEYS`, and each needs a `text` or `status` pair. The orange fill itself is only about 2:1 on white, so an orange shape is never the only signal: its content carries the contrast.
+
+### Spacing, radius, border
 
 - Spacing: `xs 4`, `sm 8`, `md 12`, `lg 16`, `xl 24`, `xxl 32`
-- Radius: `sm 8`, `md 14`, `lg 20`, `pill 999`
-- Border: `width 2`, `thin 1`
-- Shadow offset: `3` (a solid `boxShadow`, no blur)
+- Radius: `sm 8` (icon tile), `md 14` (cards, tables, buttons), `pill 999` (chips)
+- Border: `hairline` only, always in `divider`. No other border and no shadow.
+
+Where the spacing goes:
+
+- `xxl` between lesson sections, home sections and picker questions
+- `xl` between the time frames of the tense map
+- `lg` between the blocks of a section, and from a screen's title block to the next item
+- `md` from a section title to its first block, and between cards in a list
+- `sm` from a title to its subtitle and chips, and between tense tiles
+- Page: `lg` on the sides, `xl` at the bottom
 
 ### Sizes
 
-`badge 32` (number circle), `dot 8` (bullet), `stripe 4` (bubble stripe), `tail 14` (bubble tail square), `tailInset 20` (tail distance from the bubble's left edge), `minColumn 64` (table column floor before font scale), `icon 20`, `maxHeadingScale 1.5`, `maxGraphicScale 2`, `minTouch 44` (minimum height of anything you can press; a standalone text link gets it from `TextLink`), `gridMaxFontScale 1.2` (at or above this text size the tense map shows one tile per row; lower it if a tile word breaks on the device).
+`iconTile 28`, `icon 20`, `check 18` (learned check, symbol inside a tile), `dot 6`, `minColumn 64` (table column floor before font scale), `maxTitleScale 1.5`, `maxGraphicScale 2`, `minTouch 44` (minimum height of anything you can press; a standalone text link gets it from `TextLink`), `gridMaxFontScale 1.2` (at or above this text size the tense map shows one tile per row; lower it if a tile word breaks on the device), `rowStackFontScale 1.5` (at or above this text size a card with an `IconTile` stacks it above the text).
 
-Table columns are sized by their longest word, not a flat minimum. `columnMinWidths` in `sketch-table.tsx` estimates each word from letter width classes (narrow `0.3`, regular `0.56`, capitals `0.7`, round capitals `0.78`, `m w` `0.86`, `M W` `0.98` em, calibrated against SF Pro semibold and rounded up), adds cell padding and the divider, and never goes below `minColumn × fontScale`. The estimate leans wide on purpose: when unsure, a table scrolls instead of breaking a word. Pass `plain` when the cells are not plain strings.
+Table columns are sized by their longest word, not a flat minimum. `columnMinWidths` in `table.tsx` estimates each word from letter width classes (narrow `0.3`, regular `0.56`, capitals `0.7`, round capitals `0.78`, `m w` `0.86`, `M W` `0.98` em, calibrated against SF Pro semibold and rounded up), adds cell padding and the hairline, and never goes below `minColumn × fontScale`. The estimate leans wide on purpose: when unsure, a table scrolls instead of breaking a word. Pass `plain` when the cells are not plain strings.
 
 ### Type scale
 
-Points before Dynamic Type. The font name lives once in `src/ui/fonts.ts` (`fonts.hand`, `'PatrickHand-Regular'`).
+System font only: no style names a font family. Points before Dynamic Type (the iPhone text size setting).
 
-| Token | Font | Size / line height | Use |
-|---|---|---|---|
-| `display` | Patrick Hand | 34 / 40 | Screen title (`Heading` level 1) |
-| `title` | Patrick Hand | 28 / 34 | Section title (level 2) |
-| `heading` | Patrick Hand | 22 / 28 | Sub title, card title (level 3), header title, badge number |
-| `body` | System | 17 / 24 | Lesson text, examples |
-| `strong` | System semibold | 17 / 24 | English example line, bold spans |
-| `callout` | System | 16 / 22 | Table cells, formula chips |
-| `caption` | System | 13 / 18 | Table caption, scroll hint, notes |
-
-Patrick Hand has one weight, so a style using it never sets `fontWeight`. It is for headings, badge numbers and the header title only, never for body text, tables or examples. Headings stop growing at 1.5 times; icons, badges and dots at 2 times; everything else scales fully.
+| Token | Weight | Size / line height | Use | Max scale |
+|---|---|---|---|---|
+| `largeTitle` | bold | 34 / 41 | Screen title (`Heading` level 1) | 1.5 |
+| `title` | bold | 22 / 28 | Section title (level 2) | 1.5 |
+| `headline` | semibold | 17 / 22 | Card title (level 3), answer name, header title | 1.5 |
+| `body` | regular | 17 / 24 | Lesson text, list items, mistake sentences | full |
+| `strong` | semibold | 17 / 24 | Bold spans, buttons, section numbers (capped at 1.5) | full |
+| `example` | medium | 17 / 24 | English example line | full |
+| `callout` | regular | 16 / 21 | Table cells, formula chips | full |
+| `subhead` | regular | 15 / 20 | Polish lines, card subtitles and summaries, mistake note | full |
+| `caption` | regular | 13 / 18 | Table caption, notes, count lines, eyebrow, level chips | full |
 
 ## Shared parts (`src/ui`)
 
@@ -75,18 +108,17 @@ One file each, named exports.
 
 | Part | What it is |
 |---|---|
-| `Screen` | Safe area root on `paper`, `lg` side padding, `xl` bottom padding, scrolls by default. Under a native header pass `edges={UNDER_HEADER_EDGES}`. `onScroll` and `scrollEventThrottle` (default 16) go straight to the `ScrollView` |
-| `Heading` | Patrick Hand, levels 1 to 3, `role="heading"`, capped at 1.5 times. Optional `tone` (a text colour key) and `accessibilityLabel` |
-| `AppText` | System font text. Variants `body`, `muted`, `caption`, `strong`, `callout`; `italic`; `tone` picks one of the text colour keys |
-| `SketchCard` | `surface` fill, 2 pt outline, radius `md`, offset shadow. Variant `accent` fills `accentSoft` and only holds `ink`, `inkMuted` or `accentText` text. `fill` grows the card to fill its parent, so cards side by side match heights |
-| `SpeechBubble` | Outlined bubble with an orange stripe on the left edge and a small rotated square tail; optional leading icon in `accentText`; `accessibilityText` makes it one screen reader element |
-| `NumberBadge` | Orange circle with an outline and a dark Patrick Hand number |
-| `Chip` | Outlined pill on `surface`, `callout` text. Corners use `radius.lg`, not `pill`, so a chip that wraps at large text sizes keeps its text inside the outline |
-| `SketchTable` | Outlined table, header row on `accentSoft`, thin inner lines. Columns are at least as wide as their longest word (see Sizes). When those minimums are wider than the space, it scrolls sideways and shows `Przesuń w bok, aby zobaczyć więcej →` |
+| `Screen` | Safe area root on `page`, `lg` side padding, `xl` bottom padding, scrolls by default. Under a native header pass `edges={UNDER_HEADER_EDGES}`. `onScroll` and `scrollEventThrottle` (default 16) go straight to the `ScrollView` |
+| `Heading` | Levels 1 to 3, `role="heading"`, capped at 1.5 times. Optional `tone` (a text colour key) and `accessibilityLabel`. `look="eyebrow"` draws it as small orange capitals above a card title, scaling fully; VoiceOver still gets the words as written |
+| `AppText` | `body`, `strong`, `headline`, `example` and `callout` in `ink`; `muted` (body size), `subhead` and `caption` in `inkMuted`. `tone` picks another text colour key. `headline` is for a title that is not a heading (an answer name) and is capped like one |
+| `Card` | `card` fill, radius `md`, padding `lg`, inner gap `md`. `variant="accent"` fills `accentSoft`. `fill` grows the card to its parent, so cards side by side match heights. `flush` drops the padding and gap, for rows whose dividers reach the edges |
+| `TipCard` | `accentSoft` fill with a `lightbulb.fill` read as `Wskazówka`. Not grouped, so VoiceOver reaches each link in it |
+| `SectionNumber` | The number before a section title: `strong` in `accentText`, capped at 1.5 times, no circle |
+| `Chip` | A pill with no outline. `surface="page"` fills it with `card`, `surface="card"` with `fill`, so it always differs from what is behind it. `size` is `callout` or `caption`. The corner radius is half of one line, so a chip that wraps at large text keeps its text inside |
+| `Table` | Rounded container on `card`, header row on `fill`, hairlines between rows and columns, no outer border. The caption sits below. When the columns need more than the space, it scrolls sideways and shows `Przesuń w bok, aby zobaczyć więcej →` under the caption |
+| `IconTile` | An SF Symbol on a rounded square: `accent` is `onAccent` on `accent`, `muted` is `inkMuted` on `fill`. Always decorative |
 | `Icon` | An SF Symbol (`expo-symbols`), tinted from the theme, decorative unless given a Polish `label` |
 | `TextLink` | A standalone underlined `accentText` link, at least `minTouch` tall; pressed lowers opacity to 0.6. The `role="link"` sits on a `Pressable`, because iOS reads a lone `Text` with that role as static text. Wrap it in `<Link asChild>` to navigate. Links inside a paragraph stay nested `Text` (see Inline markup) |
-
-The speech bubble stripe has rounded left corners instead of the body clipping it, because clipping would also cut the offset shadow.
 
 ## Lesson views (`src/features/lessons/views`)
 
@@ -95,47 +127,61 @@ Exported from the lessons door: `BlockView`, `SectionView`, `InlineText`, `plain
 | Block | Look |
 |---|---|
 | `text` | `InlineText` in `body` |
-| `table` | `SketchTable`; caption in `caption`, header in `callout` semibold, cells in `callout` |
-| `examples` | Orange dot, English in `strong`, Polish below in `muted`, note in italic `caption` |
-| `tip` | `SpeechBubble` with `lightbulb.fill` labelled `Wskazówka`; the text is not grouped, so VoiceOver reaches each topic link in it |
-| `formula` | Optional label in `caption`, parts as `Chip`s joined by an orange `+`, wrapping; read as `Wzór, <label>: a plus b` |
-| `mistake` | Card with `xmark.circle.fill` and `Błędnie` over the struck through wrong line, `checkmark.circle.fill` and `Poprawnie` over the right line, note below. Each row is two VoiceOver elements: the Polish label, then the English sentence in an English voice; the icons are hidden (spec 0004) |
-| `list` | Orange dot bullet plus `InlineText` |
+| `table` | `Table`; header in `callout` semibold, cells in `callout`, caption below in `caption` |
+| `examples` | One flush `Card`, one row per example split by a hairline: English in `example`, Polish in `subhead`, the note in `caption`. No dots |
+| `tip` | `TipCard` with the text in `body` |
+| `formula` | Optional label in `caption`, parts as `Chip`s joined by an `inkMuted` `+` or `=`, wrapping; read as `Wzór, <label>: a plus b` |
+| `mistake` | `Card` with `xmark.circle.fill` and `Błędnie` over the wrong sentence, `checkmark.circle.fill` and `Poprawnie` over the right one, both sentences in `body` with no strike line, the note in `subhead` under a hairline. Each row is two VoiceOver elements: the Polish label, then the English sentence in an English voice; the icons are hidden (spec 0004) |
+| `list` | Small `inkMuted` dot plus `InlineText` in `body` |
 
 English voice: `InlineText` takes `language="en"`, which sets `accessibilityLanguage="en-US"` on the whole paragraph (links inside included). Only `Example.en`, `Mistake.wrong` and `Mistake.right` use it; tables and formulas stay Polish.
 
-Numbered section: `SectionView` with `number` puts a `NumberBadge` (hidden from VoiceOver) before the level 2 heading in a row (`md` gap, the title wraps), and the heading reads as `<number>. <title>`. Numbers come from the section's position.
+Inline markup: `**bold**` is semibold `ink` (in muted text too), `==highlight==` is semibold `accentText` with no background, `[[topic]]` links are underlined `accentText` (or `inkMuted` when the lesson is not written yet), have `role="link"` and call `onOpenTopic(id)` when given. The underline is what tells a link from a highlight. Every accessibility label built from lesson text goes through `plainText()`.
 
-`TopicCard`: a `Pressable` around a `SketchCard` (`accent` or `plain`), with a Heading level 3 title, the subtitle in `muted`, an optional `summary` in `body`, and a `chevron.right` in `accentText`. An unwritten topic shows its title and chevron in `inkMuted` and a `caption` line `Lekcja jeszcze niegotowa`. One element, `role="link"`, labelled `<title>, <subtitle>` (plus `, lekcja jeszcze niegotowa`). Pressed lowers opacity to 0.6. An id not in the catalog renders nothing. `showLevel` (spec 0009, only the category page uses it) adds a `Chip` with the bare level (`A1`) under the subtitle, hugging its text, and changes the label to `<title>, <subtitle>, poziom <level>, lekcja jeszcze niegotowa, <summary>`, leaving out parts that do not apply. `layout="tile"` (spec 0005) drops the chevron and fills its cell's height (the `Pressable` and the `SketchCard` both grow), for grids where two tiles share a row; the default `row` layout keeps the chevron.
+Numbered section: `SectionView` with `number` puts a `SectionNumber` (hidden from VoiceOver) on the baseline of the level 2 heading (`sm` gap, the title wraps), and the heading reads as `<number>. <title>`. Numbers come from the section's position.
 
-Home screen (`/`, spec 0005, `src/features/home`): no native header. Top to bottom, `xl` apart: Heading level 1 `Gramatyka angielska`; `Zacznij tutaj` (level 2) over an `accent` `TopicCard` with its summary; a `SpeechBubble` with the decorative `map` icon holding the intro, read as one element; `Mapa czasów` (level 2) and three time frame blocks; then `Inne tematy` (level 2, `lg` above the cards) with one category card per non tense category, `md` apart, always one per row. Each time frame block is a row of a decorative icon in `accentText` (present `smallcircle.filled.circle`, past `arrow.left.circle`, future `arrow.right.circle`, `sm` gap, the label wraps) and a level 3 heading, then its four tenses as `tile` cards in two rows of two (`Simple | Continuous`, `Perfect | Perfect Continuous`, `md` apart both ways). At `gridMaxFontScale` and above each tile gets its own row. Inside the map: heading to first block `lg`, blocks `xl` apart, block heading to tiles `md`.
+`TopicCard`: a `Pressable` around a `Card` (`accent` or `plain`), with a level 3 heading, the subtitle in `subhead`, an optional `summary` in `subhead`, and a `chevron.right` in `inkMuted`. One element, `role="link"`, labelled `<title>, <subtitle>`. Pressed lowers opacity to 0.6. An id not in the catalog renders nothing.
 
-Category card (`CategoryCard`, spec 0009, `src/features/grammar-map`): a `Pressable` around a plain `SketchCard`, one row with an `md` gap: the category's decorative icon in `accentText`, a text column (`xs` gap) and a `chevron.right` in `accentText`. The column holds a Heading level 3 title, a `Chip` with the level range (`A1 do B1`, or `A1` when all topics share one level) that hugs its text, the summary in `body`, and the count line in `caption` (`Nauczone: 1 z 4 gotowych lekcji`). With no written lesson the icon, title and chevron turn `inkMuted` and the line reads `Lekcje jeszcze niegotowe`; the card still opens. One element, `role="link"`, labelled `<title>, poziom <range>, <count line>, <summary>`. Pressed lowers opacity to 0.6. Icons live in `CATEGORY_ICONS`, so a new category fails `pnpm typecheck` until it has one.
+- Not written: the title turns `inkMuted` and a `caption` line says `Lekcja jeszcze niegotowa` (also in the label).
+- `learned`: a `check` size `checkmark.circle.fill` in `success` at the end of the title row, and `, nauczone` at the end of the label. The word is not drawn.
+- `showLevel` (spec 0009, only the category page): a `Chip` with the bare level under the subtitle, and the label `<title>, <subtitle>, poziom <level>, lekcja jeszcze niegotowa, <summary>`, leaving out parts that do not apply.
+- `layout="tile"` (spec 0005): no chevron, and it fills its cell's height, for grids where two tiles share a row.
+- `eyebrow` (home's start card): a small capital heading inside the card. The heading and the link are two VoiceOver elements, and a tap anywhere on the card opens the topic.
 
-Category page (`/category/[id]`, spec 0009): under the native header, whose title stays empty. Heading level 1, the summary in `body` and the count line in `muted` (`sm` apart), then one plain `TopicCard` per topic with its level and summary (`md` apart), `xl` between the two groups. An unknown id shows `Nie znaleziono kategorii`.
+## Screens
 
-Lesson page (`/lesson/[id]`, spec 0004): Heading level 1, subtitle in `muted`, then a wrapping row of chips (`sm` gap): `Poziom A1` (no chip on tenses, spec 0009) and `Wersja robocza` while draft (`sm` apart, the chips hug their text), the summary in an `accent` card, the numbered sections (`xxl` apart), then `Zobacz też` with plain `TopicCard`s (`md` apart). Page blocks are `xl` apart. The header title stays empty until the top heading scrolls under the header. A not written topic shows the top, the summary and `Ta lekcja jeszcze nie powstała.` in `muted`; an unknown id shows `Nie znaleziono lekcji` and a `Wróć do strony głównej` link (`NotFoundPage`, shared with the category page).
+Home (`/`): no native header. The `largeTitle` title and the start card (`TopicCard` `accent` with the eyebrow `Zacznij tutaj`, `Kontynuuj` or `Następna lekcja`, no summary); the intro as plain `InlineText` on the page with a `Jak to działa?` `TextLink` below, then the guide card (`Card` with an `IconTile`); `Mapa czasów`; `Inne tematy` with one category card per non tense category.
 
-Inline markup: `**bold**` is semibold, `==highlight==` keeps the text colour on `accentSoft`, `[[topic]]` links are underlined `accentText` (or `inkMuted` when the lesson is not written yet), have `role="link"` and call `onOpenTopic(id)` when given. Every accessibility label built from lesson text goes through `plainText()`.
+Tense map: the count line in `caption`, then three time frame blocks. Each is a row of a decorative icon in `accentText` (present `smallcircle.filled.circle`, past `arrow.left.circle`, future `arrow.right.circle`) and a level 3 heading, then its four tenses as plain tiles in two rows of two. At `gridMaxFontScale` and above each tile gets its own row.
+
+Category card (`CategoryCard`, spec 0009): `IconTile` (`muted` when nothing is written), then the title in `headline`, a `Chip` with the level range (`A1 do B1`, or `A1`), the summary in `subhead`, the count line in `caption`, and a chevron. With no written lesson the title turns `inkMuted` and the line reads `Lekcje jeszcze niegotowe`; the card still opens. One element, `role="link"`, labelled `<title>, poziom <range>, <count line>, <summary>`. At `rowStackFontScale` and above the tile and chevron move to a row above the text, which gets the full width. Icons live in `CATEGORY_ICONS`, so a new category fails `pnpm typecheck` until it has one.
+
+Category page (`/category/[id]`): under the native header, whose title stays empty. Title, summary in `body`, count line in `caption`, then one plain `TopicCard` per topic with its level and summary. An unknown id shows `Nie znaleziono kategorii`.
+
+Lesson page (`/lesson/[id]`): title, Polish name in `subhead`, a wrapping row of chips (`Poziom A1`, no chip on tenses; `Wersja robocza` while draft), the summary in a plain `Card`, the numbered sections, the learned button, then `Zobacz też` with plain `TopicCard`s. The header title stays empty until the top scrolls under the header. A not written topic shows the top, the summary and `Ta lekcja jeszcze nie powstała.` in `muted`; an unknown id shows `Nie znaleziono lekcji` and a `Wróć do strony głównej` link (`NotFoundPage`, shared with the category page).
+
+Learned button (spec 0006): at least `minTouch` tall, radius `md`, text in `strong`. Not learned: `accent` fill, `circle` and text in `onAccent`. Learned: `successSoft` fill, `checkmark.circle.fill` in `success`, text in `ink`.
+
+Tense picker (`/choose-tense`, spec 0007): the intro with its link, then two questions as level 2 headings over radio cards. An open answer is a plain `Card`; the chosen one is `accent` with a `checkmark.circle.fill` in `accentText`. The result is an `accent` `TopicCard` with its summary, and one `examples` block under it.
 
 ## Key invariants
 
-- Every colour, size and spacing value comes from `src/ui/theme.ts`. A Jest scan fails on any hex colour literal elsewhere in `src/`.
-- `accent` is a fill only, never text, and always sits next to an `outline` edge. Orange text uses `accentText`.
-- Meaning never comes from colour alone: mistakes carry an icon and a spoken label, and links are underlined.
+- Every colour, size, weight and spacing value comes from `src/ui/theme.ts`. Jest scans fail on a hex colour, a font family, a shadow, a border other than the hairline, or a font size or weight set outside the type scale.
+- `accent` is a fill only, never text. Orange text uses `accentText`.
+- Meaning never comes from colour alone: mistakes carry an icon and a label, links are underlined, a chosen answer has a check.
 - `src/ui` imports nothing from `src/features`. Lesson knowledge (markup, catalog) stays in `src/features/lessons/views`.
 - The theme follows the iPhone setting only. There is no in app switch and nothing is saved.
-- No network. The font is embedded at build time by the `expo-font` plugin and its `OFL.txt` licence sits beside it in `assets/fonts/`; SF Symbols are built into iOS.
+- No network and no bundled font. SF Pro and SF Symbols are built into iOS.
 
 ## Navigation header
 
-`src/app/_layout.tsx` gives the native header the paper background, no shadow line, an ink Patrick Hand title and a back button labelled `Wstecz`. It also sets `headerTintColor` to `accentText`. If iOS shows its own back label instead, accept it and note it here.
+`src/app/_layout.tsx` gives the native header the `page` background, no shadow line, a `headline` title in `ink` and a back button labelled `Wstecz`. It also sets `headerTintColor` to `accentText`. If iOS shows its own back label instead, accept it and note it here.
 
-**Known iOS limit (iOS 26 and later):** the back button sits in a Liquid Glass capsule, and iOS draws its chevron and label in the system vibrant colour (ink in light mode, chalk in dark mode). It ignores the tint. The tint does reach the navigation bar (checked in the running app on iOS 27.2), but the glass button doesn't use it. We keep the native look on purpose. Don't opt out of glass or draw a custom back button just to make it orange. Spec 0003 AC-8 records this.
+**Known iOS limit (iOS 26 and later):** the back button sits in a Liquid Glass capsule, and iOS draws its chevron and label in the system vibrant colour (near black in light mode, near white in dark mode). It ignores the tint. The tint does reach the navigation bar (checked in the running app on iOS 27.2), but the glass button doesn't use it. We keep the native look on purpose. Don't opt out of glass or draw a custom back button just to make it orange. Spec 0010 AC-6 records this.
 
 ## App icon and splash
 
-An orange speech bubble with a dark outline, a solid offset shadow and a hand drawn `G`, drawn as SVG paths for this app (`assets/expo.icon/Assets/grammy-bubble.svg`, on a solid paper fill). `assets/images/icon.png` is the 1024 px fallback. The splash shows the bubble on `paper` in light mode and, with a chalk outline, on the chalkboard colour in dark mode.
+The icon is still the orange speech bubble with a dark outline and a hand drawn `G`, the one drawn piece left from the first design (a calmer icon is on the deferred list). It is SVG paths made for this app (`assets/expo.icon/Assets/grammy-bubble.svg`). `assets/images/icon.png` is the 1024 px fallback. The splash shows the bubble on the `page` colour in light and dark; `app.json` repeats those two values, and Jest checks they match the theme.
 
 To redraw: edit the SVG, then render the PNGs with `pnpm dlx @resvg/resvg-js-cli --fit-width 1024 <in>.svg <out>.png` (not `qlmanage`, which paints a white background), and rebuild the app.
 
@@ -143,6 +189,6 @@ To redraw: edit the SVG, then render the PNGs with `pnpm dlx @resvg/resvg-js-cli
 
 1. Check the parts above first; most screens only assemble them.
 2. Add one `kebab-case` file in `src/ui` with a named export. Take every value from the theme through `createThemedStyles`.
-3. If it draws a new colour pair, add it to `CONTRAST_PAIRS`; if it uses a new text colour, add it to `TEXT_COLOR_KEYS`.
-4. Give interactive and heading elements a `role` and a Polish label, and let text scale (cap only hand written text and graphics).
+3. If it draws a new colour pair, add it to `CONTRAST_PAIRS`; if it uses a new text colour, add it to `TEXT_COLOR_KEYS`. If it is orange, check it against *The orange rule*.
+4. Give interactive and heading elements a `role` and a Polish label, and let text scale (cap only titles and graphics).
 5. Add a screen test in `__tests__/` for light and dark, and add the part to this file.

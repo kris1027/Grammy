@@ -27,7 +27,7 @@
   <img src="docs/screenshots/lesson-dark.jpg" alt="Second Conditional lesson in dark mode, level B1, with English examples and Polish translations" width="250">
 </p>
 
-Grammy is a personal iPhone app for learning English grammar, written in Polish for one learner. It starts with simple A1 explanations and goes up to C1, as short lessons with tables, examples, common mistakes and tips. There are no accounts, no server and no network requests: every lesson, font and icon ships inside the app, and your progress stays on the phone.
+Grammy is a personal iPhone app for learning English grammar, written in Polish for one learner. It starts with simple A1 explanations and goes up to C1, as short lessons with tables, examples, common mistakes and tips. There are no accounts, no server and no network requests: every lesson ships inside the app, and your progress stays on the phone.
 
 The stack and the project rules live in [AGENTS.md](AGENTS.md); installed versions live in [package.json](package.json).
 
@@ -44,8 +44,8 @@ The stack and the project rules live in [AGENTS.md](AGENTS.md); installed versio
 
 - **Lessons:** 79 topics in 16 categories, every one written and checked. Lessons link to each other, and English example lines are read by VoiceOver in an English voice.
 - **Grammar map:** the home screen holds the tense map and `Inne tematy`, one card per category: sentences and questions, nouns and articles, quantifiers, pronouns, adjectives and adverbs, prepositions, verb forms, modal verbs, words and spelling, conditionals, the passive, reported speech, clauses and advanced grammar.
-- **Look:** a warm notebook. Light mode is paper and dark mode is a chalkboard, with hand written headings (Patrick Hand), orange marker highlights and speech bubbles. Everything you read for long uses the iPhone's own font, so it grows with Dynamic Type. The rules are in [docs/design.md](docs/design.md).
-- **Accessibility:** WCAG AA contrast in both schemes, checked by tests, headings and labels for VoiceOver, and text that scales with your text size.
+- **Look:** calm and close to Apple's own apps. Light mode is white cards on light grey, dark mode is dark grey cards on black, and orange marks only what you can press or what carries meaning. All text uses the iPhone's own font, so it follows Dynamic Type and Bold Text. The rules are in [docs/design.md](docs/design.md).
+- **Accessibility:** text at 7:1 contrast in both schemes, checked by tests, headings and labels for VoiceOver, and text that scales with your text size.
 
 **Platform:** iPhone only, portrait, light and dark. It installs with a free Apple ID, so it needs a reinstall about every 7 days; nothing is lost when you do.
 
@@ -160,14 +160,14 @@ Before each commit, `simple-git-hooks` and `lint-staged` lint and format the sta
 | --- | --- |
 | [src/app/](src/app/) | Thin Expo Router routes: home, `/lesson/[id]`, `/category/[id]` and `/choose-tense`. |
 | [src/features/lessons/](src/features/lessons/) | The lesson model, the catalog of 16 categories and 79 topics, every lesson's content and the lesson screen. |
-| [src/features/home/](src/features/home/) | The home screen: the start card, the intro bubble, the tense map and `Inne tematy`. |
+| [src/features/home/](src/features/home/) | The home screen: the start card, the intro, the tense map and `Inne tematy`. |
 | [src/features/grammar-map/](src/features/grammar-map/) | The category cards on home and the category page, with their icons. |
 | [src/features/tense-picker/](src/features/tense-picker/) | The two question tense picker, built from the tense grid. |
 | [src/features/progress/](src/features/progress/) | Learned marks and the last lesson, and the only code that touches storage. |
-| [src/ui/](src/ui/) | Shared parts: theme tokens, fonts, cards, tables, speech bubbles, headings and text. |
+| [src/ui/](src/ui/) | Shared parts: theme tokens, cards, tables, tips, chips, headings and text. |
 | [__tests__/](__tests__/) | Jest tests, one folder per feature, plus theme, contrast and import boundary checks. |
 | [test-fixtures/](test-fixtures/) | Test helpers: the import resolver, the lesson template checker and starter data. |
-| [assets/](assets/) | The app icon, the splash images and the bundled Patrick Hand font. |
+| [assets/](assets/) | The app icon and the splash images. |
 | [docs/](docs/) | The scope, the specs, the design system and screenshots. |
 | [.github/](.github/) | CI. |
 
@@ -183,7 +183,7 @@ Work on a `feat/<slug>` branch and merge through a pull request, with Convention
 
 ## Credits
 
-Lessons were drafted with AI and checked by hand. Headings use [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) by Patrick Wagesreiter, under the [SIL Open Font License](assets/fonts/OFL.txt). Icons are Apple's SF Symbols.
+Lessons were drafted with AI and checked by hand. Icons are Apple's SF Symbols.
 
 ## License
 
