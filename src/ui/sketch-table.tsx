@@ -68,12 +68,15 @@ export const columnMinWidths = (
       0,
       ...cells.map((row) => longestWordWidth(row[column] ?? '', typeScale.callout.fontSize)),
     );
-    return Math.max(sizes.minColumn * fontScale, word * fontScale + 2 * spacing.sm + border.thin);
+    return Math.max(
+      sizes.minColumn * fontScale,
+      word * fontScale + 2 * spacing.sm + border.hairline,
+    );
   });
 
-/** True when the columns cannot all get their minimum width inside the table's outline. */
+/** True when the columns cannot all get their minimum width inside the table. */
 export const tableNeedsScroll = (minWidths: readonly number[], width: number): boolean =>
-  minWidths.reduce((sum, w) => sum + w, 0) + 2 * border.width > width;
+  minWidths.reduce((sum, w) => sum + w, 0) > width;
 
 const plainCells = (cells: readonly ReactNode[]): readonly string[] =>
   cells.map((cell) => (typeof cell === 'string' ? cell : ''));
@@ -82,17 +85,15 @@ const themed = createThemedStyles(({ colors, border, radius, spacing }) =>
   StyleSheet.create({
     wrapper: { gap: spacing.sm },
     frame: {
-      borderColor: colors.outline,
-      borderWidth: border.width,
       borderRadius: radius.sm,
-      backgroundColor: colors.surface,
+      backgroundColor: colors.card,
       overflow: 'hidden',
     },
     row: { flexDirection: 'row' },
-    rowDivider: { borderTopWidth: border.thin, borderTopColor: colors.outline },
-    headerRow: { backgroundColor: colors.accentSoft },
+    rowDivider: { borderTopWidth: border.hairline, borderTopColor: colors.divider },
+    headerRow: { backgroundColor: colors.fill },
     cell: { padding: spacing.sm },
-    cellDivider: { borderLeftWidth: border.thin, borderLeftColor: colors.outline },
+    cellDivider: { borderLeftWidth: border.hairline, borderLeftColor: colors.divider },
   }),
 );
 

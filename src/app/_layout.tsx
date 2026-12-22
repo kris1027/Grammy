@@ -18,10 +18,10 @@ export default function RootLayout() {
           colors: {
             ...base.colors,
             primary: colors.accentText,
-            background: colors.paper,
-            card: colors.paper,
+            background: colors.page,
+            card: colors.page,
             text: colors.ink,
-            border: colors.outline,
+            border: colors.divider,
             notification: colors.accent,
           },
         }}
@@ -29,7 +29,7 @@ export default function RootLayout() {
         <Stack
           screenOptions={{
             headerShown: true,
-            headerStyle: { backgroundColor: colors.paper },
+            headerStyle: { backgroundColor: colors.page },
             headerShadowVisible: false,
             headerTintColor: colors.accentText,
             headerTitleStyle: { fontFamily: fonts.hand, color: colors.ink },

@@ -2,8 +2,10 @@ import { renderHook } from '@testing-library/react-native';
 import { useColorScheme } from 'react-native';
 
 import { contrastRatio } from '@/ui/contrast';
-import { CONTRAST_PAIRS, TEXT_COLOR_KEYS, themes, type ContrastPair } from '@/ui/theme';
+import * as theme from '@/ui/theme';
 import { schemeOf, useTheme } from '@/ui/use-theme';
+
+const { border, CONTRAST_PAIRS, MIN_CONTRAST, TEXT_COLOR_KEYS, themes } = theme;
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
   __esModule: true,
@@ -13,7 +15,6 @@ jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
 const mockColorScheme = jest.mocked(useColorScheme);
 
 const SCHEMES = ['light', 'dark'] as const;
-const minimum = (kind: ContrastPair['kind']) => (kind === 'text' ? 4.5 : 3);
 
 describe('tokens (covers: AC-1)', () => {
   test('light and dark have exactly the same colour keys', () => {
@@ -34,11 +35,31 @@ describe('tokens (covers: AC-1)', () => {
     expect(themes.dark.typeScale).toBe(themes.light.typeScale);
   });
 
-  test('pins the paper and ink colours from the spec', () => {
-    expect(themes.light.colors.paper).toBe('#FBF6EC');
-    expect(themes.dark.colors.paper).toBe('#1F1C1A');
-    expect(themes.light.colors.ink).toBe('#2B2622');
-    expect(themes.dark.colors.ink).toBe('#F3EDE4');
+  // The table in spec 0010, Colour tokens, as [key, light, dark].
+  const TOKENS = [
+    ['page', '#F2F2F7', '#000000'],
+    ['card', '#FFFFFF', '#1C1C1E'],
+    ['fill', '#F2F2F7', '#2C2C2E'],
+    ['divider', '#E3E3E8', '#38383A'],
+    ['ink', '#1C1C1E', '#F2F2F7'],
+    ['inkMuted', '#4A4A50', '#B8B8BE'],
+    ['accent', '#F5A524', '#F0A83A'],
+    ['onAccent', '#1C1C1E', '#000000'],
+    ['accentText', '#7A3000', '#FFB25C'],
+    ['accentSoft', '#FFEBD2', '#35250F'],
+    ['successSoft', '#E2F2E5', '#12301A'],
+    ['error', '#C62828', '#FF8A80'],
+    ['success', '#1E7B34', '#7BD88F'],
+  ] as const;
+
+  test('holds exactly the 13 colours of spec 0010', () => {
+    expect(themes.light.colors).toEqual(Object.fromEntries(TOKENS.map(([k, light]) => [k, light])));
+    expect(themes.dark.colors).toEqual(Object.fromEntries(TOKENS.map(([k, , dark]) => [k, dark])));
+  });
+
+  test('has no outline width and no shadow, only a hairline', () => {
+    expect(Object.keys(border)).toEqual(['hairline']);
+    expect(theme).not.toHaveProperty('shadowOffset');
   });
 });
 
@@ -64,22 +85,34 @@ describe('useTheme (covers: AC-1)', () => {
 
 describe('contrast (covers: AC-2)', () => {
   test.each(SCHEMES.flatMap((scheme) => CONTRAST_PAIRS.map((pair) => [scheme, pair] as const)))(
-    '%s: %o meets WCAG AA',
+    '%s: %o meets its minimum',
     (scheme, { fg, bg, kind }) => {
       const { colors } = themes[scheme];
-      expect(contrastRatio(colors[fg], colors[bg])).toBeGreaterThanOrEqual(minimum(kind));
+      expect(contrastRatio(colors[fg], colors[bg])).toBeGreaterThanOrEqual(MIN_CONTRAST[kind]);
     },
   );
 
-  test('every text colour key has at least one text pair', () => {
+  test('every text colour key has at least one text or status pair', () => {
     TEXT_COLOR_KEYS.forEach((key) =>
-      expect(CONTRAST_PAIRS.some((pair) => pair.fg === key && pair.kind === 'text')).toBe(true),
+      expect(CONTRAST_PAIRS.some((pair) => pair.fg === key && pair.kind !== 'graphic')).toBe(true),
     );
   });
 
-  test('a known bad pair fails (orange on paper is not text)', () => {
+  test('the minimums are 7 for text and 4.5 for status labels and graphics', () => {
+    expect(MIN_CONTRAST).toEqual({ text: 7, status: 4.5, graphic: 4.5 });
+  });
+
+  test('only the two mistake labels may use the lower status minimum', () => {
+    const status = CONTRAST_PAIRS.filter(({ kind }) => kind === 'status');
+    expect(status.map(({ fg, bg }) => `${fg} on ${bg}`)).toEqual([
+      'error on card',
+      'success on card',
+    ]);
+  });
+
+  test('a known bad pair fails (orange on the page is not text)', () => {
     const { colors } = themes.light;
-    expect(contrastRatio(colors.accent, colors.paper)).toBeLessThan(4.5);
+    expect(contrastRatio(colors.accent, colors.page)).toBeLessThan(4.5);
   });
 
   test('matches the known WCAG values', () => {

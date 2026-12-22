@@ -18,7 +18,7 @@ import {
 } from '@/ui/sketch-table';
 import { SpeechBubble } from '@/ui/speech-bubble';
 import { TextLink } from '@/ui/text-link';
-import { border, radius, sizes, spacing, themes, typeScale } from '@/ui/theme';
+import { radius, sizes, spacing, themes, typeScale } from '@/ui/theme';
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
   __esModule: true,
@@ -44,13 +44,13 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
   const { colors } = themes[mode];
   beforeEach(() => mockColorScheme.mockReturnValue(mode));
 
-  test('Screen paints the paper background', async () => {
+  test('Screen paints the page background', async () => {
     await render(
       <Screen>
         <Text>treść</Text>
       </Screen>,
     );
-    expect(screen.root).toHaveStyle({ backgroundColor: colors.paper });
+    expect(screen.root).toHaveStyle({ backgroundColor: colors.page });
   });
 
   test('Heading is a Patrick Hand heading in ink that stops growing at 1.5x (covers: AC-4)', async () => {
@@ -79,7 +79,7 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
     expect(screen.getByText('błąd')).toHaveStyle({ fontSize: 13, color: colors.error });
   });
 
-  test('SketchCard has an outline and a solid offset shadow; accent fills soft orange', async () => {
+  test('SketchCard fills with card; accent fills soft orange', async () => {
     await render(
       <>
         <SketchCard>
@@ -93,9 +93,7 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
     const plain = screen.getByText('zwykła').parent;
     const accent = screen.getByText('wyróżniona').parent;
     expect(plain).toHaveStyle({
-      backgroundColor: colors.surface,
-      borderColor: colors.outline,
-      borderWidth: 2,
+      backgroundColor: colors.card,
     });
     expect(accent).toHaveStyle({ backgroundColor: colors.accentSoft });
   });
@@ -104,7 +102,6 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
     await render(<NumberBadge value={3} />);
     expect(screen.getByTestId('number-badge')).toHaveStyle({
       backgroundColor: colors.accent,
-      borderColor: colors.outline,
       width: 32,
     });
     expect(screen.getByText('3')).toHaveStyle({ fontFamily: fonts.hand, color: colors.onAccent });
@@ -114,7 +111,6 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
     await render(<Chip>podmiot</Chip>);
     expect(screen.getByText('podmiot')).toHaveStyle({ fontSize: 16 });
     expect(screen.getByText('podmiot').parent).toHaveStyle({
-      borderColor: colors.outline,
       borderRadius: radius.lg,
     });
   });
@@ -126,7 +122,7 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
     await render(<Chip>czasownik (+ -s / -es dla he, she, it)</Chip>);
     const chip = screen.getByText('czasownik (+ -s / -es dla he, she, it)').parent;
     expect(chip).toHaveStyle({ borderRadius: radius.lg });
-    const oneLineHeight = typeScale.callout.lineHeight + 2 * spacing.xs + 2 * border.width;
+    const oneLineHeight = typeScale.callout.lineHeight + 2 * spacing.xs;
     expect(radius.lg).toBeGreaterThanOrEqual(oneLineHeight / 2);
   });
 

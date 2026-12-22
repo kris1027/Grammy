@@ -119,7 +119,7 @@ test('the paper header has an empty title and the Polish back button (covers: AC
   expect(topHeader()?.props).toMatchObject({
     title: '',
     backTitle: 'Wstecz',
-    backgroundColor: themes.light.colors.paper,
+    backgroundColor: themes.light.colors.page,
   });
 });
 

@@ -14,7 +14,7 @@ export type SpeechBubbleProps = {
   readonly children: ReactNode;
 };
 
-const themed = createThemedStyles(({ colors, border, radius, spacing, shadowOffset, sizes }) =>
+const themed = createThemedStyles(({ colors, radius, spacing, sizes }) =>
   StyleSheet.create({
     // No clipping here, so the tail below the body is never cut.
     outer: { paddingBottom: sizes.tail },
@@ -22,15 +22,10 @@ const themed = createThemedStyles(({ colors, border, radius, spacing, shadowOffs
       flexDirection: 'row',
       alignItems: 'flex-start',
       gap: spacing.md,
-      backgroundColor: colors.surface,
-      borderColor: colors.outline,
-      borderWidth: border.width,
+      backgroundColor: colors.card,
       borderRadius: radius.md,
       padding: spacing.lg,
       paddingLeft: spacing.lg + sizes.stripe,
-      boxShadow: [
-        { offsetX: shadowOffset, offsetY: shadowOffset, blurRadius: 0, color: colors.shadow },
-      ],
     },
     // Rounded to match the body's inner corner, so the body needs no overflow clipping
     // (clipping would also cut its offset shadow).
@@ -41,8 +36,8 @@ const themed = createThemedStyles(({ colors, border, radius, spacing, shadowOffs
       bottom: 0,
       width: sizes.stripe,
       backgroundColor: colors.accent,
-      borderTopLeftRadius: radius.md - border.width,
-      borderBottomLeftRadius: radius.md - border.width,
+      borderTopLeftRadius: radius.md,
+      borderBottomLeftRadius: radius.md,
     },
     content: { flex: 1, gap: spacing.sm },
     tail: {
@@ -51,10 +46,7 @@ const themed = createThemedStyles(({ colors, border, radius, spacing, shadowOffs
       bottom: sizes.tail / 2,
       width: sizes.tail,
       height: sizes.tail,
-      backgroundColor: colors.surface,
-      borderColor: colors.outline,
-      borderRightWidth: border.width,
-      borderBottomWidth: border.width,
+      backgroundColor: colors.card,
       transform: [{ rotate: '45deg' }],
     },
   }),

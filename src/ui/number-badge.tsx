@@ -7,14 +7,12 @@ export type NumberBadgeProps = {
   readonly value: number;
 };
 
-const themed = createThemedStyles(({ colors, border, typeScale }) =>
+const themed = createThemedStyles(({ colors, typeScale }) =>
   StyleSheet.create({
     circle: {
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: colors.accent,
-      borderColor: colors.outline,
-      borderWidth: border.width,
     },
     number: { ...typeScale.heading, color: colors.onAccent, textAlign: 'center' },
   }),

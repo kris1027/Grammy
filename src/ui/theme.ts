@@ -1,36 +1,41 @@
-// Design tokens (spec 0003). The only file in src/ that may hold a colour literal.
+// Design tokens (spec 0010). The only file in src/ that may hold a colour literal.
 // docs/design.md explains how to use them; keep its values in step with this file.
+
+import { StyleSheet } from 'react-native';
 
 import { fonts } from './fonts';
 
 const lightColors = {
-  paper: '#FBF6EC',
-  surface: '#FFFDF8',
-  ink: '#2B2622',
-  inkMuted: '#6B6158',
-  outline: '#2B2622',
-  shadow: '#2B2622',
+  page: '#F2F2F7',
+  card: '#FFFFFF',
+  fill: '#F2F2F7',
+  /** Decorative hairlines, so it has no contrast pair. */
+  divider: '#E3E3E8',
+  ink: '#1C1C1E',
+  inkMuted: '#4A4A50',
   accent: '#F5A524',
-  onAccent: '#2B2622',
-  accentSoft: '#FFE1A8',
-  accentText: '#A34A00',
-  error: '#B3261E',
-  success: '#27732B',
+  onAccent: '#1C1C1E',
+  accentText: '#7A3000',
+  accentSoft: '#FFEBD2',
+  successSoft: '#E2F2E5',
+  error: '#C62828',
+  success: '#1E7B34',
 } as const;
 
 const darkColors = {
-  paper: '#1F1C1A',
-  surface: '#2A2623',
-  ink: '#F3EDE4',
-  inkMuted: '#B8AEA3',
-  outline: '#D9D0C4',
-  shadow: '#0F0D0C',
+  page: '#000000',
+  card: '#1C1C1E',
+  fill: '#2C2C2E',
+  divider: '#38383A',
+  ink: '#F2F2F7',
+  inkMuted: '#B8B8BE',
   accent: '#F0A83A',
-  onAccent: '#1F1C1A',
-  accentSoft: '#4A3311',
-  accentText: '#FFB866',
+  onAccent: '#000000',
+  accentText: '#FFB25C',
+  accentSoft: '#35250F',
+  successSoft: '#12301A',
   error: '#FF8A80',
-  success: '#81C784',
+  success: '#7BD88F',
 } as const satisfies Record<keyof typeof lightColors, string>;
 
 export type ColorKey = keyof typeof lightColors;
@@ -38,8 +43,8 @@ export type ColorScheme = 'light' | 'dark';
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 export const radius = { sm: 8, md: 14, lg: 20, pill: 999 } as const;
-export const border = { width: 2, thin: 1 } as const;
-export const shadowOffset = 3;
+/** The only border anywhere, always in `divider`. */
+export const border = { hairline: StyleSheet.hairlineWidth } as const;
 
 export const sizes = {
   /** Number circle diameter. */
@@ -77,7 +82,7 @@ export const typeScale = {
   caption: { fontSize: 13, lineHeight: 18 },
 } as const;
 
-const shared = { spacing, radius, border, shadowOffset, sizes, typeScale } as const;
+const shared = { spacing, radius, border, sizes, typeScale } as const;
 
 export const themes = {
   light: { scheme: 'light', colors: lightColors, ...shared },
@@ -86,7 +91,7 @@ export const themes = {
 
 export type Theme = (typeof themes)[ColorScheme];
 
-/** Keys a part may use as a text colour. Each needs a `text` entry in CONTRAST_PAIRS. */
+/** Keys a part may use as a text colour. Each needs a `text` or `status` entry in CONTRAST_PAIRS. */
 export const TEXT_COLOR_KEYS = [
   'ink',
   'inkMuted',
@@ -96,26 +101,39 @@ export const TEXT_COLOR_KEYS = [
   'success',
 ] as const satisfies readonly ColorKey[];
 
+/** `text` is anything you read, `status` the two mistake labels, `graphic` icons and checks. */
+export type ContrastKind = 'text' | 'status' | 'graphic';
+
 export type ContrastPair = {
   readonly fg: ColorKey;
   readonly bg: ColorKey;
-  readonly kind: 'text' | 'graphic';
+  readonly kind: ContrastKind;
 };
 
-const textOn = (bg: ColorKey, fgs: readonly ColorKey[]): readonly ContrastPair[] =>
-  fgs.map((fg) => ({ fg, bg, kind: 'text' }));
+/** The lowest contrast ratio each kind may have, in both schemes. */
+export const MIN_CONTRAST = {
+  text: 7,
+  status: 4.5,
+  graphic: 4.5,
+} as const satisfies Record<ContrastKind, number>;
 
-/** Every colour combination a part can render. Jest checks each one for WCAG AA. */
+const pairs = (
+  kind: ContrastKind,
+  fg: ColorKey,
+  bgs: readonly ColorKey[],
+): readonly ContrastPair[] => bgs.map((bg) => ({ fg, bg, kind }));
+
+/** Every colour combination a part can draw. Jest checks each one against MIN_CONTRAST. */
 export const CONTRAST_PAIRS: readonly ContrastPair[] = [
-  ...textOn('paper', ['ink', 'inkMuted', 'accentText', 'error', 'success']),
-  ...textOn('surface', ['ink', 'inkMuted', 'accentText', 'error', 'success']),
-  ...textOn('accentSoft', ['ink', 'inkMuted', 'accentText', 'success']),
-  ...textOn('accent', ['onAccent']),
-  { fg: 'outline', bg: 'paper', kind: 'graphic' },
-  { fg: 'outline', bg: 'surface', kind: 'graphic' },
-  { fg: 'error', bg: 'surface', kind: 'graphic' },
-  { fg: 'success', bg: 'surface', kind: 'graphic' },
-  // Learned marks (spec 0006): the check on a learned `Kontynuuj` card, and the empty circle.
-  { fg: 'success', bg: 'accentSoft', kind: 'graphic' },
-  { fg: 'inkMuted', bg: 'surface', kind: 'graphic' },
+  ...pairs('text', 'ink', ['page', 'card', 'fill', 'accentSoft', 'successSoft']),
+  ...pairs('text', 'inkMuted', ['page', 'card', 'fill', 'accentSoft', 'successSoft']),
+  ...pairs('text', 'accentText', ['page', 'card', 'fill', 'accentSoft']),
+  ...pairs('text', 'onAccent', ['accent']),
+  ...pairs('status', 'error', ['card']),
+  ...pairs('status', 'success', ['card']),
+  ...pairs('graphic', 'success', ['card', 'accentSoft', 'successSoft']),
+  ...pairs('graphic', 'error', ['card']),
+  ...pairs('graphic', 'accentText', ['accentSoft', 'page']),
+  ...pairs('graphic', 'onAccent', ['accent']),
+  ...pairs('graphic', 'inkMuted', ['card', 'accentSoft', 'fill']),
 ];

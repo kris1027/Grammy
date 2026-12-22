@@ -9,13 +9,11 @@ export type ChipProps = {
   readonly children: ReactNode;
 };
 
-const themed = createThemedStyles(({ colors, border, radius, spacing }) =>
+const themed = createThemedStyles(({ colors, radius, spacing }) =>
   StyleSheet.create({
     chip: {
       flexShrink: 1,
-      backgroundColor: colors.surface,
-      borderColor: colors.outline,
-      borderWidth: border.width,
+      backgroundColor: colors.card,
       // Not radius.pill: a chip that wraps at large text sizes would become an oval and its
       // text would cross the outline. radius.lg is still a full pill for a one line chip.
       borderRadius: radius.lg,

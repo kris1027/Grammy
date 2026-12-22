@@ -272,7 +272,7 @@ test.each(['light', 'dark'] as const)('uses the %s theme colours (covers: AC-10)
   jest.mocked(useColorScheme).mockReturnValue(mode);
   await render(<HomeScreen />);
 
-  expect(screen.root).toHaveStyle({ backgroundColor: themes[mode].colors.paper });
+  expect(screen.root).toHaveStyle({ backgroundColor: themes[mode].colors.page });
   expect(screen.getByRole('heading', { name: 'Mapa czasów' })).toHaveStyle({
     color: themes[mode].colors.ink,
   });

@@ -3,14 +3,12 @@ import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { sizes } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
-const themed = createThemedStyles(({ colors, border, typeScale }) =>
+const themed = createThemedStyles(({ colors, typeScale }) =>
   StyleSheet.create({
     // As tall as one body line, so the dot sits beside the first line of text.
     line: { height: typeScale.body.lineHeight, justifyContent: 'center' },
     dot: {
       backgroundColor: colors.accent,
-      borderColor: colors.outline,
-      borderWidth: border.thin,
     },
   }),
 );

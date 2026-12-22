@@ -76,7 +76,7 @@ test('a lesson opened from home sits under a themed header (covers: AC-8)', asyn
   expect(header?.props).toMatchObject({
     title: '',
     backTitle: 'Wstecz',
-    backgroundColor: themes.light.colors.paper,
+    backgroundColor: themes.light.colors.page,
     color: themes.light.colors.accentText,
     titleColor: themes.light.colors.ink,
     titleFontFamily: 'PatrickHand-Regular',

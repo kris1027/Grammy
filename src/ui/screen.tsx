@@ -32,13 +32,13 @@ export type ScreenProps = {
 
 const themed = createThemedStyles(({ colors, spacing }) =>
   StyleSheet.create({
-    root: { flex: 1, backgroundColor: colors.paper },
+    root: { flex: 1, backgroundColor: colors.page },
     content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.xl },
     fill: { flex: 1 },
   }),
 );
 
-/** The page every screen sits on: paper background, side padding, safe areas. */
+/** The page every screen sits on: page background, side padding, safe areas. */
 export function Screen({
   children,
   scroll = true,

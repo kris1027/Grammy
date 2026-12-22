@@ -11,25 +11,20 @@ export type SketchCardProps = {
   readonly children: ReactNode;
 };
 
-const themed = createThemedStyles(({ colors, border, radius, spacing, shadowOffset }) =>
+const themed = createThemedStyles(({ colors, radius, spacing }) =>
   StyleSheet.create({
     card: {
-      backgroundColor: colors.surface,
-      borderColor: colors.outline,
-      borderWidth: border.width,
+      backgroundColor: colors.card,
       borderRadius: radius.md,
       padding: spacing.lg,
       gap: spacing.md,
-      boxShadow: [
-        { offsetX: shadowOffset, offsetY: shadowOffset, blurRadius: 0, color: colors.shadow },
-      ],
     },
     accent: { backgroundColor: colors.accentSoft },
     fill: { flexGrow: 1 },
   }),
 );
 
-/** A drawn card: dark outline, rounded corners, solid offset shadow. */
+/** A rounded card with no outline and no shadow. */
 export function SketchCard({ variant = 'plain', fill = false, children }: SketchCardProps) {
   const styles = useThemedStyles(themed);
 
