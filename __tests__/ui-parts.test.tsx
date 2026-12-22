@@ -2,22 +2,23 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { Text, useColorScheme, useWindowDimensions } from 'react-native';
 
 import { AppText } from '@/ui/app-text';
+import { Card } from '@/ui/card';
 import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
 import { Icon } from '@/ui/icon';
-import { NumberBadge } from '@/ui/number-badge';
+import { IconTile } from '@/ui/icon-tile';
 import { Screen } from '@/ui/screen';
-import { SketchCard } from '@/ui/sketch-card';
+import { SectionNumber } from '@/ui/section-number';
 import {
   columnMinWidths,
   longestWordWidth,
   SCROLL_HINT,
-  SketchTable,
+  Table,
   tableNeedsScroll,
-} from '@/ui/sketch-table';
-import { SpeechBubble } from '@/ui/speech-bubble';
+} from '@/ui/table';
+import { TipCard } from '@/ui/tip-card';
 import { TextLink } from '@/ui/text-link';
-import { radius, sizes, spacing, themes, typeScale } from '@/ui/theme';
+import { border, sizes, spacing, themes, typeScale } from '@/ui/theme';
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
   __esModule: true,
@@ -77,51 +78,104 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
     expect(screen.getByText('błąd')).toHaveStyle({ fontSize: 13, color: colors.error });
   });
 
-  test('SketchCard fills with card; accent fills soft orange', async () => {
+  test('AppText sizes and colours follow the text style map (covers: AC-5, AC-23)', async () => {
     await render(
       <>
-        <SketchCard>
-          <Text>zwykła</Text>
-        </SketchCard>
-        <SketchCard variant="accent">
-          <Text>wyróżniona</Text>
-        </SketchCard>
+        <AppText variant="headline">tytuł</AppText>
+        <AppText variant="subhead">podtytuł</AppText>
+        <AppText variant="callout">komórka</AppText>
+        <AppText variant="example">She works.</AppText>
       </>,
     );
-    const plain = screen.getByText('zwykła').parent;
-    const accent = screen.getByText('wyróżniona').parent;
-    expect(plain).toHaveStyle({
+    expect(screen.getByText('tytuł')).toHaveStyle({ fontSize: 17, fontWeight: '600' });
+    expect(screen.getByText('tytuł').props.maxFontSizeMultiplier).toBe(1.5);
+    expect(screen.getByText('podtytuł')).toHaveStyle({ fontSize: 15, color: colors.inkMuted });
+    expect(screen.getByText('podtytuł').props.maxFontSizeMultiplier).toBeUndefined();
+    expect(screen.getByText('komórka')).toHaveStyle({ fontSize: 16, color: colors.ink });
+    expect(screen.getByText('She works.')).toHaveStyle({ fontSize: 17, fontWeight: '500' });
+  });
+
+  test('Card fills with card, accent with soft orange, and flush drops the padding', async () => {
+    await render(
+      <>
+        <Card>
+          <Text>zwykła</Text>
+        </Card>
+        <Card variant="accent">
+          <Text>wyróżniona</Text>
+        </Card>
+        <Card flush>
+          <Text>wiersze</Text>
+        </Card>
+      </>,
+    );
+    expect(screen.getByText('zwykła').parent).toHaveStyle({
       backgroundColor: colors.card,
+      borderRadius: 14,
+      padding: 16,
+      gap: 12,
     });
-    expect(accent).toHaveStyle({ backgroundColor: colors.accentSoft });
+    expect(screen.getByText('wyróżniona').parent).toHaveStyle({
+      backgroundColor: colors.accentSoft,
+    });
+    expect(screen.getByText('wiersze').parent).toHaveStyle({ padding: 0 });
   });
 
-  test('NumberBadge is an orange circle with a dark number', async () => {
-    await render(<NumberBadge value={3} />);
-    expect(screen.getByTestId('number-badge')).toHaveStyle({
-      backgroundColor: colors.accent,
-      width: 32,
-    });
-    expect(screen.getByText('3')).toHaveStyle({ color: colors.onAccent });
+  test('SectionNumber is plain orange text that stops growing with the titles (covers: AC-7)', async () => {
+    await render(<SectionNumber value={3} />);
+    const number = screen.getByText('3');
+    expect(number).toHaveStyle({ color: colors.accentText, fontWeight: '600' });
+    expect(number).not.toHaveStyle({ backgroundColor: colors.accent });
+    expect(number.props.maxFontSizeMultiplier).toBe(1.5);
   });
 
-  test('Chip is an outlined pill', async () => {
-    await render(<Chip>podmiot</Chip>);
+  test('Chip always differs from the surface behind it', async () => {
+    await render(
+      <>
+        <Chip surface="page" size="callout">
+          podmiot
+        </Chip>
+        <Chip surface="card" size="caption">
+          A1
+        </Chip>
+      </>,
+    );
     expect(screen.getByText('podmiot')).toHaveStyle({ fontSize: 16 });
-    expect(screen.getByText('podmiot').parent).toHaveStyle({
-      borderRadius: radius.lg,
-    });
+    expect(screen.getByText('podmiot').parent).toHaveStyle({ backgroundColor: colors.card });
+    expect(screen.getByText('A1')).toHaveStyle({ fontSize: 13 });
+    expect(screen.getByText('A1').parent).toHaveStyle({ backgroundColor: colors.fill });
   });
 
-  test('Chip corners stay small enough for wrapped text (regression, AC-4)', async () => {
-    // A 999 radius turns a chip that wraps at large text sizes into an oval, and its
-    // text then crosses the outline. radius.lg still reads as a pill on one line
-    // (a one line chip is 34 points tall) and keeps wrapped text inside the edge.
-    await render(<Chip>czasownik (+ -s / -es dla he, she, it)</Chip>);
-    const chip = screen.getByText('czasownik (+ -s / -es dla he, she, it)').parent;
-    expect(chip).toHaveStyle({ borderRadius: radius.lg });
-    const oneLineHeight = typeScale.callout.lineHeight + 2 * spacing.xs;
-    expect(radius.lg).toBeGreaterThanOrEqual(oneLineHeight / 2);
+  test('IconTile is orange, or grey when muted', async () => {
+    await render(
+      <>
+        <IconTile name="key" />
+        <IconTile name="cube" variant="muted" />
+      </>,
+    );
+    const [accent, muted] = screen.getAllByTestId('icon-tile');
+    expect(accent).toHaveStyle({ backgroundColor: colors.accent, borderRadius: 8, width: 28 });
+    expect(muted).toHaveStyle({ backgroundColor: colors.fill });
+    // Decorative, so both symbols are hidden from screen readers.
+    expect(screen.queryAllByTestId('icon')).toHaveLength(0);
+    expect(
+      screen
+        .getAllByTestId('icon', { includeHiddenElements: true })
+        .map(({ props }) => props.tintColor),
+    ).toEqual([colors.onAccent, colors.inkMuted]);
+  });
+
+  test('TipCard is soft orange with an orange bulb', async () => {
+    await render(
+      <TipCard>
+        <Text>rada</Text>
+      </TipCard>,
+    );
+    expect(screen.getByTestId('tip-card')).toHaveStyle({ backgroundColor: colors.accentSoft });
+    expect(screen.getByRole('image', { name: 'Wskazówka' })).toHaveProp(
+      'tintColor',
+      colors.accentText,
+    );
   });
 
   test('Icon takes its tint from the theme', async () => {
@@ -155,31 +209,48 @@ describe('Icon accessibility (covers: AC-5)', () => {
   });
 });
 
-describe('SpeechBubble (covers: AC-5)', () => {
-  test('shows its leading icon and content', async () => {
-    await render(
-      <SpeechBubble icon="lightbulb.fill">
-        <Text>rada</Text>
-      </SpeechBubble>,
-    );
-    expect(screen.getByText('rada')).toBeOnTheScreen();
-    expect(screen.getByTestId('icon', { includeHiddenElements: true })).toHaveProp(
-      'name',
-      'lightbulb.fill',
-    );
+test('an eyebrow heading draws capitals but keeps its own words for VoiceOver (covers: AC-15)', async () => {
+  await render(
+    <Heading level={2} look="eyebrow">
+      Zacznij tutaj
+    </Heading>,
+  );
+  const heading = screen.getByRole('heading', { name: 'Zacznij tutaj' });
+  expect(heading).toHaveStyle({
+    fontSize: 13,
+    fontWeight: '600',
+    textTransform: 'uppercase',
+    color: themes.light.colors.accentText,
   });
+  expect(heading.props.accessibilityLabel).toBe('Zacznij tutaj');
+  expect(heading.props.maxFontSizeMultiplier).toBeUndefined();
+});
 
-  test('becomes one screen reader element when given accessibility text', async () => {
-    await render(
-      <SpeechBubble accessibilityText="Wskazówka: rada">
-        <Text>rada</Text>
-      </SpeechBubble>,
-    );
-    expect(screen.getByLabelText('Wskazówka: rada')).toBeOnTheScreen();
+describe('large text (covers: AC-4)', () => {
+  test.each([1, 2, 3])(
+    'a chip at font scale %s keeps one line corners when it wraps',
+    async (scale) => {
+      // Regression: a bare 999 radius turns a wrapped chip into an oval that cuts its text.
+      setFontScale(scale);
+      await render(
+        <Chip surface="page" size="callout">
+          czasownik
+        </Chip>,
+      );
+      expect(screen.getByText('czasownik').parent).toHaveStyle({
+        borderRadius: (typeScale.callout.lineHeight * scale + 2 * spacing.xs) / 2,
+      });
+    },
+  );
+
+  test('an icon tile stops growing at 2x', async () => {
+    setFontScale(3);
+    await render(<IconTile name="key" />);
+    expect(screen.getByTestId('icon-tile')).toHaveStyle({ width: 2 * sizes.iconTile });
   });
 });
 
-describe('SketchTable (covers: AC-4, AC-5)', () => {
+describe('Table (covers: AC-4, AC-5)', () => {
   const header = ['Osoba', 'Twierdzenie', 'Przeczenie', 'Pytanie'];
   const rows = [
     ['I / you / we / they', 'I work', "I don't work", 'Do I work?'],
@@ -194,7 +265,7 @@ describe('SketchTable (covers: AC-4, AC-5)', () => {
     );
 
   test('fits its columns at the default text size', async () => {
-    await render(<SketchTable caption={<Text>Czasownik</Text>} header={header} rows={rows} />);
+    await render(<Table caption={<Text>Czasownik</Text>} header={header} rows={rows} />);
     await layout(390);
     expect(screen.queryByText(SCROLL_HINT)).toBeNull();
     expect(screen.queryByTestId('table-scroll')).toBeNull();
@@ -202,7 +273,7 @@ describe('SketchTable (covers: AC-4, AC-5)', () => {
 
   test('scrolls sideways with a hint at a huge text size on a narrow screen', async () => {
     setFontScale(3);
-    await render(<SketchTable caption={<Text>Czasownik</Text>} header={header} rows={rows} />);
+    await render(<Table caption={<Text>Czasownik</Text>} header={header} rows={rows} />);
     expect(screen.queryByText(SCROLL_HINT)).toBeNull();
 
     await layout(320);
@@ -211,8 +282,23 @@ describe('SketchTable (covers: AC-4, AC-5)', () => {
     expect(screen.getByTestId('table-scroll')).toBeOnTheScreen();
   });
 
+  test('has rounded corners, a fill header, hairline rows and its caption below (covers: AC-11)', async () => {
+    await render(<Table caption="Czasownik" header={['a', 'b']} rows={[['x', 'y']]} />);
+    const { colors } = themes.light;
+    const headerRow = screen.getByText('a').parent?.parent;
+    const row = screen.getByText('x').parent?.parent;
+    expect(headerRow).toHaveStyle({ backgroundColor: colors.fill });
+    expect(row).toHaveStyle({ borderTopWidth: border.hairline, borderTopColor: colors.divider });
+    expect(row?.parent?.parent).toHaveStyle({ backgroundColor: colors.card, borderRadius: 14 });
+
+    const all = screen.container.queryAll(() => true);
+    expect(all.indexOf(screen.getByText('Czasownik'))).toBeGreaterThan(
+      all.indexOf(screen.getByText('y')),
+    );
+  });
+
   test('pads a short row with empty cells', async () => {
-    await render(<SketchTable header={['a', 'b', 'c']} rows={[['x']]} />);
+    await render(<Table header={['a', 'b', 'c']} rows={[['x']]} />);
     expect(screen.getByText('x')).toBeOnTheScreen();
   });
 

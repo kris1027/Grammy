@@ -15,7 +15,7 @@ export type NotFoundPageProps = {
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    page: { gap: spacing.xl, paddingTop: spacing.lg },
+    page: { gap: spacing.lg, paddingTop: spacing.lg },
   }),
 );
 

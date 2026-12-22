@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 
 import HomeScreen from '@/app/index';
 import { NEXT_HEADING } from '@/features/home/home-copy';
@@ -38,8 +39,21 @@ test('`Inne tematy` shows one card per category except the tenses, and no topic 
 
   const cards = linkLabels().slice(-expected.length);
   cards.forEach((label, i) => expect(label.startsWith(`${expected[i]?.title}, `)).toBe(true));
-  // The start card, the guide card and the 12 tiles.
-  expect(linkLabels()).toHaveLength(14 + expected.length);
+  // The start card, the intro link, the guide card and the 12 tiles.
+  expect(linkLabels()).toHaveLength(15 + expected.length);
+});
+
+test('the intro link opens the guide lesson (spec 0010, covers: AC-15)', async () => {
+  const push = jest.spyOn(router, 'push').mockImplementation(() => {});
+  await render(<HomeScreen />);
+
+  await fireEvent.press(screen.getByRole('link', { name: 'Jak to działa?' }));
+
+  expect(push).toHaveBeenCalledWith({
+    pathname: '/lesson/[id]',
+    params: { id: 'choosing-a-tense' },
+  });
+  push.mockRestore();
 });
 
 test('a category with no written lesson is grey and says so (covers: spec 0009 AC-5)', async () => {

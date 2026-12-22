@@ -40,28 +40,24 @@ export type ColorKey = keyof typeof lightColors;
 export type ColorScheme = 'light' | 'dark';
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
-export const radius = { sm: 8, md: 14, lg: 20, pill: 999 } as const;
+export const radius = { sm: 8, md: 14, pill: 999 } as const;
 /** The only border anywhere, always in `divider`. */
 export const border = { hairline: StyleSheet.hairlineWidth } as const;
 
 export const sizes = {
-  /** Number circle diameter. */
-  badge: 32,
-  /** List and example bullet. */
-  dot: 8,
-  /** Speech bubble accent stripe width. */
-  stripe: 4,
-  /** Speech bubble tail square side. */
-  tail: 14,
-  /** Tail distance from the bubble's left edge. */
-  tailInset: 20,
+  /** List bullet. */
+  dot: 6,
+  /** Rounded square behind a card's icon. */
+  iconTile: 28,
+  /** Learned check, and the symbol inside an icon tile. */
+  check: 18,
   /** Table column floor, before font scale. Columns are otherwise as wide as their longest word. */
   minColumn: 64,
   /** Default icon size. */
   icon: 20,
   /** Titles, card titles and section numbers stop growing here. */
   maxTitleScale: 1.5,
-  /** Icons, badges and dots stop growing here. */
+  /** Icons, tiles, checks and dots stop growing here. */
   maxGraphicScale: 2,
   /** Minimum height of anything you can press (Apple's 44 point touch target). */
   minTouch: 44,

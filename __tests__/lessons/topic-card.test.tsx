@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { useColorScheme } from 'react-native';
 
 import { getTopic, TopicCard, type TopicId } from '@/features/lessons';
-import { themes } from '@/ui/theme';
+import { sizes, themes } from '@/ui/theme';
 
 // All 12 tenses are written now; this file tests unwritten tenses, so it keeps the
 // starter lesson set (feature 7).
@@ -21,14 +21,14 @@ beforeEach(() => {
   jest.mocked(useColorScheme).mockReturnValue('light');
 });
 
-test('a written topic: title, subtitle, accent chevron and one link (spec 0004, covers: AC-1, AC-2)', async () => {
+test('a written topic: title, subtitle, grey chevron and one link (spec 0004, covers: AC-1, AC-2)', async () => {
   const onPress = jest.fn();
   await render(<TopicCard topicId="present-simple" variant="plain" onPress={onPress} />);
 
   const card = screen.getByRole('link', { name: 'Present Simple, czas teraźniejszy prosty' });
   expect(screen.queryByText('Lekcja jeszcze niegotowa')).toBeNull();
   const icon = screen.getByTestId('icon', { includeHiddenElements: true });
-  expect(icon.props).toMatchObject({ name: 'chevron.right', tintColor: colors.accentText });
+  expect(icon.props).toMatchObject({ name: 'chevron.right', tintColor: colors.inkMuted });
 
   await fireEvent.press(card);
   expect(onPress).toHaveBeenCalledTimes(1);
@@ -78,19 +78,55 @@ test('the tile layout has no chevron and fills its cell (spec 0005, covers: AC-5
   expect(screen.queryByTestId('icon', { includeHiddenElements: true })).toBeNull();
 });
 
+describe('eyebrow (spec 0010, covers: AC-15)', () => {
+  const show = (onPress = jest.fn()) =>
+    render(
+      <TopicCard
+        topicId="past-simple"
+        variant="accent"
+        eyebrow="Kontynuuj"
+        accessibilityLabel="Kontynuuj lekcję: Past Simple"
+        learned
+        onPress={onPress}
+      />,
+    );
+
+  test('is a heading of its own beside the link, on one soft orange card', async () => {
+    await show();
+
+    const heading = screen.getByRole('heading', { name: 'Kontynuuj' });
+    const link = screen.getByRole('link', { name: 'Kontynuuj lekcję: Past Simple, nauczone' });
+    expect(link).not.toContainElement(heading);
+    expect(heading.parent).toHaveStyle({ backgroundColor: colors.accentSoft });
+    expect(heading.parent).toContainElement(link);
+    expect(screen.getByTestId('learned-mark')).toBeOnTheScreen();
+  });
+
+  test('a tap on the title or the eyebrow, and a VoiceOver tap, open the topic', async () => {
+    const onPress = jest.fn();
+    await show(onPress);
+
+    await fireEvent.press(screen.getByText('Past Simple'));
+    await fireEvent.press(screen.getByText('Kontynuuj'));
+    await fireEvent(screen.getByRole('link'), 'accessibilityTap');
+    expect(onPress).toHaveBeenCalledTimes(3);
+  });
+});
+
 describe('learned mark (spec 0006)', () => {
-  test('adds the success check, the caption and ", nauczone" to the built label (covers: AC-2)', async () => {
+  test('adds the small green check, no caption, and ", nauczone" to the built label (covers: AC-2)', async () => {
     await render(<TopicCard topicId="past-simple" variant="plain" learned onPress={jest.fn()} />);
 
     expect(
       screen.getByRole('link', { name: 'Past Simple, czas przeszły prosty, nauczone' }),
     ).toBeOnTheScreen();
-    expect(screen.getByText('Nauczone')).toHaveStyle({ color: colors.success });
+    expect(screen.queryByText('Nauczone')).toBeNull();
     const check = screen
       .getAllByTestId('icon', { includeHiddenElements: true })
       .find((node) => node.props.name === 'checkmark.circle.fill');
-    expect(check?.props.tintColor).toBe(colors.success);
-    // The check is decorative: the words carry the meaning (AC-10).
+    // Jest's default font scale is 2.
+    expect(check?.props).toMatchObject({ tintColor: colors.success, size: 2 * sizes.check });
+    // The check is decorative: the label carries the meaning (AC-10).
     expect(screen.queryAllByTestId('icon')).toHaveLength(0);
   });
 
@@ -125,14 +161,16 @@ describe('learned mark (spec 0006)', () => {
     },
   );
 
-  test('a learned tile keeps the mark at the bottom, with no line limit (covers: AC-2, AC-10)', async () => {
+  test('a learned tile keeps the check in the title row, at its top right (spec 0010, covers: AC-15)', async () => {
     await render(
       <TopicCard topicId="past-simple" variant="plain" layout="tile" learned onPress={jest.fn()} />,
     );
 
     const mark = screen.getByTestId('learned-mark');
-    expect(screen.getByText('Nauczone').props.numberOfLines).toBeUndefined();
-    expect(mark).toHaveStyle({ flexDirection: 'row' });
+    const row = mark.parent;
+    expect(row).toHaveStyle({ flexDirection: 'row', alignItems: 'flex-start' });
+    expect(row?.children.at(-1)).toBe(mark);
+    expect(row).toContainElement(screen.getByText('Past Simple'));
   });
 });
 

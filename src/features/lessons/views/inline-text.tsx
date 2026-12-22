@@ -20,8 +20,9 @@ export type InlineTextProps = {
 
 const themed = createThemedStyles(({ colors, typeScale }) =>
   StyleSheet.create({
-    bold: { fontWeight: typeScale.strong.fontWeight },
-    highlight: { backgroundColor: colors.accentSoft },
+    // Ink even in muted text, so a bold word stands out there too.
+    bold: { color: colors.ink, fontWeight: typeScale.strong.fontWeight },
+    highlight: { color: colors.accentText, fontWeight: typeScale.strong.fontWeight },
     link: { color: colors.accentText, textDecorationLine: 'underline' },
     unwritten: { color: colors.inkMuted },
   }),

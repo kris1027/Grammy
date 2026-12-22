@@ -27,3 +27,15 @@ test('font sizes and weights come only from the type scale (covers: AC-23)', () 
     matchesIn(['src'], /font(?:Size|Weight): (?!typeScale\.|number\b).*/g, ['src/ui/theme.ts']),
   ).toEqual([]);
 });
+
+test('the sketch part names are gone from the code and the tests (covers: AC-5)', () => {
+  // Built from pieces, so this file does not find itself.
+  const names = [
+    ['Sketch', 'Card'],
+    ['Sketch', 'Table'],
+    ['Speech', 'Bubble'],
+    ['Number', 'Badge'],
+  ].map((pieces) => pieces.join(''));
+
+  expect(matchesIn(['src', '__tests__'], new RegExp(names.join('|'), 'g'))).toEqual([]);
+});

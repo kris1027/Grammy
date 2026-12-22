@@ -3,11 +3,13 @@ import { StyleSheet, View } from 'react-native';
 
 import { createThemedStyles, useThemedStyles } from './themed-styles';
 
-export type SketchCardProps = {
-  /** `accent` fills with the soft marker colour; it only holds ink, muted or accentText text. */
+export type CardProps = {
+  /** `accent` fills with soft orange, only for the places docs/design.md lists. */
   readonly variant?: 'plain' | 'accent';
   /** Default false. Grows the card to fill its parent, so cards in a row match heights. */
   readonly fill?: boolean;
+  /** Default false. No padding or gap, for rows whose dividers reach the card's edges. */
+  readonly flush?: boolean;
   readonly children: ReactNode;
 };
 
@@ -21,15 +23,23 @@ const themed = createThemedStyles(({ colors, radius, spacing }) =>
     },
     accent: { backgroundColor: colors.accentSoft },
     fill: { flexGrow: 1 },
+    flush: { padding: 0, gap: 0 },
   }),
 );
 
-/** A rounded card with no outline and no shadow. */
-export function SketchCard({ variant = 'plain', fill = false, children }: SketchCardProps) {
+/** A rounded card. The fill alone sets it apart from the page: no outline, no shadow. */
+export function Card({ variant = 'plain', fill = false, flush = false, children }: CardProps) {
   const styles = useThemedStyles(themed);
 
   return (
-    <View style={[styles.card, variant === 'accent' && styles.accent, fill && styles.fill]}>
+    <View
+      style={[
+        styles.card,
+        variant === 'accent' && styles.accent,
+        fill && styles.fill,
+        flush && styles.flush,
+      ]}
+    >
       {children}
     </View>
   );

@@ -44,9 +44,8 @@ const PAGE_PADDING_TOP = spacing.lg;
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    page: { gap: spacing.xl, paddingTop: PAGE_PADDING_TOP },
+    page: { gap: spacing.xxl, paddingTop: PAGE_PADDING_TOP },
     block: { gap: spacing.md },
-    intro: { gap: spacing.xs },
   }),
 );
 
@@ -101,7 +100,7 @@ export function TensePickerScreen() {
   return (
     <Screen edges={UNDER_HEADER_EDGES} scrollRef={scrollRef}>
       <View style={styles.page}>
-        <View style={styles.intro}>
+        <View>
           <AppText>{PICKER_INTRO}</AppText>
           {hasGuide && (
             <TextLink
@@ -124,7 +123,7 @@ export function TensePickerScreen() {
                 onPress={() => setAnswers((prev) => ({ ...prev, time }))}
               >
                 <AppText variant="headline">{TENSE_TIME_LABELS[time]}</AppText>
-                <AppText variant="muted">{TIME_HINTS[time]}</AppText>
+                <AppText variant="subhead">{TIME_HINTS[time]}</AppText>
               </ChoiceCard>
             ))}
           </ChoiceGroup>
@@ -145,10 +144,10 @@ export function TensePickerScreen() {
                   <AppText variant="headline">{choice.name}</AppText>
                   <AppText variant="caption">{choice.aspectName}</AppText>
                   <AppText>{choice.line}</AppText>
-                  <AppText variant="strong" accessibilityLanguage="en-US">
+                  <AppText variant="example" accessibilityLanguage="en-US">
                     {choice.example.en}
                   </AppText>
-                  <AppText variant="muted">{choice.example.pl}</AppText>
+                  <AppText variant="subhead">{choice.example.pl}</AppText>
                 </ChoiceCard>
               );
             })}

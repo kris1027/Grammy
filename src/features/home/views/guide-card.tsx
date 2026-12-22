@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { AppText } from '@/ui/app-text';
-import { Icon } from '@/ui/icon';
-import { SketchCard } from '@/ui/sketch-card';
+import { Card } from '@/ui/card';
+import { IconTile } from '@/ui/icon-tile';
+import { sizes } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import { GUIDE_CARD_LABEL, GUIDE_CARD_LINE, GUIDE_CARD_TITLE } from '../home-copy';
@@ -15,7 +16,9 @@ const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
     pressed: { opacity: 0.6 },
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    stacked: { gap: spacing.md, alignItems: 'flex-start' },
     text: { flex: 1, gap: spacing.xs },
+    stackedText: { gap: spacing.xs },
   }),
 );
 
@@ -25,6 +28,8 @@ const themed = createThemedStyles(({ spacing }) =>
  */
 export function GuideCard({ onPress }: GuideCardProps) {
   const styles = useThemedStyles(themed);
+  const { fontScale } = useWindowDimensions();
+  const stacked = fontScale >= sizes.rowStackFontScale;
 
   return (
     <Pressable
@@ -33,15 +38,15 @@ export function GuideCard({ onPress }: GuideCardProps) {
       onPress={onPress}
       style={({ pressed }) => pressed && styles.pressed}
     >
-      <SketchCard>
-        <View style={styles.row}>
-          <Icon name="signpost.right" color="accentText" />
-          <View style={styles.text}>
+      <Card>
+        <View style={stacked ? styles.stacked : styles.row}>
+          <IconTile name="signpost.right" />
+          <View style={stacked ? styles.stackedText : styles.text}>
             <AppText variant="headline">{GUIDE_CARD_TITLE}</AppText>
-            <AppText variant="muted">{GUIDE_CARD_LINE}</AppText>
+            <AppText variant="subhead">{GUIDE_CARD_LINE}</AppText>
           </View>
         </View>
-      </SketchCard>
+      </Card>
     </Pressable>
   );
 }

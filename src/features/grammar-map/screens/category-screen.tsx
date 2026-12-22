@@ -14,7 +14,7 @@ import { categoryCounts } from '../model/category-counts';
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    page: { gap: spacing.xl, paddingTop: spacing.lg },
+    page: { gap: spacing.lg, paddingTop: spacing.lg },
     top: { gap: spacing.sm },
     cards: { gap: spacing.md },
   }),
@@ -40,7 +40,9 @@ export function CategoryScreen() {
         <View style={styles.top}>
           <Heading level={1}>{category.title}</Heading>
           <AppText>{category.summary}</AppText>
-          <AppText variant="muted">{categoryCountLine(categoryCounts(topics, isLearned))}</AppText>
+          <AppText variant="caption">
+            {categoryCountLine(categoryCounts(topics, isLearned))}
+          </AppText>
         </View>
         <View style={styles.cards}>
           {topics.map((topic) => (

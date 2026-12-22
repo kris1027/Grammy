@@ -97,7 +97,7 @@ test('shows the whole lesson in order, with numbered sections (covers: AC-2, AC-
 
   const headings = screen.getAllByRole('heading').map((node) => node.props.accessibilityLabel);
   expect(headings.filter((label) => /^\d+\. /.test(label ?? ''))).toEqual(SECTION_LABELS);
-  expect(screen.getAllByTestId('number-badge', { includeHiddenElements: true })).toHaveLength(8);
+  expect(screen.getAllByTestId('section-number', { includeHiddenElements: true })).toHaveLength(8);
 
   expect(screen.getByRole('heading', { name: SEE_ALSO })).toBeOnTheScreen();
   expect(
@@ -112,7 +112,7 @@ test('shows the whole lesson in order, with numbered sections (covers: AC-2, AC-
   ).toBeOnTheScreen();
 });
 
-test('the paper header has an empty title and the Polish back button (covers: AC-2, AC-3)', async () => {
+test('the header has an empty title and the Polish back button (covers: AC-2, AC-3)', async () => {
   await open('/');
   await fireEvent.press(screen.getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
 
@@ -202,7 +202,9 @@ test('a not written topic has no chip, sections or Zobacz też (covers: AC-5)', 
   });
   expect(screen.queryByText(DRAFT_CHIP)).toBeNull();
   expect(screen.queryByRole('heading', { name: SEE_ALSO })).toBeNull();
-  expect(screen.queryAllByTestId('number-badge', { includeHiddenElements: true })).toHaveLength(0);
+  expect(screen.queryAllByTestId('section-number', { includeHiddenElements: true })).toHaveLength(
+    0,
+  );
 });
 
 test('an unknown id shows the not found page and a way home (covers: AC-6)', async () => {
@@ -282,7 +284,7 @@ test.each([
 
   expect(screen.getByRole('heading', { name: title })).toBeOnTheScreen();
   expect(screen.queryByText(DRAFT_CHIP)).not.toBeOnTheScreen();
-  expect(screen.getAllByTestId('number-badge', { includeHiddenElements: true })).toHaveLength(8);
+  expect(screen.getAllByTestId('section-number', { includeHiddenElements: true })).toHaveLength(8);
   expect(screen.getByRole('heading', { name: SEE_ALSO })).toBeOnTheScreen();
 });
 

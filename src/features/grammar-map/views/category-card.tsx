@@ -1,11 +1,13 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Category, TopicId, TopicStatus } from '@/features/lessons';
 import { AppText } from '@/ui/app-text';
+import { Card } from '@/ui/card';
 import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
 import { Icon } from '@/ui/icon';
-import { SketchCard } from '@/ui/sketch-card';
+import { IconTile } from '@/ui/icon-tile';
+import { sizes } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import { categoryCountLine } from '../category-count-line';
@@ -27,16 +29,42 @@ const themed = createThemedStyles(({ spacing }) =>
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     range: { alignSelf: 'flex-start' },
     text: { flex: 1, gap: spacing.xs },
+    stacked: { gap: spacing.md },
+    stackedTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    stackedText: { gap: spacing.xs },
   }),
 );
 
-/** A pressable card for one category. With no written lesson it is muted and says so in words. */
+/**
+ * A pressable card for one category. With no written lesson it is muted and says so in words.
+ * At large text the icon tile and chevron move above the text, so long words get the full width.
+ */
 export function CategoryCard({ category, topics, isLearned, onPress }: CategoryCardProps) {
   const styles = useThemedStyles(themed);
   const counts = categoryCounts(topics, isLearned);
   const range = levelRange(topics);
   const ready = hasWrittenLessons(counts);
-  const iconColor = ready ? 'accentText' : 'inkMuted';
+  const { fontScale } = useWindowDimensions();
+  const stacked = fontScale >= sizes.rowStackFontScale;
+
+  const tile = <IconTile name={CATEGORY_ICONS[category.id]} variant={ready ? 'accent' : 'muted'} />;
+  const chevron = <Icon name="chevron.right" color="inkMuted" />;
+  const text = (
+    <View style={stacked ? styles.stackedText : styles.text}>
+      <Heading level={3} tone={ready ? undefined : 'inkMuted'}>
+        {category.title}
+      </Heading>
+      {range !== undefined && (
+        <View style={styles.range}>
+          <Chip surface="card" size="caption">
+            {range}
+          </Chip>
+        </View>
+      )}
+      <AppText variant="subhead">{category.summary}</AppText>
+      <AppText variant="caption">{categoryCountLine(counts)}</AppText>
+    </View>
+  );
 
   return (
     <Pressable
@@ -45,24 +73,23 @@ export function CategoryCard({ category, topics, isLearned, onPress }: CategoryC
       onPress={onPress}
       style={({ pressed }) => pressed && styles.pressed}
     >
-      <SketchCard>
-        <View style={styles.row}>
-          <Icon name={CATEGORY_ICONS[category.id]} color={iconColor} />
-          <View style={styles.text}>
-            <Heading level={3} tone={ready ? undefined : 'inkMuted'}>
-              {category.title}
-            </Heading>
-            {range !== undefined && (
-              <View style={styles.range}>
-                <Chip>{range}</Chip>
-              </View>
-            )}
-            <AppText>{category.summary}</AppText>
-            <AppText variant="caption">{categoryCountLine(counts)}</AppText>
+      <Card>
+        {stacked ? (
+          <View style={styles.stacked}>
+            <View style={styles.stackedTop}>
+              {tile}
+              {chevron}
+            </View>
+            {text}
           </View>
-          <Icon name="chevron.right" color={iconColor} />
-        </View>
-      </SketchCard>
+        ) : (
+          <View style={styles.row}>
+            {tile}
+            {text}
+            {chevron}
+          </View>
+        )}
+      </Card>
     </Pressable>
   );
 }

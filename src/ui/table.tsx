@@ -13,7 +13,7 @@ import { createThemedStyles, useThemedStyles } from './themed-styles';
 
 export const SCROLL_HINT = 'Przesuń w bok, aby zobaczyć więcej →';
 
-export type SketchTableProps = {
+export type TableProps = {
   readonly caption?: ReactNode;
   readonly header?: readonly ReactNode[];
   readonly rows: readonly (readonly ReactNode[])[];
@@ -85,7 +85,7 @@ const themed = createThemedStyles(({ colors, border, radius, spacing }) =>
   StyleSheet.create({
     wrapper: { gap: spacing.sm },
     frame: {
-      borderRadius: radius.sm,
+      borderRadius: radius.md,
       backgroundColor: colors.card,
       overflow: 'hidden',
     },
@@ -100,8 +100,8 @@ const themed = createThemedStyles(({ colors, border, radius, spacing }) =>
 const asCell = (content: ReactNode): ReactNode =>
   typeof content === 'string' ? <AppText variant="callout">{content}</AppText> : content;
 
-/** A drawn table. Columns too wide for the space (whole words at this text size) scroll sideways. */
-export function SketchTable({ caption, header, rows, plain }: SketchTableProps) {
+/** A rounded table. Columns too wide for the space (whole words at this text size) scroll sideways. */
+export function Table({ caption, header, rows, plain }: TableProps) {
   const styles = useThemedStyles(themed);
   const { fontScale } = useWindowDimensions();
   const [width, setWidth] = useState<number | undefined>(undefined);
@@ -152,7 +152,6 @@ export function SketchTable({ caption, header, rows, plain }: SketchTableProps) 
 
   return (
     <View style={styles.wrapper} onLayout={onLayout}>
-      {typeof caption === 'string' ? <AppText variant="caption">{caption}</AppText> : caption}
       <View style={styles.frame}>
         {scroll ? (
           <ScrollView horizontal testID="table-scroll">
@@ -162,6 +161,7 @@ export function SketchTable({ caption, header, rows, plain }: SketchTableProps) 
           body
         )}
       </View>
+      {typeof caption === 'string' ? <AppText variant="caption">{caption}</AppText> : caption}
       {scroll && <AppText variant="caption">{SCROLL_HINT}</AppText>}
     </View>
   );

@@ -7,18 +7,15 @@ const themed = createThemedStyles(({ colors, typeScale }) =>
   StyleSheet.create({
     // As tall as one body line, so the dot sits beside the first line of text.
     line: { height: typeScale.body.lineHeight, justifyContent: 'center' },
-    dot: {
-      backgroundColor: colors.accent,
-    },
+    dot: { backgroundColor: colors.inkMuted },
   }),
 );
 
-/** The orange bullet used by lists and examples. Decorative. */
+/** The small grey bullet of a list. Decorative. */
 export function BulletDot() {
   const styles = useThemedStyles(themed);
   const { fontScale } = useWindowDimensions();
-  const scale = Math.min(fontScale, sizes.maxGraphicScale);
-  const diameter = sizes.dot * scale;
+  const diameter = sizes.dot * Math.min(fontScale, sizes.maxGraphicScale);
 
   return (
     <View
@@ -27,6 +24,7 @@ export function BulletDot() {
       importantForAccessibility="no-hide-descendants"
     >
       <View
+        testID="bullet-dot"
         style={[styles.dot, { width: diameter, height: diameter, borderRadius: diameter / 2 }]}
       />
     </View>
