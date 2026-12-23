@@ -39,7 +39,7 @@ Stored in `docs/specs/`, one folder each: `docs/specs/NNNN-title/index.md`. Scop
 - **Folders by feature**: `src/app` holds thin route files only; `src/features/<name>` holds data, logic and views; `src/ui` holds shared parts (theme, cards, tables). Imports flow `app → features → ui`, never back.
 - **File names** use `kebab-case` (`lesson-table.tsx`). **Named exports only**, except the default export Expo Router needs in `src/app`.
 - **Storage has one door**: only `src/features/progress` imports `expo-sqlite/kv-store`. Expected failures return a typed result or a safe empty default; a missing or unreadable saved value never crashes the app.
-- **Offline and free account safe**: no network requests; fonts, icons and lessons are bundled. No push, iCloud, Sign in with Apple, Apple Pay, NFC or in app purchases. No env vars or secrets.
+- **Offline and free account safe**: no network requests; icons and lessons are bundled, and the font is the system one. No push, iCloud, Sign in with Apple, Apple Pay, NFC or in app purchases. No env vars or secrets.
 - **Styling**: `StyleSheet.create` plus theme values from `src/ui/theme.ts` (overrides the inline style default in `expo-native-ui`).
 - **Accessibility baseline**: WCAG AA contrast in light and dark, `role`/labels on interactive and heading elements, text that scales with Dynamic Type, Polish letters render correctly. All app text is Polish.
 - **Testing gate**: every feature ships Jest unit and screen tests in `__tests__/` (`*.test.ts(x)`), plus `/check verify` on the real app. Prefs in `test-preferences.json`.
