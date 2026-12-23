@@ -9,7 +9,7 @@ A personal iPhone app, written in Polish, for learning English grammar and nothi
 - Lessons only: short explanations, tables and examples. No exercises or quizzes.
 - The 12 tenses come first, then the rest of English grammar.
 - AI drafts the lessons in Polish, and you check them as you learn.
-- The look follows your sketch picture (hand drawn feel, orange highlights, icons, speech bubbles), with dark mode too.
+- The look is a calm native iPhone one: white or dark grey cards, the system font, and orange only where it means something, in light and dark. It replaced the first hand drawn look (feature 20, [spec 0010](../specs/0010-readable-native-redesign/index.md)).
 - Progress is saved on your phone only.
 - iPhone only, with a free install for now. A free install stops working after about 7 days until you install it again.
 
