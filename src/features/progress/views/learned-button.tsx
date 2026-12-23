@@ -1,8 +1,7 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { AppText } from '@/ui/app-text';
 import { Icon } from '@/ui/icon';
-import { SketchCard } from '@/ui/sketch-card';
 import { sizes } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
@@ -13,11 +12,21 @@ export type LearnedButtonProps = {
   readonly onToggle: () => void;
 };
 
-const themed = createThemedStyles(({ spacing }) =>
+const themed = createThemedStyles(({ colors, radius, spacing }) =>
   StyleSheet.create({
-    button: { minHeight: sizes.minTouch },
+    button: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.sm,
+      minHeight: sizes.minTouch,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.md,
+      borderRadius: radius.md,
+      backgroundColor: colors.accent,
+    },
+    learned: { backgroundColor: colors.successSoft },
     pressed: { opacity: 0.6 },
-    row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
     text: { flexShrink: 1 },
   }),
 );
@@ -34,19 +43,15 @@ export function LearnedButton({ learned, onToggle }: LearnedButtonProps) {
       accessibilityHint={learned ? UNMARK_HINT : undefined}
       accessibilityState={{ selected: learned }}
       onPress={onToggle}
-      style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.button, learned && styles.learned, pressed && styles.pressed]}
     >
-      <SketchCard>
-        <View style={styles.row}>
-          <Icon
-            name={learned ? 'checkmark.circle.fill' : 'circle'}
-            color={learned ? 'success' : 'inkMuted'}
-          />
-          <AppText variant="strong" style={styles.text}>
-            {text}
-          </AppText>
-        </View>
-      </SketchCard>
+      <Icon
+        name={learned ? 'checkmark.circle.fill' : 'circle'}
+        color={learned ? 'success' : 'onAccent'}
+      />
+      <AppText variant="strong" tone={learned ? 'ink' : 'onAccent'} style={styles.text}>
+        {text}
+      </AppText>
     </Pressable>
   );
 }

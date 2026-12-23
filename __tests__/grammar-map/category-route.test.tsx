@@ -49,7 +49,7 @@ test('a home card opens the page under a native header with no title (covers: AC
   expect(header?.props).toMatchObject({
     title: '',
     backTitle: 'Wstecz',
-    backgroundColor: themes.light.colors.paper,
+    backgroundColor: themes.light.colors.page,
   });
 });
 

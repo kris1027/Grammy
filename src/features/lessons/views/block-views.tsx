@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/ui/app-text';
+import { Card } from '@/ui/card';
 import { Chip } from '@/ui/chip';
 import { Icon } from '@/ui/icon';
-import { SketchCard } from '@/ui/sketch-card';
-import { SketchTable } from '@/ui/sketch-table';
-import { SpeechBubble } from '@/ui/speech-bubble';
+import { Table } from '@/ui/table';
+import { TipCard } from '@/ui/tip-card';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import type { TopicId } from '../content/catalog';
@@ -15,20 +15,22 @@ import { BulletDot } from './bullet-dot';
 import { InlineText } from './inline-text';
 import { plainText } from './plain-text';
 
-// One view per lesson block type (spec 0003, Block look). BlockView picks among them.
+// One view per lesson block type (spec 0010, AC-9 to AC-14). BlockView picks among them.
 
 type BlockOf<T extends Block['type']> = Extract<Block, { type: T }>;
 type OpenTopic = { readonly onOpenTopic?: (id: TopicId) => void };
 
-const themed = createThemedStyles(({ spacing, typeScale }) =>
+const themed = createThemedStyles(({ colors, border, spacing, typeScale }) =>
   StyleSheet.create({
     stack: { gap: spacing.md },
     tight: { gap: spacing.xs },
     item: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
     itemText: { flex: 1, gap: spacing.xs },
     formulaParts: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
-    struck: { textDecorationLine: 'line-through' },
-    // Table header: cell size, semibold, so whole words fit the columns (spec 0003, AC-4).
+    example: { paddingHorizontal: spacing.lg, paddingVertical: spacing.md, gap: spacing.xs },
+    divided: { borderTopWidth: border.hairline, borderTopColor: colors.divider },
+    note: { paddingTop: spacing.md },
+    // Table header: cell size, semibold, so whole words fit the columns (spec 0003).
     headerCell: { fontWeight: typeScale.strong.fontWeight },
   }),
 );
@@ -40,7 +42,7 @@ export function TableBlock({
   const styles = useThemedStyles(themed);
 
   return (
-    <SketchTable
+    <Table
       caption={
         block.caption === undefined ? undefined : (
           <InlineText text={block.caption} variant="caption" onOpenTopic={onOpenTopic} />
@@ -75,20 +77,21 @@ export function ExamplesBlock({
   const styles = useThemedStyles(themed);
 
   return (
-    <View style={styles.stack}>
+    <Card flush>
       {block.items.map((item, index) => (
-        <View key={index} style={styles.item}>
-          <BulletDot />
-          <View style={styles.itemText}>
-            <InlineText text={item.en} variant="strong" language="en" onOpenTopic={onOpenTopic} />
-            <InlineText text={item.pl} variant="muted" onOpenTopic={onOpenTopic} />
-            {item.note !== undefined && (
-              <InlineText text={item.note} variant="caption" italic onOpenTopic={onOpenTopic} />
-            )}
-          </View>
+        <View
+          key={index}
+          testID="example-row"
+          style={[styles.example, index > 0 && styles.divided]}
+        >
+          <InlineText text={item.en} variant="example" language="en" onOpenTopic={onOpenTopic} />
+          <InlineText text={item.pl} variant="subhead" onOpenTopic={onOpenTopic} />
+          {item.note !== undefined && (
+            <InlineText text={item.note} variant="caption" onOpenTopic={onOpenTopic} />
+          )}
         </View>
       ))}
-    </View>
+    </Card>
   );
 }
 
@@ -98,9 +101,9 @@ export function ExamplesBlock({
  */
 export function TipBlock({ block, onOpenTopic }: { readonly block: BlockOf<'tip'> } & OpenTopic) {
   return (
-    <SpeechBubble icon="lightbulb.fill" iconLabel="Wskazówka">
+    <TipCard>
       <InlineText text={block.text} onOpenTopic={onOpenTopic} />
-    </SpeechBubble>
+    </TipCard>
   );
 }
 
@@ -126,11 +129,11 @@ export function FormulaBlock({
         {formulaParts(block.parts).map(({ sign, text }, index) => (
           <View key={index} style={styles.formulaParts}>
             {sign !== null && (
-              <AppText variant="strong" tone="accentText">
+              <AppText variant="strong" tone="inkMuted">
                 {sign}
               </AppText>
             )}
-            <Chip>
+            <Chip surface="page" size="callout">
               <InlineText text={text} variant="callout" onOpenTopic={onOpenTopic} />
             </Chip>
           </View>
@@ -151,14 +154,14 @@ export function MistakeBlock({
   const styles = useThemedStyles(themed);
 
   return (
-    <SketchCard>
+    <Card>
       <View style={styles.item}>
         <Icon name="xmark.circle.fill" color="error" />
         <View style={styles.itemText}>
           <AppText variant="caption" tone="error">
             Błędnie
           </AppText>
-          <InlineText text={block.wrong} variant="muted" language="en" style={styles.struck} />
+          <InlineText text={block.wrong} language="en" />
         </View>
       </View>
       <View style={styles.item}>
@@ -167,11 +170,15 @@ export function MistakeBlock({
           <AppText variant="caption" tone="success">
             Poprawnie
           </AppText>
-          <InlineText text={block.right} variant="strong" language="en" />
+          <InlineText text={block.right} language="en" />
         </View>
       </View>
-      {block.note !== undefined && <InlineText text={block.note} onOpenTopic={onOpenTopic} />}
-    </SketchCard>
+      {block.note !== undefined && (
+        <View style={[styles.divided, styles.note]}>
+          <InlineText text={block.note} variant="subhead" onOpenTopic={onOpenTopic} />
+        </View>
+      )}
+    </Card>
   );
 }
 

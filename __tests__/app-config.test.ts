@@ -1,3 +1,5 @@
+import { themes } from '@/ui/theme';
+
 import { expo } from '../app.json';
 
 // These settings only take effect in a real build. The tests stop them from
@@ -26,17 +28,18 @@ const pluginOptions = (name: string): Record<string, unknown> | undefined => {
   return Array.isArray(entry) ? (entry[1] as Record<string, unknown>) : undefined;
 };
 
-test('embeds Patrick Hand at build time (covers spec 0003: AC-3, AC-11)', () => {
-  expect(pluginOptions('expo-font')).toEqual({
-    fonts: ['./assets/fonts/PatrickHand-Regular.ttf'],
-  });
+test('bundles no font: every text uses the system font (covers spec 0010: AC-3)', () => {
+  expect(JSON.stringify(expo.plugins)).not.toContain('expo-font');
 });
 
-test('paints the splash in paper (light) and chalkboard (dark) (covers spec 0003: AC-9)', () => {
+test('paints the splash in the page colours, light and dark (covers spec 0010: AC-6)', () => {
   expect(pluginOptions('expo-splash-screen')).toMatchObject({
-    backgroundColor: '#FBF6EC',
+    backgroundColor: themes.light.colors.page,
     image: './assets/images/splash-icon.png',
-    dark: { backgroundColor: '#1F1C1A', image: './assets/images/splash-icon-dark.png' },
+    dark: {
+      backgroundColor: themes.dark.colors.page,
+      image: './assets/images/splash-icon-dark.png',
+    },
   });
 });
 

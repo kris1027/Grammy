@@ -10,18 +10,18 @@ import {
 import {
   getTenseGrid,
   getTopic,
+  GUIDE_TOPIC_ID,
   openTopic,
   TENSE_ASPECTS,
   TENSE_TIME_LABELS,
   TENSE_TIMES,
-  type TopicId,
 } from '@/features/lessons';
 import { useProgress } from '@/features/progress';
 import { AppText } from '@/ui/app-text';
 import { Heading } from '@/ui/heading';
 import { Screen, UNDER_HEADER_EDGES } from '@/ui/screen';
 import { TextLink } from '@/ui/text-link';
-import { sizes, spacing } from '@/ui/theme';
+import { spacing } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import { ANNOUNCE_DELAY_MS, pickTense, type Answers } from '../pick-tense';
@@ -39,15 +39,12 @@ import { ChoiceCard } from '../views/choice-card';
 import { ChoiceGroup } from '../views/choice-group';
 import { PickerResult } from '../views/picker-result';
 
-const GUIDE_TOPIC_ID: TopicId = 'choosing-a-tense';
 const PAGE_PADDING_TOP = spacing.lg;
 
-const themed = createThemedStyles(({ spacing, typeScale }) =>
+const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    page: { gap: spacing.xl, paddingTop: PAGE_PADDING_TOP },
+    page: { gap: spacing.xxl, paddingTop: PAGE_PADDING_TOP },
     block: { gap: spacing.md },
-    intro: { gap: spacing.xs },
-    name: { ...typeScale.heading },
   }),
 );
 
@@ -102,7 +99,7 @@ export function TensePickerScreen() {
   return (
     <Screen edges={UNDER_HEADER_EDGES} scrollRef={scrollRef}>
       <View style={styles.page}>
-        <View style={styles.intro}>
+        <View>
           <AppText>{PICKER_INTRO}</AppText>
           {hasGuide && (
             <TextLink
@@ -124,10 +121,8 @@ export function TensePickerScreen() {
                 label={`${TENSE_TIME_LABELS[time]}, ${TIME_HINTS[time]}`}
                 onPress={() => setAnswers((prev) => ({ ...prev, time }))}
               >
-                <AppText style={styles.name} maxFontSizeMultiplier={sizes.maxHeadingScale}>
-                  {TENSE_TIME_LABELS[time]}
-                </AppText>
-                <AppText variant="muted">{TIME_HINTS[time]}</AppText>
+                <AppText variant="headline">{TENSE_TIME_LABELS[time]}</AppText>
+                <AppText variant="subhead">{TIME_HINTS[time]}</AppText>
               </ChoiceCard>
             ))}
           </ChoiceGroup>
@@ -145,15 +140,13 @@ export function TensePickerScreen() {
                   label={`${choice.name}, ${choice.aspectName}. ${choice.line} ${choice.example.en} ${choice.example.pl}`}
                   onPress={() => setAnswers((prev) => ({ ...prev, aspect }))}
                 >
-                  <AppText style={styles.name} maxFontSizeMultiplier={sizes.maxHeadingScale}>
-                    {choice.name}
-                  </AppText>
+                  <AppText variant="headline">{choice.name}</AppText>
                   <AppText variant="caption">{choice.aspectName}</AppText>
                   <AppText>{choice.line}</AppText>
-                  <AppText variant="strong" accessibilityLanguage="en-US">
+                  <AppText variant="example" accessibilityLanguage="en-US">
                     {choice.example.en}
                   </AppText>
-                  <AppText variant="muted">{choice.example.pl}</AppText>
+                  <AppText variant="subhead">{choice.example.pl}</AppText>
                 </ChoiceCard>
               );
             })}

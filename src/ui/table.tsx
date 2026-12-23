@@ -13,7 +13,7 @@ import { createThemedStyles, useThemedStyles } from './themed-styles';
 
 export const SCROLL_HINT = 'Przesuń w bok, aby zobaczyć więcej →';
 
-export type SketchTableProps = {
+export type TableProps = {
   readonly caption?: ReactNode;
   readonly header?: readonly ReactNode[];
   readonly rows: readonly (readonly ReactNode[])[];
@@ -68,12 +68,15 @@ export const columnMinWidths = (
       0,
       ...cells.map((row) => longestWordWidth(row[column] ?? '', typeScale.callout.fontSize)),
     );
-    return Math.max(sizes.minColumn * fontScale, word * fontScale + 2 * spacing.sm + border.thin);
+    return Math.max(
+      sizes.minColumn * fontScale,
+      word * fontScale + 2 * spacing.sm + border.hairline,
+    );
   });
 
-/** True when the columns cannot all get their minimum width inside the table's outline. */
+/** True when the columns cannot all get their minimum width inside the table. */
 export const tableNeedsScroll = (minWidths: readonly number[], width: number): boolean =>
-  minWidths.reduce((sum, w) => sum + w, 0) + 2 * border.width > width;
+  minWidths.reduce((sum, w) => sum + w, 0) > width;
 
 const plainCells = (cells: readonly ReactNode[]): readonly string[] =>
   cells.map((cell) => (typeof cell === 'string' ? cell : ''));
@@ -82,25 +85,23 @@ const themed = createThemedStyles(({ colors, border, radius, spacing }) =>
   StyleSheet.create({
     wrapper: { gap: spacing.sm },
     frame: {
-      borderColor: colors.outline,
-      borderWidth: border.width,
-      borderRadius: radius.sm,
-      backgroundColor: colors.surface,
+      borderRadius: radius.md,
+      backgroundColor: colors.card,
       overflow: 'hidden',
     },
     row: { flexDirection: 'row' },
-    rowDivider: { borderTopWidth: border.thin, borderTopColor: colors.outline },
-    headerRow: { backgroundColor: colors.accentSoft },
+    rowDivider: { borderTopWidth: border.hairline, borderTopColor: colors.divider },
+    headerRow: { backgroundColor: colors.fill },
     cell: { padding: spacing.sm },
-    cellDivider: { borderLeftWidth: border.thin, borderLeftColor: colors.outline },
+    cellDivider: { borderLeftWidth: border.hairline, borderLeftColor: colors.divider },
   }),
 );
 
 const asCell = (content: ReactNode): ReactNode =>
   typeof content === 'string' ? <AppText variant="callout">{content}</AppText> : content;
 
-/** A drawn table. Columns too wide for the space (whole words at this text size) scroll sideways. */
-export function SketchTable({ caption, header, rows, plain }: SketchTableProps) {
+/** A rounded table. Columns too wide for the space (whole words at this text size) scroll sideways. */
+export function Table({ caption, header, rows, plain }: TableProps) {
   const styles = useThemedStyles(themed);
   const { fontScale } = useWindowDimensions();
   const [width, setWidth] = useState<number | undefined>(undefined);
@@ -151,7 +152,6 @@ export function SketchTable({ caption, header, rows, plain }: SketchTableProps) 
 
   return (
     <View style={styles.wrapper} onLayout={onLayout}>
-      {typeof caption === 'string' ? <AppText variant="caption">{caption}</AppText> : caption}
       <View style={styles.frame}>
         {scroll ? (
           <ScrollView horizontal testID="table-scroll">
@@ -161,6 +161,7 @@ export function SketchTable({ caption, header, rows, plain }: SketchTableProps) 
           body
         )}
       </View>
+      {typeof caption === 'string' ? <AppText variant="caption">{caption}</AppText> : caption}
       {scroll && <AppText variant="caption">{SCROLL_HINT}</AppText>}
     </View>
   );

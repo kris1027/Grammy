@@ -72,7 +72,7 @@ test('mark a lesson, go home: tile, next lesson card, count and storage agree (c
   await fireEvent.press(screen.getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
   const icon = within(markButton()).getByTestId('icon', { includeHiddenElements: true });
   expect(icon.props.name).toBe('circle');
-  expect(icon.props.tintColor).toBe(themes.light.colors.inkMuted);
+  expect(icon.props.tintColor).toBe(themes.light.colors.onAccent);
   expect(markButton()).not.toBeSelected();
 
   await fireEvent.press(markButton());
@@ -315,13 +315,21 @@ test('a save that throws keeps the mark on screen and only warns (covers: AC-8)'
 test.each(['light', 'dark'] as const)(
   'the learned check uses success in %s (covers: AC-1, AC-10)',
   async (mode) => {
+    const { colors } = themes[mode];
     jest.mocked(useColorScheme).mockReturnValue(mode);
     seed({ version: 1, learned: [{ topicId: 'present-simple', learnedAt: AT }] });
     await open('/lesson/present-simple');
 
     const check = within(learnedButton()).getByTestId('icon', { includeHiddenElements: true });
     expect(check.props.name).toBe('checkmark.circle.fill');
-    expect(check.props.tintColor).toBe(themes[mode].colors.success);
+    expect(check.props.tintColor).toBe(colors.success);
+    expect(learnedButton()).toHaveStyle({ backgroundColor: colors.successSoft, borderRadius: 14 });
+    expect(screen.getByText('Nauczone')).toHaveStyle({ color: colors.ink, fontWeight: '600' });
+
+    // Undone, it is orange again (spec 0010, covers: AC-18).
+    await fireEvent.press(learnedButton());
+    expect(markButton()).toHaveStyle({ backgroundColor: colors.accent, borderRadius: 14 });
+    expect(screen.getByText('Oznacz jako nauczone')).toHaveStyle({ color: colors.onAccent });
   },
 );
 

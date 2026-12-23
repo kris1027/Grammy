@@ -354,3 +354,38 @@ test.each(['light', 'dark'] as const)(
     });
   },
 );
+
+test('an open answer is a plain card, with each line in its own text style (spec 0010, covers: AC-17)', async () => {
+  await show();
+
+  const { colors } = themes.light;
+  const answer = radio(/^W trakcie/);
+  expect(answer.children[0]).toHaveStyle({ backgroundColor: colors.card });
+  expect(within(answer).getByText('W trakcie')).toHaveStyle({ fontSize: 17, fontWeight: '600' });
+  expect(within(answer).getByText('Continuous')).toHaveStyle({ fontSize: 13 });
+  expect(within(answer).getByText('She is drinking coffee now.')).toHaveStyle({
+    fontSize: 17,
+    fontWeight: '500',
+  });
+  expect(within(answer).getByText('Ona teraz pije kawę.')).toHaveStyle({ fontSize: 15 });
+});
+
+test.each(['light', 'dark'] as const)(
+  'the check and the result card are orange, the example under it is plain, in %s (spec 0010, covers: AC-17)',
+  async (mode) => {
+    jest.mocked(useColorScheme).mockReturnValue(mode);
+    const { colors } = themes[mode];
+    await show();
+    await tap(/^Przeszłość/);
+    await tap(/^W trakcie/);
+
+    expect(
+      within(radio(/^W trakcie/)).getByTestId('icon', { includeHiddenElements: true }),
+    ).toHaveProp('tintColor', colors.accentText);
+    const card = within(result()).getByRole('link', { name: /^Past Continuous/ });
+    expect(card.children[0]).toHaveStyle({ backgroundColor: colors.accentSoft });
+    expect(within(result()).getByTestId('example-row').parent).toHaveStyle({
+      backgroundColor: colors.card,
+    });
+  },
+);

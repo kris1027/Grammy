@@ -4,7 +4,7 @@
 
 import { plainText } from '@/features/lessons';
 import type { Block, Lesson } from '@/features/lessons/model/types';
-import { columnMinWidths, tableNeedsScroll } from '@/ui/sketch-table';
+import { columnMinWidths, tableNeedsScroll } from '@/ui/table';
 import { spacing } from '@/ui/theme';
 
 export const FIRST_SECTION = 'Najważniejsze';

@@ -19,19 +19,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FBF6EC",
+          "backgroundColor": "#F2F2F7",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 120,
           "dark": {
-            "backgroundColor": "#1F1C1A",
+            "backgroundColor": "#000000",
             "image": "./assets/images/splash-icon-dark.png"
           }
-        }
-      ],
-      [
-        "expo-font",
-        {
-          "fonts": ["./assets/fonts/PatrickHand-Regular.ttf"]
         }
       ],
       "expo-sqlite"

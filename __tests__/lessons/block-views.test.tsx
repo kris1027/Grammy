@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { useColorScheme } from 'react-native';
+import { StyleSheet, useColorScheme } from 'react-native';
 
 import { BlockView, InlineText, plainText, SectionView, type Block } from '@/features/lessons';
-import { themes } from '@/ui/theme';
+import { border, sizes, themes } from '@/ui/theme';
 
 // All 12 tenses are written now; this file tests unwritten tenses, so it keeps the
 // starter lesson set (feature 7).
@@ -22,11 +22,13 @@ beforeEach(() => {
 });
 
 describe('InlineText (covers: AC-6)', () => {
-  test('bold is semibold and highlight sits on the soft marker in ink', async () => {
+  test('bold is semibold ink and highlight is semibold orange with no background', async () => {
     await render(<InlineText text="Dodaj **końcówkę** ==-s== tutaj." />);
-    expect(screen.getByText('końcówkę')).toHaveStyle({ fontWeight: '600' });
-    expect(screen.getByText('-s')).toHaveStyle({ backgroundColor: colors.accentSoft });
-    expect(screen.getByText('-s')).not.toHaveStyle({ color: colors.accentText });
+    expect(screen.getByText('końcówkę')).toHaveStyle({ fontWeight: '600', color: colors.ink });
+    expect(screen.getByText('-s')).toHaveStyle({ fontWeight: '600', color: colors.accentText });
+    expect(StyleSheet.flatten(screen.getByText('-s').props.style)).not.toHaveProperty(
+      'backgroundColor',
+    );
   });
 
   test('a link to a written lesson is underlined burnt orange and opens the topic', async () => {
@@ -94,18 +96,35 @@ describe('BlockView (covers: AC-6, AC-7)', () => {
     expect(screen.getByText('he')).toHaveStyle({ fontSize: 16 });
   });
 
-  test('examples block shows English strong, Polish muted and the note in italic caption', async () => {
+  test('examples block is one card: medium English, muted Polish, a plain caption note, no dots', async () => {
     await render(
       <BlockView
         block={{
           type: 'examples',
-          items: [{ en: 'She works.', pl: 'Ona pracuje.', note: 'Uwaga.' }],
+          items: [
+            { en: 'She works.', pl: 'Ona pracuje.', note: 'Uwaga.' },
+            { en: 'He works.', pl: 'On pracuje.' },
+          ],
         }}
       />,
     );
-    expect(screen.getByText('She works.')).toHaveStyle({ fontWeight: '600' });
-    expect(screen.getByText('Ona pracuje.')).toHaveStyle({ color: colors.inkMuted });
-    expect(screen.getByText('Uwaga.')).toHaveStyle({ fontSize: 13, fontStyle: 'italic' });
+    expect(screen.getByText('She works.')).toHaveStyle({
+      fontSize: 17,
+      fontWeight: '500',
+      color: colors.ink,
+    });
+    expect(screen.getByText('Ona pracuje.')).toHaveStyle({ fontSize: 15, color: colors.inkMuted });
+    expect(screen.getByText('Uwaga.')).toHaveStyle({ fontSize: 13, color: colors.inkMuted });
+    expect(screen.getByText('Uwaga.')).not.toHaveStyle({ fontStyle: 'italic' });
+
+    const [first, second] = screen.getAllByTestId('example-row');
+    expect(first).not.toHaveStyle({ borderTopWidth: border.hairline });
+    expect(second).toHaveStyle({
+      borderTopWidth: border.hairline,
+      borderTopColor: colors.divider,
+    });
+    expect(first?.parent).toHaveStyle({ backgroundColor: colors.card, borderRadius: 14 });
+    expect(screen.queryByTestId('bullet-dot', { includeHiddenElements: true })).toBeNull();
   });
 
   test('tip block: the bulb reads "Wskazówka" and its topic link stays reachable', async () => {
@@ -141,10 +160,22 @@ describe('BlockView (covers: AC-6, AC-7)', () => {
   test('formula part with its own sign draws that sign once', async () => {
     await render(<BlockView block={{ type: 'formula', parts: ['kiedy?', '+ jak?', '= czas'] }} />);
     expect(screen.getByLabelText('Wzór: kiedy? plus jak? równa się czas')).toBeOnTheScreen();
+    expect(screen.getByText('+')).toHaveStyle({ color: colors.inkMuted });
     expect(screen.getAllByText('+')).toHaveLength(1);
     expect(screen.getAllByText('=')).toHaveLength(1);
     expect(screen.getByText('jak?')).toBeOnTheScreen();
     expect(screen.getByText('czas')).toBeOnTheScreen();
+  });
+
+  test('formula parts are white chips under a small label (spec 0010, covers: AC-13)', async () => {
+    await render(
+      <BlockView block={{ type: 'formula', label: 'Pytanie', parts: ['Do', 'podmiot'] }} />,
+    );
+    expect(screen.getByText('Pytanie')).toHaveStyle({ fontSize: 13, color: colors.inkMuted });
+    ['Do', 'podmiot'].forEach((part) => {
+      expect(screen.getByText(part)).toHaveStyle({ fontSize: 16 });
+      expect(screen.getByText(part).parent).toHaveStyle({ backgroundColor: colors.card });
+    });
   });
 
   test('formula block without a label', async () => {
@@ -170,8 +201,17 @@ describe('BlockView (covers: AC-6, AC-7)', () => {
     expect(screen.getByText('He work every day.')).toHaveProp('accessibilityLanguage', 'en-US');
     expect(screen.getByText('He works every day.')).toHaveProp('accessibilityLanguage', 'en-US');
     expect(screen.getByText('Błędnie')).not.toHaveProp('accessibilityLanguage');
-    expect(screen.getByText('He work every day.')).toHaveStyle({
-      textDecorationLine: 'line-through',
+    ['He work every day.', 'He works every day.'].forEach((sentence) => {
+      expect(screen.getByText(sentence)).toHaveStyle({ fontSize: 17, color: colors.ink });
+      expect(screen.getByText(sentence)).not.toHaveStyle({ textDecorationLine: 'line-through' });
+    });
+    expect(screen.getByText('Błędnie')).toHaveStyle({ color: colors.error });
+    expect(screen.getByText('Poprawnie')).toHaveStyle({ color: colors.success });
+    // The note sits in small muted text under a hairline.
+    expect(screen.getByText('-s').parent).toHaveStyle({ fontSize: 15, color: colors.inkMuted });
+    expect(screen.getByText('-s').parent?.parent).toHaveStyle({
+      borderTopWidth: border.hairline,
+      borderTopColor: colors.divider,
     });
 
     const icons = screen.getAllByTestId('icon', { includeHiddenElements: true });
@@ -182,10 +222,16 @@ describe('BlockView (covers: AC-6, AC-7)', () => {
     expect(screen.getByText('-s')).toBeOnTheScreen();
   });
 
-  test('list block shows every item', async () => {
+  test('list block shows every item with a small grey dot', async () => {
     await render(<BlockView block={{ type: 'list', items: ['jeden', 'dwa'] }} />);
     expect(screen.getByText('jeden')).toBeOnTheScreen();
     expect(screen.getByText('dwa')).toBeOnTheScreen();
+    const dots = screen.getAllByTestId('bullet-dot', { includeHiddenElements: true });
+    expect(dots).toHaveLength(2);
+    // Jest's default font scale is 2.
+    dots.forEach((dot) =>
+      expect(dot).toHaveStyle({ backgroundColor: colors.inkMuted, width: 2 * sizes.dot }),
+    );
   });
 
   test('the block type list is closed', () => {
@@ -237,7 +283,7 @@ describe('Reading language and numbered sections (spec 0004, covers: AC-9)', () 
     expect(link.parent).toHaveProp('accessibilityLanguage', 'en-US');
   });
 
-  test('a numbered section reads as one heading "N. title" and hides the badge', async () => {
+  test('a numbered section reads as one heading "N. title" and hides the number', async () => {
     await render(
       <SectionView
         section={{ title: 'Budowa', blocks: [{ type: 'text', text: 'x' }] }}
@@ -246,16 +292,16 @@ describe('Reading language and numbered sections (spec 0004, covers: AC-9)', () 
     );
 
     expect(screen.getByRole('heading', { name: '2. Budowa' })).toBeOnTheScreen();
-    expect(screen.queryByTestId('number-badge')).toBeNull();
-    expect(screen.getByTestId('number-badge', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.queryByTestId('section-number')).toBeNull();
+    expect(screen.getByTestId('section-number', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 
-  test('without a number a section has no badge', async () => {
+  test('without a number a section has no number', async () => {
     await render(
       <SectionView section={{ title: 'Budowa', blocks: [{ type: 'text', text: 'x' }] }} />,
     );
 
     expect(screen.getByRole('heading', { name: 'Budowa' })).toBeOnTheScreen();
-    expect(screen.queryByTestId('number-badge', { includeHiddenElements: true })).toBeNull();
+    expect(screen.queryByTestId('section-number', { includeHiddenElements: true })).toBeNull();
   });
 });

@@ -21,6 +21,11 @@ function ThemeProbe() {
   return <Text>{useTheme().dark ? 'dark navigation' : 'light navigation'}</Text>;
 }
 
+/** Prints the navigation colours a screen receives. */
+function NavigationColours() {
+  return <Text testID="navigation-colours">{JSON.stringify(useTheme().colors)}</Text>;
+}
+
 beforeEach(() => {
   mockColorScheme.mockReturnValue('light');
 });
@@ -63,6 +68,43 @@ test.each([
   },
 );
 
+test.each(['light', 'dark'] as const)(
+  'the %s navigation theme takes its colours from our tokens (spec 0010, covers: AC-6)',
+  async (mode) => {
+    mockColorScheme.mockReturnValue(mode);
+    const { colors } = themes[mode];
+
+    await renderRouter({ _layout: RootLayout, index: NavigationColours });
+
+    expect(JSON.parse(String(screen.getByTestId('navigation-colours').props.children))).toEqual({
+      primary: colors.accentText,
+      background: colors.page,
+      card: colors.page,
+      text: colors.ink,
+      border: colors.divider,
+      notification: colors.accent,
+    });
+  },
+);
+
+test('the header is dark in dark mode, with no shadow line (spec 0010, covers: AC-6)', async () => {
+  mockColorScheme.mockReturnValue('dark');
+  await renderRouter(
+    { _layout: RootLayout, index: HomeScreen, 'lesson/[id]': LessonRoute },
+    { initialUrl: '/lesson/present-simple' },
+  );
+
+  const header = screen.container
+    .queryAll((node) => node.type === 'RNSScreenStackHeaderConfig')
+    .find((node) => node.props.hidden !== true);
+  expect(header?.props).toMatchObject({
+    backgroundColor: themes.dark.colors.page,
+    color: themes.dark.colors.accentText,
+    titleColor: themes.dark.colors.ink,
+    hideShadow: true,
+  });
+});
+
 test('a lesson opened from home sits under a themed header (covers: AC-8)', async () => {
   await renderRouter({ _layout: RootLayout, index: HomeScreen, 'lesson/[id]': LessonRoute });
 
@@ -73,13 +115,15 @@ test('a lesson opened from home sits under a themed header (covers: AC-8)', asyn
   const header = screen.container
     .queryAll((node) => node.type === 'RNSScreenStackHeaderConfig')
     .find((node) => node.props.hidden !== true);
+  expect(header?.props.titleFontFamily).not.toBe('PatrickHand-Regular');
   expect(header?.props).toMatchObject({
     title: '',
     backTitle: 'Wstecz',
-    backgroundColor: themes.light.colors.paper,
+    backgroundColor: themes.light.colors.page,
     color: themes.light.colors.accentText,
     titleColor: themes.light.colors.ink,
-    titleFontFamily: 'PatrickHand-Regular',
+    titleFontSize: 17,
+    titleFontWeight: '600',
   });
 });
 

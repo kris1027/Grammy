@@ -2,11 +2,11 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { Category, TopicId, TopicStatus } from '@/features/lessons';
 import { AppText } from '@/ui/app-text';
+import { Card } from '@/ui/card';
 import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
 import { Icon } from '@/ui/icon';
-import { SketchCard } from '@/ui/sketch-card';
-import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
+import { IconRow } from '@/ui/icon-row';
 
 import { categoryCountLine } from '../category-count-line';
 import { categoryCounts, hasWrittenLessons } from '../model/category-counts';
@@ -21,23 +21,16 @@ export type CategoryCardProps = {
   readonly onPress: () => void;
 };
 
-const themed = createThemedStyles(({ spacing }) =>
-  StyleSheet.create({
-    pressed: { opacity: 0.6 },
-    row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-    range: { alignSelf: 'flex-start' },
-    text: { flex: 1, gap: spacing.xs },
-  }),
-);
+const styles = StyleSheet.create({
+  pressed: { opacity: 0.6 },
+  range: { alignSelf: 'flex-start' },
+});
 
 /** A pressable card for one category. With no written lesson it is muted and says so in words. */
 export function CategoryCard({ category, topics, isLearned, onPress }: CategoryCardProps) {
-  const styles = useThemedStyles(themed);
   const counts = categoryCounts(topics, isLearned);
   const range = levelRange(topics);
   const ready = hasWrittenLessons(counts);
-  const iconColor = ready ? 'accentText' : 'inkMuted';
-
   return (
     <Pressable
       role="link"
@@ -45,24 +38,26 @@ export function CategoryCard({ category, topics, isLearned, onPress }: CategoryC
       onPress={onPress}
       style={({ pressed }) => pressed && styles.pressed}
     >
-      <SketchCard>
-        <View style={styles.row}>
-          <Icon name={CATEGORY_ICONS[category.id]} color={iconColor} />
-          <View style={styles.text}>
-            <Heading level={3} tone={ready ? undefined : 'inkMuted'}>
-              {category.title}
-            </Heading>
-            {range !== undefined && (
-              <View style={styles.range}>
-                <Chip>{range}</Chip>
-              </View>
-            )}
-            <AppText>{category.summary}</AppText>
-            <AppText variant="caption">{categoryCountLine(counts)}</AppText>
-          </View>
-          <Icon name="chevron.right" color={iconColor} />
-        </View>
-      </SketchCard>
+      <Card>
+        <IconRow
+          icon={CATEGORY_ICONS[category.id]}
+          iconVariant={ready ? 'accent' : 'muted'}
+          trailing={<Icon name="chevron.right" color="inkMuted" />}
+        >
+          <Heading level={3} tone={ready ? undefined : 'inkMuted'}>
+            {category.title}
+          </Heading>
+          {range !== undefined && (
+            <View style={styles.range}>
+              <Chip surface="card" size="caption">
+                {range}
+              </Chip>
+            </View>
+          )}
+          <AppText variant="subhead">{category.summary}</AppText>
+          <AppText variant="caption">{categoryCountLine(counts)}</AppText>
+        </IconRow>
+      </Card>
     </Pressable>
   );
 }

@@ -2,11 +2,11 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { CategoryList } from '@/features/grammar-map';
-import { getTopic, InlineText, plainText, TopicCard, type TopicId } from '@/features/lessons';
+import { getTopic, GUIDE_TOPIC_ID, InlineText, TopicCard, type TopicId } from '@/features/lessons';
 import { useProgress } from '@/features/progress';
 import { Heading } from '@/ui/heading';
 import { Screen } from '@/ui/screen';
-import { SpeechBubble } from '@/ui/speech-bubble';
+import { TextLink } from '@/ui/text-link';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import {
@@ -14,6 +14,8 @@ import {
   CONTINUE_HEADING,
   HOME_TITLE,
   INTRO,
+  INTRO_LINK,
+  INTRO_LINK_LABEL,
   NEXT_CARD_LABEL_PREFIX,
   NEXT_HEADING,
   START_CARD_LABEL_PREFIX,
@@ -27,8 +29,8 @@ export const openTopic = (id: TopicId) => router.push({ pathname: '/lesson/[id]'
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    page: { gap: spacing.xl, paddingTop: spacing.lg },
-    start: { gap: spacing.md },
+    page: { gap: spacing.xxl, paddingTop: spacing.lg },
+    block: { gap: spacing.lg },
   }),
 );
 
@@ -56,24 +58,33 @@ export function HomeScreen() {
   return (
     <Screen>
       <View style={styles.page}>
-        <Heading level={1}>{HOME_TITLE}</Heading>
-        {start !== undefined && (
-          <View style={styles.start}>
-            <Heading level={2}>{start.heading}</Heading>
+        <View style={styles.block}>
+          <Heading level={1}>{HOME_TITLE}</Heading>
+          {start !== undefined && (
             <TopicCard
               topicId={start.id}
               variant="accent"
-              showSummary
+              eyebrow={start.heading}
               accessibilityLabel={start.label}
               learned={isLearned(start.id)}
               onPress={() => openTopic(start.id)}
             />
+          )}
+        </View>
+        <View style={styles.block}>
+          <View>
+            <InlineText text={INTRO} />
+            {getTopic(GUIDE_TOPIC_ID) !== undefined && (
+              <TextLink
+                accessibilityLabel={INTRO_LINK_LABEL}
+                onPress={() => openTopic(GUIDE_TOPIC_ID)}
+              >
+                {INTRO_LINK}
+              </TextLink>
+            )}
           </View>
-        )}
-        <SpeechBubble icon="map" accessibilityText={plainText(INTRO)}>
-          <InlineText text={INTRO} />
-        </SpeechBubble>
-        <GuideCard onPress={() => router.push('/choose-tense')} />
+          <GuideCard onPress={() => router.push('/choose-tense')} />
+        </View>
         <TenseMap onOpenTopic={openTopic} isLearned={isLearned} />
         <CategoryList />
       </View>

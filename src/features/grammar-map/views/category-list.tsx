@@ -12,7 +12,7 @@ import type { CardCategoryId } from './category-icons';
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    section: { gap: spacing.lg },
+    section: { gap: spacing.md },
     cards: { gap: spacing.md },
   }),
 );

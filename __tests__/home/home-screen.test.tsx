@@ -3,12 +3,11 @@ import { router } from 'expo-router';
 import { useColorScheme, useWindowDimensions } from 'react-native';
 
 import HomeScreen from '@/app/index';
-import { GUIDE_CARD_LABEL, INTRO, START_CARD_LABEL_PREFIX } from '@/features/home/home-copy';
+import { GUIDE_CARD_LABEL, START_CARD_LABEL_PREFIX } from '@/features/home/home-copy';
 import {
   getTenseGrid,
   getTopic,
   listCategories,
-  plainText,
   TENSE_ASPECTS,
   TENSE_TIMES,
 } from '@/features/lessons';
@@ -117,21 +116,22 @@ test('the guide card sits between the intro and the map and opens the picker (sp
   const card = screen.getByRole('link', { name: GUIDE_CARD_LABEL });
   expect(within(card).getByText('Nie wiesz, który czas wybrać?')).toBeTruthy();
   expect(within(card).getByText('Odpowiedz na dwa pytania.')).toBeTruthy();
-  const bubble = screen.getByLabelText(plainText(INTRO));
+  const intro = screen.getByText(/^Angielski ma/);
   const map = screen.getByRole('heading', { name: 'Mapa czasów' });
   const all = screen.container.queryAll(() => true);
-  expect(all.indexOf(bubble)).toBeLessThan(all.indexOf(card));
+  expect(all.indexOf(intro)).toBeLessThan(all.indexOf(card));
   expect(all.indexOf(card)).toBeLessThan(all.indexOf(map));
 
   await fireEvent.press(card);
   expect(mockPush).toHaveBeenCalledWith('/choose-tense');
 });
 
-test('the start card shows the summary and opens Present Simple (covers: AC-2)', async () => {
+test('the start card shows no summary and opens Present Simple (covers: AC-2)', async () => {
   await render(<HomeScreen />);
 
   const card = screen.getByRole('link', { name: START_LABEL });
-  expect(within(card).getByText(actual.getTopic('present-simple')?.summary ?? '')).toBeTruthy();
+  expect(within(card).getByText('czas teraźniejszy prosty')).toBeTruthy();
+  expect(screen.queryByText(actual.getTopic('present-simple')?.summary ?? '')).toBeNull();
 
   await fireEvent.press(card);
   expect(mockPush).toHaveBeenCalledWith({
@@ -140,12 +140,70 @@ test('the start card shows the summary and opens Present Simple (covers: AC-2)',
   });
 });
 
-test('the intro bubble is one element read without asterisks (covers: AC-3)', async () => {
+test('the start card is soft orange, with a card title and a chevron (spec 0010, covers: AC-15)', async () => {
   await render(<HomeScreen />);
 
-  const bubble = screen.getByLabelText(plainText(INTRO));
-  expect(bubble.props.accessibilityLabel).not.toContain('*');
-  expect(within(bubble).getByText('12 czasów')).toHaveStyle({ fontWeight: '600' });
+  const { colors } = themes.light;
+  const card = screen.getByRole('link', { name: START_LABEL });
+  expect(card.parent).toHaveStyle({ backgroundColor: colors.accentSoft });
+  expect(within(card).getByText('Present Simple')).toHaveStyle({ fontSize: 17, fontWeight: '600' });
+  expect(within(card).getByText('czas teraźniejszy prosty')).toHaveStyle({ fontSize: 15 });
+  expect(
+    within(card)
+      .getAllByTestId('icon', { includeHiddenElements: true })
+      .map(({ props }) => [props.name, props.tintColor]),
+  ).toEqual([['chevron.right', colors.inkMuted]]);
+});
+
+test.each([
+  [1.4, 'row'],
+  [sizes.rowStackFontScale, 'stack'],
+  [3.1, 'stack'],
+] as const)(
+  'at font scale %s the guide card is a plain %s with its icon tile (spec 0010, covers: AC-4, AC-15)',
+  async (scale, layout) => {
+    setFontScale(scale);
+    await render(<HomeScreen />);
+
+    const card = screen.getByRole('link', { name: GUIDE_CARD_LABEL });
+    const title = within(card).getByText('Nie wiesz, który czas wybrać?');
+    expect(title).toHaveStyle({ fontSize: 17, fontWeight: '600' });
+    expect(within(card).getByText('Odpowiedz na dwa pytania.')).toHaveStyle({ fontSize: 15 });
+    expect(card.children[0]).toHaveStyle({ backgroundColor: themes.light.colors.card });
+
+    const body = within(card).getByTestId('icon-tile').parent;
+    expect(body).toContainElement(title);
+    if (layout === 'row') expect(body).toHaveStyle({ flexDirection: 'row' });
+    else expect(body).not.toHaveStyle({ flexDirection: 'row' });
+  },
+);
+
+test('time frame icons are orange and tiles are plain cards (spec 0010, covers: AC-15, AC-19)', async () => {
+  await render(<HomeScreen />);
+
+  const { colors } = themes.light;
+  const tintOf = (name: string) =>
+    screen
+      .getAllByTestId('icon', { includeHiddenElements: true })
+      .find(({ props }) => props.name === name)?.props.tintColor;
+  ['smallcircle.filled.circle', 'arrow.left.circle', 'arrow.right.circle'].forEach((name) =>
+    expect(tintOf(name)).toBe(colors.accentText),
+  );
+  const tile = screen.getByRole('link', { name: 'Past Simple, czas przeszły prosty' });
+  expect(tile.children[0]).toHaveStyle({ backgroundColor: colors.card });
+});
+
+test('the intro is plain text on the page, with bold words and no asterisks (spec 0010, covers: AC-15)', async () => {
+  await render(<HomeScreen />);
+
+  expect(
+    screen.getByText(
+      'Angielski ma 12 czasów. Każdy mówi, kiedy coś się dzieje i jak na to patrzysz.',
+    ),
+  ).toHaveStyle({ fontSize: 17 });
+  expect(screen.getByText('12 czasów')).toHaveStyle({ fontWeight: '600' });
+  // The starter catalog has no guide lesson, so the link to it is left out.
+  expect(screen.queryByText('Jak to działa?')).toBeNull();
 });
 
 test('the map shows all 12 tenses once, in grid order, as tiles (covers: AC-4, AC-5)', async () => {
@@ -155,14 +213,14 @@ test('the map shows all 12 tenses once, in grid order, as tiles (covers: AC-4, A
   expect(titles).toEqual(GRID_TITLES);
   expect(new Set(titles).size).toBe(12);
 
-  // Tiles have no chevron; the only icons are the intro map and the three time frames.
+  // Tiles have no chevron; the other icons are the guide card and the three time frames.
   const icons = screen
     .getAllByTestId('icon', { includeHiddenElements: true })
     .map((node) => node.props.name);
   expect(icons.filter((name) => name === 'chevron.right')).toHaveLength(2);
   expect(icons).toEqual(
     expect.arrayContaining([
-      'map',
+      'signpost.right',
       'smallcircle.filled.circle',
       'arrow.left.circle',
       'arrow.right.circle',
@@ -272,7 +330,7 @@ test.each(['light', 'dark'] as const)('uses the %s theme colours (covers: AC-10)
   jest.mocked(useColorScheme).mockReturnValue(mode);
   await render(<HomeScreen />);
 
-  expect(screen.root).toHaveStyle({ backgroundColor: themes[mode].colors.paper });
+  expect(screen.root).toHaveStyle({ backgroundColor: themes[mode].colors.page });
   expect(screen.getByRole('heading', { name: 'Mapa czasów' })).toHaveStyle({
     color: themes[mode].colors.ink,
   });
@@ -306,7 +364,7 @@ describe('learned count line (spec 0006, covers: AC-3)', () => {
     expect(line).toHaveStyle({ color: themes.light.colors.inkMuted });
     expect(line.props.role).toBeUndefined();
     const map = screen.getByRole('heading', { name: 'Mapa czasów' });
-    expect(map.parent?.parent?.children).toContain(line.parent);
+    expect(map.parent).toBe(line.parent);
   });
 
   test('one written tense uses the singular form', async () => {

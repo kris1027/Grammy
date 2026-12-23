@@ -9,7 +9,7 @@ A personal iPhone app, written in Polish, for learning English grammar and nothi
 - Lessons only: short explanations, tables and examples. No exercises or quizzes.
 - The 12 tenses come first, then the rest of English grammar.
 - AI drafts the lessons in Polish, and you check them as you learn.
-- The look follows your sketch picture (hand drawn feel, orange highlights, icons, speech bubbles), with dark mode too.
+- The look is a calm native iPhone one: white or dark grey cards, the system font, and orange only where it means something, in light and dark. It replaced the first hand drawn look (feature 20, [spec 0010](../specs/0010-readable-native-redesign/index.md)).
 - Progress is saved on your phone only.
 - iPhone only, with a free install for now. A free install stops working after about 7 days until you install it again.
 
@@ -38,6 +38,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 17 | Sentences and clauses | Slice 5 | done |
 | 18 | Advanced structures | Slice 6 | done |
 | 19 | Words and spelling | Slice 5 | done |
+| 20 | Readable redesign | Slice 7 | done |
 
 ## Foundations
 
@@ -272,6 +273,22 @@ _From spec 0009._ 3 lessons in `words-and-spelling`: numbers, dates and time, pu
   - [x] The 4 C1 lessons: inversion, cleft sentences, participle clauses, the subjunctive
   - [x] Your check of the 6 lessons, then flip each to `checked`
 
+## Slice 7: Easier to read
+
+### 20. Readable redesign · Beta · done
+The app is hard to read: outlines and shadows on everything, hand written headings, orange everywhere. Restyle it to a calm native iPhone look (Apple grey and white in light, black and dark grey in dark, the system font, one orange accent used only for meaning), with all text at 7:1 contrast and no lesson text changed.
+**Done when:** every screen and lesson block follows spec 0010 in light and dark, Jest proves every text pair reaches 7:1, Patrick Hand is gone, and you find lessons easy to read on your iPhone.
+**Spec:** [0010](../specs/0010-readable-native-redesign/index.md) (supersedes 0003)
+- [x] Design it (spec): `/architect readable redesign`
+- [x] Build it: `/develop readable redesign`
+  - [x] Thin thread: new colour tokens under every screen, three contrast kinds in Jest (AC-1, AC-2)
+  - [x] System font, type scale and caps, header and splash, Patrick Hand removed (AC-3, AC-4, AC-6)
+  - [x] Shared parts renamed and restyled, then the whole lesson page and learned button (AC-5, AC-7 to AC-14, AC-18, AC-22, AC-23)
+  - [x] Home, category pages and the tense picker (AC-15, AC-16, AC-17, AC-23)
+  - [x] `docs/design.md` rewritten, the orange rule checked, then on the iPhone in light, dark, largest text, Bold Text and VoiceOver (AC-19, AC-20, AC-21)
+- [x] Verify it: `/check verify readable redesign`
+- [x] Test it: `/test readable redesign`
+
 ## Deferred
 Left out for now, kept so the plan stays honest.
 - **Exercises and quizzes**: you chose lessons only
@@ -282,6 +299,8 @@ Left out for now, kept so the plan stays honest.
 - **Android**: iPhone only for now
 - **Longer lasting install**: a paid Apple developer account, if the weekly reinstall annoys you
 - **Hand drawn icons**: a few sketched SVG icons in place of SF Symbols, drawn fresh (from spec 0003)
+- **Increase Contrast support**: a third, higher contrast token set for the iPhone setting (from spec 0010)
+- **Refreshed app icon**: to match the calmer look (from spec 0010)
 - **Jump to section**: a list at the top of a lesson that jumps to each numbered section, if lessons grow long (from spec 0004)
 
 ## Legend

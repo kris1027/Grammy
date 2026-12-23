@@ -11,7 +11,6 @@ import { getLesson } from './queries';
 export type InlineTextProps = {
   readonly text: string;
   readonly variant?: TextVariant;
-  readonly italic?: boolean;
   /** Without it links are styled but not pressable. */
   readonly onOpenTopic?: (id: TopicId) => void;
   readonly style?: StyleProp<TextStyle>;
@@ -21,8 +20,9 @@ export type InlineTextProps = {
 
 const themed = createThemedStyles(({ colors, typeScale }) =>
   StyleSheet.create({
-    bold: { fontWeight: typeScale.strong.fontWeight },
-    highlight: { backgroundColor: colors.accentSoft },
+    // Ink even in muted text, so a bold word stands out there too.
+    bold: { color: colors.ink, fontWeight: typeScale.strong.fontWeight },
+    highlight: { color: colors.accentText, fontWeight: typeScale.strong.fontWeight },
     link: { color: colors.accentText, textDecorationLine: 'underline' },
     unwritten: { color: colors.inkMuted },
   }),
@@ -32,7 +32,6 @@ const themed = createThemedStyles(({ colors, typeScale }) =>
 export function InlineText({
   text,
   variant = 'body',
-  italic,
   onOpenTopic,
   style,
   language,
@@ -42,7 +41,6 @@ export function InlineText({
   return (
     <AppText
       variant={variant}
-      italic={italic}
       style={style}
       accessibilityLanguage={language === 'en' ? 'en-US' : undefined}
     >

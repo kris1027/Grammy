@@ -97,7 +97,7 @@ test('shows the whole lesson in order, with numbered sections (covers: AC-2, AC-
 
   const headings = screen.getAllByRole('heading').map((node) => node.props.accessibilityLabel);
   expect(headings.filter((label) => /^\d+\. /.test(label ?? ''))).toEqual(SECTION_LABELS);
-  expect(screen.getAllByTestId('number-badge', { includeHiddenElements: true })).toHaveLength(8);
+  expect(screen.getAllByTestId('section-number', { includeHiddenElements: true })).toHaveLength(8);
 
   expect(screen.getByRole('heading', { name: SEE_ALSO })).toBeOnTheScreen();
   expect(
@@ -112,14 +112,14 @@ test('shows the whole lesson in order, with numbered sections (covers: AC-2, AC-
   ).toBeOnTheScreen();
 });
 
-test('the paper header has an empty title and the Polish back button (covers: AC-2, AC-3)', async () => {
+test('the header has an empty title and the Polish back button (covers: AC-2, AC-3)', async () => {
   await open('/');
   await fireEvent.press(screen.getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
 
   expect(topHeader()?.props).toMatchObject({
     title: '',
     backTitle: 'Wstecz',
-    backgroundColor: themes.light.colors.paper,
+    backgroundColor: themes.light.colors.page,
   });
 });
 
@@ -202,7 +202,9 @@ test('a not written topic has no chip, sections or Zobacz też (covers: AC-5)', 
   });
   expect(screen.queryByText(DRAFT_CHIP)).toBeNull();
   expect(screen.queryByRole('heading', { name: SEE_ALSO })).toBeNull();
-  expect(screen.queryAllByTestId('number-badge', { includeHiddenElements: true })).toHaveLength(0);
+  expect(screen.queryAllByTestId('section-number', { includeHiddenElements: true })).toHaveLength(
+    0,
+  );
 });
 
 test('an unknown id shows the not found page and a way home (covers: AC-6)', async () => {
@@ -282,7 +284,7 @@ test.each([
 
   expect(screen.getByRole('heading', { name: title })).toBeOnTheScreen();
   expect(screen.queryByText(DRAFT_CHIP)).not.toBeOnTheScreen();
-  expect(screen.getAllByTestId('number-badge', { includeHiddenElements: true })).toHaveLength(8);
+  expect(screen.getAllByTestId('section-number', { includeHiddenElements: true })).toHaveLength(8);
   expect(screen.getByRole('heading', { name: SEE_ALSO })).toBeOnTheScreen();
 });
 
@@ -310,4 +312,33 @@ test('a topic that is not written yet still shows its level (spec 0009, covers: 
   expect(screen.getByText('Poziom A1')).toBeOnTheScreen();
   expect(screen.getByText(NOT_WRITTEN_TEXT)).toBeOnTheScreen();
   expect(screen.queryByText(DRAFT_CHIP)).toBeNull();
+});
+
+test('the top has a large title, a small Polish name and the summary on a plain card (spec 0010, covers: AC-22)', async () => {
+  const found = realGetLesson('articles');
+  if (found.kind !== 'ok') throw new Error('articles should be written');
+  await open('/lesson/articles');
+
+  const { colors } = themes.light;
+  expect(screen.getByRole('heading', { name: found.topic.title })).toHaveStyle({ fontSize: 34 });
+  expect(screen.getByText(found.topic.subtitle ?? '')).toHaveStyle({
+    fontSize: 15,
+    color: colors.inkMuted,
+  });
+
+  const level = screen.getByText('Poziom A1');
+  expect(level).toHaveStyle({ fontSize: 13 });
+  // On the page, so the chip is white, not the grey of the page behind it.
+  expect(level.parent).toHaveStyle({ backgroundColor: colors.card });
+
+  const summary = screen.getByText(found.topic.summary);
+  expect(summary).toHaveStyle({ fontSize: 17, color: colors.ink });
+  expect(summary.parent).toHaveStyle({ backgroundColor: colors.card, borderRadius: 14 });
+  expect(screen.getByRole('heading', { name: SEE_ALSO })).toHaveStyle({ fontSize: 22 });
+});
+
+test('the not found page uses the large title too (spec 0010, covers: AC-22)', async () => {
+  await open('/lesson/nie-ma-takiej');
+
+  expect(screen.getByRole('heading', { name: NOT_FOUND_TITLE })).toHaveStyle({ fontSize: 34 });
 });

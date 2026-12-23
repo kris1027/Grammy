@@ -40,13 +40,14 @@ export type TenseMapProps = {
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    map: { gap: spacing.lg },
+    map: { gap: spacing.md },
+    top: { gap: spacing.sm },
     blocks: { gap: spacing.xl },
     block: { gap: spacing.md },
     blockHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     headingText: { flex: 1 },
-    tiles: { gap: spacing.md },
-    row: { flexDirection: 'row', alignItems: 'stretch', gap: spacing.md },
+    tiles: { gap: spacing.sm },
+    row: { flexDirection: 'row', alignItems: 'stretch', gap: spacing.sm },
     cell: { flex: 1 },
   }),
 );
@@ -104,10 +105,12 @@ export function TenseMap({ onOpenTopic, isLearned }: TenseMapProps) {
 
   return (
     <View style={styles.map}>
-      <Heading level={2}>{MAP_HEADING}</Heading>
-      {writtenIds.length > 0 && (
-        <AppText variant="muted">{learnedCountLine(learnedCount, writtenIds.length)}</AppText>
-      )}
+      <View style={styles.top}>
+        <Heading level={2}>{MAP_HEADING}</Heading>
+        {writtenIds.length > 0 && (
+          <AppText variant="caption">{learnedCountLine(learnedCount, writtenIds.length)}</AppText>
+        )}
+      </View>
       <View style={styles.blocks}>
         {TENSE_TIMES.map((time) => (
           <View key={time} style={styles.block}>

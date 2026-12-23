@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { Card } from '@/ui/card';
 import { Icon } from '@/ui/icon';
-import { SketchCard } from '@/ui/sketch-card';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 export type ChoiceCardProps = {
@@ -22,7 +22,7 @@ const themed = createThemedStyles(({ spacing }) =>
 );
 
 /**
- * One answer, a radio button on a sketch card. A selected card turns accent and shows a
+ * One answer, a radio button on a card. A selected card turns accent and shows a
  * check, so the choice never depends on colour alone. Tapping it again keeps it selected.
  */
 export function ChoiceCard({ selected, label, onPress, children }: ChoiceCardProps) {
@@ -37,12 +37,12 @@ export function ChoiceCard({ selected, label, onPress, children }: ChoiceCardPro
       onPress={onPress}
       style={({ pressed }) => pressed && styles.pressed}
     >
-      <SketchCard variant={selected ? 'accent' : 'plain'}>
+      <Card variant={selected ? 'accent' : 'plain'}>
         <View style={styles.row}>
           <View style={styles.text}>{children}</View>
           {selected && <Icon name="checkmark.circle.fill" color="accentText" />}
         </View>
-      </SketchCard>
+      </Card>
     </Pressable>
   );
 }

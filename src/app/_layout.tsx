@@ -3,11 +3,10 @@ import { StatusBar } from 'expo-status-bar';
 
 import { ProgressProvider } from '@/features/progress';
 import { PICKER_TITLE } from '@/features/tense-picker';
-import { fonts } from '@/ui/fonts';
 import { useTheme } from '@/ui/use-theme';
 
 export default function RootLayout() {
-  const { scheme, colors } = useTheme();
+  const { scheme, colors, typeScale } = useTheme();
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
 
   return (
@@ -18,10 +17,10 @@ export default function RootLayout() {
           colors: {
             ...base.colors,
             primary: colors.accentText,
-            background: colors.paper,
-            card: colors.paper,
+            background: colors.page,
+            card: colors.page,
             text: colors.ink,
-            border: colors.outline,
+            border: colors.divider,
             notification: colors.accent,
           },
         }}
@@ -29,10 +28,14 @@ export default function RootLayout() {
         <Stack
           screenOptions={{
             headerShown: true,
-            headerStyle: { backgroundColor: colors.paper },
+            headerStyle: { backgroundColor: colors.page },
             headerShadowVisible: false,
             headerTintColor: colors.accentText,
-            headerTitleStyle: { fontFamily: fonts.hand, color: colors.ink },
+            headerTitleStyle: {
+              fontSize: typeScale.headline.fontSize,
+              fontWeight: typeScale.headline.fontWeight,
+              color: colors.ink,
+            },
             headerBackTitle: 'Wstecz',
             headerBackButtonDisplayMode: 'default',
           }}

@@ -22,12 +22,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/tense-map.jpg" alt="The tense map: present and past blocks of four tiles, two of them marked Nauczone" width="250">
-  <img src="docs/screenshots/lesson.jpg" alt="Present Perfect lesson: the summary bubble and section 1, Kiedy używamy, with examples" width="250">
+  <img src="docs/screenshots/tense-map.jpg" alt="The tense map: present and past blocks of four tiles, two of them with a green learned check" width="250">
+  <img src="docs/screenshots/lesson.jpg" alt="Present Perfect lesson: the summary card and section 1, Kiedy używamy, with examples" width="250">
   <img src="docs/screenshots/lesson-dark.jpg" alt="Second Conditional lesson in dark mode, level B1, with English examples and Polish translations" width="250">
 </p>
 
-Grammy is a personal iPhone app for learning English grammar, written in Polish for one learner. It starts with simple A1 explanations and goes up to C1, as short lessons with tables, examples, common mistakes and tips. There are no accounts, no server and no network requests: every lesson, font and icon ships inside the app, and your progress stays on the phone.
+Grammy is a personal iPhone app for learning English grammar, written in Polish for one learner. It starts with simple A1 explanations and goes up to C1, as short lessons with tables, examples, common mistakes and tips. There are no accounts, no server and no network requests: every lesson ships inside the app, and your progress stays on the phone.
 
 The stack and the project rules live in [AGENTS.md](AGENTS.md); installed versions live in [package.json](package.json).
 
@@ -44,22 +44,22 @@ The stack and the project rules live in [AGENTS.md](AGENTS.md); installed versio
 
 - **Lessons:** 79 topics in 16 categories, every one written and checked. Lessons link to each other, and English example lines are read by VoiceOver in an English voice.
 - **Grammar map:** the home screen holds the tense map and `Inne tematy`, one card per category: sentences and questions, nouns and articles, quantifiers, pronouns, adjectives and adverbs, prepositions, verb forms, modal verbs, words and spelling, conditionals, the passive, reported speech, clauses and advanced grammar.
-- **Look:** a warm notebook. Light mode is paper and dark mode is a chalkboard, with hand written headings (Patrick Hand), orange marker highlights and speech bubbles. Everything you read for long uses the iPhone's own font, so it grows with Dynamic Type. The rules are in [docs/design.md](docs/design.md).
-- **Accessibility:** WCAG AA contrast in both schemes, checked by tests, headings and labels for VoiceOver, and text that scales with your text size.
+- **Look:** calm and close to Apple's own apps. Light mode is white cards on light grey, dark mode is dark grey cards on black, and orange marks only what you can press or what carries meaning. All text uses the iPhone's own font, so it follows Dynamic Type and Bold Text. The rules are in [docs/design.md](docs/design.md).
+- **Accessibility:** text at 7:1 contrast in both schemes, checked by tests, headings and labels for VoiceOver, and text that scales with your text size.
 
 **Platform:** iPhone only, portrait, light and dark. It installs with a free Apple ID, so it needs a reinstall about every 7 days; nothing is lost when you do.
 
 ## Screenshots
 
-Captured on 2026-12-19 in the iOS Simulator (iPhone 18 Pro) from a Release build, with a few lessons already marked as learned.
+Captured on 2026-12-22 in the iOS Simulator (iPhone 18 Pro) from a Release build, with a few lessons already marked as learned.
 
 | Home | Tense map | Tense picker | Category page |
 | --- | --- | --- | --- |
-| ![Home: the Kontynuuj card, the intro bubble about the 12 tenses and the tense picker card](docs/screenshots/home.jpg) | ![The tense map: present and past blocks of four tiles, two of them marked Nauczone](docs/screenshots/tense-map.jpg) | ![The tense picker after choosing the past and an ongoing action: it suggests Past Continuous](docs/screenshots/picker.jpg) | ![The modal verbs category: three lessons with their A1 and A2 levels](docs/screenshots/category.jpg) |
+| ![Home: the Kontynuuj card, the short intro about the 12 tenses and the tense picker card](docs/screenshots/home.jpg) | ![The tense map: present and past blocks of four tiles, two of them with a green learned check](docs/screenshots/tense-map.jpg) | ![The tense picker after choosing the past and an ongoing action: it suggests Past Continuous](docs/screenshots/picker.jpg) | ![The modal verbs category: lessons with their A1 and A2 levels](docs/screenshots/category.jpg) |
 
 | Lesson | Home, dark | Lesson, dark |
 | --- | --- | --- |
-| ![Present Perfect lesson: the summary bubble and section 1, Kiedy używamy, with examples](docs/screenshots/lesson.jpg) | ![Home in dark mode, offering to continue the Second Conditional lesson](docs/screenshots/home-dark.jpg) | ![Second Conditional lesson in dark mode, level B1, with English examples and Polish translations](docs/screenshots/lesson-dark.jpg) |
+| ![Present Perfect lesson: the summary card and section 1, Kiedy używamy, with examples](docs/screenshots/lesson.jpg) | ![Home in dark mode, offering to continue the Second Conditional lesson](docs/screenshots/home-dark.jpg) | ![Second Conditional lesson in dark mode, level B1, with English examples and Polish translations](docs/screenshots/lesson-dark.jpg) |
 
 ## Development status
 
@@ -160,14 +160,14 @@ Before each commit, `simple-git-hooks` and `lint-staged` lint and format the sta
 | --- | --- |
 | [src/app/](src/app/) | Thin Expo Router routes: home, `/lesson/[id]`, `/category/[id]` and `/choose-tense`. |
 | [src/features/lessons/](src/features/lessons/) | The lesson model, the catalog of 16 categories and 79 topics, every lesson's content and the lesson screen. |
-| [src/features/home/](src/features/home/) | The home screen: the start card, the intro bubble, the tense map and `Inne tematy`. |
+| [src/features/home/](src/features/home/) | The home screen: the start card, the intro, the tense map and `Inne tematy`. |
 | [src/features/grammar-map/](src/features/grammar-map/) | The category cards on home and the category page, with their icons. |
 | [src/features/tense-picker/](src/features/tense-picker/) | The two question tense picker, built from the tense grid. |
 | [src/features/progress/](src/features/progress/) | Learned marks and the last lesson, and the only code that touches storage. |
-| [src/ui/](src/ui/) | Shared parts: theme tokens, fonts, cards, tables, speech bubbles, headings and text. |
+| [src/ui/](src/ui/) | Shared parts: theme tokens, cards, tables, tips, chips, headings and text. |
 | [__tests__/](__tests__/) | Jest tests, one folder per feature, plus theme, contrast and import boundary checks. |
 | [test-fixtures/](test-fixtures/) | Test helpers: the import resolver, the lesson template checker and starter data. |
-| [assets/](assets/) | The app icon, the splash images and the bundled Patrick Hand font. |
+| [assets/](assets/) | The app icon and the splash images. |
 | [docs/](docs/) | The scope, the specs, the design system and screenshots. |
 | [.github/](.github/) | CI. |
 
@@ -183,7 +183,7 @@ Work on a `feat/<slug>` branch and merge through a pull request, with Convention
 
 ## Credits
 
-Lessons were drafted with AI and checked by hand. Headings use [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) by Patrick Wagesreiter, under the [SIL Open Font License](assets/fonts/OFL.txt). Icons are Apple's SF Symbols.
+Lessons were drafted with AI and checked by hand. Icons are Apple's SF Symbols.
 
 ## License
 

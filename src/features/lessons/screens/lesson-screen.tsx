@@ -9,10 +9,10 @@ import {
 } from 'react-native';
 
 import { AppText } from '@/ui/app-text';
+import { Card } from '@/ui/card';
 import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
 import { Screen, UNDER_HEADER_EDGES } from '@/ui/screen';
-import { SketchCard } from '@/ui/sketch-card';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import type { TopicId } from '../content/catalog';
@@ -31,7 +31,9 @@ export const SEE_ALSO = 'Zobacz też';
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    page: { gap: spacing.xl, paddingTop: spacing.lg },
+    page: { gap: spacing.xxl },
+    // The top padding sits here, so `page-top` keeps its real distance from the page's edge.
+    head: { gap: spacing.lg, paddingTop: spacing.lg },
     top: { gap: spacing.sm },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
     sections: { gap: spacing.xxl },
@@ -113,19 +115,27 @@ function TopicPage({ topic, draft, children }: TopicPageProps) {
     <Screen edges={UNDER_HEADER_EDGES} onScroll={onScroll}>
       <Stack.Screen options={{ title: titleVisible ? topic.title : '' }} />
       <View style={styles.page}>
-        <View testID="page-top" style={styles.top} onLayout={onTopLayout}>
-          <Heading level={1}>{topic.title}</Heading>
-          {topic.subtitle !== undefined && <AppText variant="muted">{topic.subtitle}</AppText>}
-          {(topic.level !== undefined || draft) && (
-            <View style={styles.chips}>
-              {topic.level !== undefined && <Chip>{`Poziom ${topic.level}`}</Chip>}
-              {draft && <Chip>{DRAFT_CHIP}</Chip>}
-            </View>
-          )}
+        <View style={styles.head}>
+          <View testID="page-top" style={styles.top} onLayout={onTopLayout}>
+            <Heading level={1}>{topic.title}</Heading>
+            {topic.subtitle !== undefined && <AppText variant="subhead">{topic.subtitle}</AppText>}
+            {(topic.level !== undefined || draft) && (
+              <View style={styles.chips}>
+                {topic.level !== undefined && (
+                  <Chip surface="page" size="caption">{`Poziom ${topic.level}`}</Chip>
+                )}
+                {draft && (
+                  <Chip surface="page" size="caption">
+                    {DRAFT_CHIP}
+                  </Chip>
+                )}
+              </View>
+            )}
+          </View>
+          <Card>
+            <AppText>{topic.summary}</AppText>
+          </Card>
         </View>
-        <SketchCard variant="accent">
-          <AppText>{topic.summary}</AppText>
-        </SketchCard>
         {children}
       </View>
     </Screen>

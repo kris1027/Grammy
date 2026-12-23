@@ -1,14 +1,24 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { useColorScheme } from 'react-native';
+import { useColorScheme, useWindowDimensions } from 'react-native';
 
 import type { Level, TopicId, TopicStatus } from '@/features/lessons';
 import { CategoryCard } from '@/features/grammar-map/views/category-card';
-import { themes } from '@/ui/theme';
+import { sizes, themes } from '@/ui/theme';
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
   __esModule: true,
   default: jest.fn(),
 }));
+
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+  __esModule: true,
+  default: jest.fn(),
+}));
+
+const setFontScale = (fontScale: number) =>
+  jest
+    .mocked(useWindowDimensions)
+    .mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
 
 const category = {
   id: 'tense-guide',
@@ -46,6 +56,7 @@ const icons = () =>
 
 beforeEach(() => {
   jest.mocked(useColorScheme).mockReturnValue('light');
+  setFontScale(1);
 });
 
 test('shows the range, summary and count, and reads as one link (covers: AC-4, AC-11)', async () => {
@@ -86,7 +97,7 @@ test.each(['light', 'dark'] as const)(
   'with nothing written it is muted in %s, and still opens (covers: AC-5, AC-11, AC-12)',
   async (mode) => {
     jest.mocked(useColorScheme).mockReturnValue(mode);
-    const { accentText, inkMuted } = themes[mode].colors;
+    const { inkMuted, onAccent } = themes[mode].colors;
     const onPress = jest.fn();
     await show([topic('choosing-a-tense', 'A2', false)], [], onPress);
 
@@ -106,8 +117,26 @@ test.each(['light', 'dark'] as const)(
 
     await show([topic('choosing-a-tense', 'A2', true)]);
     expect(icons()).toEqual([
-      ['arrow.left.arrow.right', accentText],
-      ['chevron.right', accentText],
+      ['arrow.left.arrow.right', onAccent],
+      ['chevron.right', inkMuted],
     ]);
+  },
+);
+
+test.each([
+  [1.4, false],
+  [sizes.rowStackFontScale, true],
+  [3.1, true],
+])(
+  'at font scale %s the icon tile is above the text: %s (spec 0010, covers: AC-16)',
+  async (scale, stacked) => {
+    setFontScale(scale);
+    await show([topic('choosing-a-tense', 'A2', true)]);
+
+    // Beside the text, the tile and the text column share one row.
+    const tileRow = screen.getByTestId('icon-tile').parent;
+    const title = screen.getByRole('heading', { name: 'Wybór czasu' });
+    expect(tileRow).toHaveStyle({ flexDirection: 'row' });
+    expect(tileRow?.queryAll((node) => node === title)).toHaveLength(stacked ? 0 : 1);
   },
 );
