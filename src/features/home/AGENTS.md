@@ -5,7 +5,7 @@ The home screen at route `/`: title, the start card, the intro with its `Jak to 
 ## Layout
 
 - `home-screen.tsx`: `HomeScreen`, re-exported by the thin route `src/app/index.tsx`. Also exports its own `openTopic`; `@/features/lessons` now exports a shared one (moving home to it is a spec 0007 follow up).
-- `home-copy.ts`: every Polish string on the screen outside `Inne tematy`, plus `START_TOPIC_ID` (the lesson the first launch card opens) and `INTRO_TOPIC_ID` (the lesson the intro link opens). Change copy here, not in the views.
+- `home-copy.ts`: every Polish string on the screen outside `Inne tematy`, plus `START_TOPIC_ID` (the lesson the first launch card opens). The intro link opens `GUIDE_TOPIC_ID` from `@/features/lessons`. Change copy here, not in the views.
 - `start-block.ts`: `startBlockFor`, which picks the start block (`Zacznij tutaj`, `Kontynuuj`, `Następna lekcja` or nothing) from the last lesson, the learned marks and `writtenTopicOrder()`, every render, never stored (spec 0006).
 - `views/tense-map.tsx`: `TenseMap`, built from `getTenseGrid()`. `TIME_FRAME_ICONS` holds the SF Symbol per time frame. The time frame names come from `TENSE_TIME_LABELS` in `src/features/lessons`, not from this folder.
 - `views/guide-card.tsx`: `GuideCard`, the plain card under the intro that opens `/choose-tense` (spec 0007).

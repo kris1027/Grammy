@@ -7,9 +7,10 @@ export const START_HEADING = 'Zacznij tutaj';
 export const START_CARD_LABEL_PREFIX = 'Otwórz lekcję: ';
 export const INTRO =
   'Angielski ma **12 czasów**. Każdy mówi, **kiedy** coś się dzieje i **jak** na to patrzysz.';
-/** Under the intro. Opens the guide lesson `INTRO_TOPIC_ID`. */
+/** Under the intro. Opens the guide lesson, `GUIDE_TOPIC_ID` in lessons. */
 export const INTRO_LINK = 'Jak to działa?';
-export const INTRO_TOPIC_ID: TopicId = 'choosing-a-tense';
+/** What VoiceOver reads for `INTRO_LINK`, the same as on the tense picker. */
+export const INTRO_LINK_LABEL = 'Otwórz lekcję: Jak wybrać czas?';
 export const MAP_HEADING = 'Mapa czasów';
 
 export const CONTINUE_HEADING = 'Kontynuuj';

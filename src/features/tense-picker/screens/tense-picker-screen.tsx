@@ -10,11 +10,11 @@ import {
 import {
   getTenseGrid,
   getTopic,
+  GUIDE_TOPIC_ID,
   openTopic,
   TENSE_ASPECTS,
   TENSE_TIME_LABELS,
   TENSE_TIMES,
-  type TopicId,
 } from '@/features/lessons';
 import { useProgress } from '@/features/progress';
 import { AppText } from '@/ui/app-text';
@@ -39,7 +39,6 @@ import { ChoiceCard } from '../views/choice-card';
 import { ChoiceGroup } from '../views/choice-group';
 import { PickerResult } from '../views/picker-result';
 
-const GUIDE_TOPIC_ID: TopicId = 'choosing-a-tense';
 const PAGE_PADDING_TOP = spacing.lg;
 
 const themed = createThemedStyles(({ spacing }) =>

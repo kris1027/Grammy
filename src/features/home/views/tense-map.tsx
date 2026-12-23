@@ -40,7 +40,7 @@ export type TenseMapProps = {
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    map: { gap: spacing.lg },
+    map: { gap: spacing.md },
     top: { gap: spacing.sm },
     blocks: { gap: spacing.xl },
     block: { gap: spacing.md },

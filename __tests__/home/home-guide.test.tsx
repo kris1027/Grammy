@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
 import HomeScreen from '@/app/index';
@@ -12,6 +12,7 @@ import {
   TENSE_TIMES,
   type TopicId,
 } from '@/features/lessons';
+import { spacing } from '@/ui/theme';
 
 // Home with the real catalog, after the guide lesson joined it (spec 0007).
 
@@ -47,13 +48,25 @@ test('the intro link opens the guide lesson (spec 0010, covers: AC-15)', async (
   const push = jest.spyOn(router, 'push').mockImplementation(() => {});
   await render(<HomeScreen />);
 
-  await fireEvent.press(screen.getByRole('link', { name: 'Jak to działa?' }));
+  const link = screen.getByRole('link', { name: 'Otwórz lekcję: Jak wybrać czas?' });
+  expect(within(link).getByText('Jak to działa?')).toBeOnTheScreen();
+  await fireEvent.press(link);
 
   expect(push).toHaveBeenCalledWith({
     pathname: '/lesson/[id]',
     params: { id: 'choosing-a-tense' },
   });
   push.mockRestore();
+});
+
+test('both home section titles sit `md` above their first block (spec 0010, covers: AC-23)', async () => {
+  await render(<HomeScreen />);
+
+  const topics = screen.getByRole('heading', { name: 'Inne tematy' });
+  expect(topics.parent).toHaveStyle({ gap: spacing.md });
+  // The map title shares a small block with its count line.
+  const map = screen.getByRole('heading', { name: 'Mapa czasów' });
+  expect(map.parent?.parent).toHaveStyle({ gap: spacing.md });
 });
 
 test('a category with no written lesson is grey and says so (covers: spec 0009 AC-5)', async () => {

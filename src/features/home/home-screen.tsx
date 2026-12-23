@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { CategoryList } from '@/features/grammar-map';
-import { getTopic, InlineText, TopicCard, type TopicId } from '@/features/lessons';
+import { getTopic, GUIDE_TOPIC_ID, InlineText, TopicCard, type TopicId } from '@/features/lessons';
 import { useProgress } from '@/features/progress';
 import { Heading } from '@/ui/heading';
 import { Screen } from '@/ui/screen';
@@ -15,7 +15,7 @@ import {
   HOME_TITLE,
   INTRO,
   INTRO_LINK,
-  INTRO_TOPIC_ID,
+  INTRO_LINK_LABEL,
   NEXT_CARD_LABEL_PREFIX,
   NEXT_HEADING,
   START_CARD_LABEL_PREFIX,
@@ -74,8 +74,13 @@ export function HomeScreen() {
         <View style={styles.block}>
           <View>
             <InlineText text={INTRO} />
-            {getTopic(INTRO_TOPIC_ID) !== undefined && (
-              <TextLink onPress={() => openTopic(INTRO_TOPIC_ID)}>{INTRO_LINK}</TextLink>
+            {getTopic(GUIDE_TOPIC_ID) !== undefined && (
+              <TextLink
+                accessibilityLabel={INTRO_LINK_LABEL}
+                onPress={() => openTopic(GUIDE_TOPIC_ID)}
+              >
+                {INTRO_LINK}
+              </TextLink>
             )}
           </View>
           <GuideCard onPress={() => router.push('/choose-tense')} />
