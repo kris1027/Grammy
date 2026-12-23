@@ -286,7 +286,7 @@ The app is hard to read: outlines and shadows on everything, hand written headin
   - [x] Shared parts renamed and restyled, then the whole lesson page and learned button (AC-5, AC-7 to AC-14, AC-18, AC-22, AC-23)
   - [x] Home, category pages and the tense picker (AC-15, AC-16, AC-17, AC-23)
   - [x] `docs/design.md` rewritten, the orange rule checked, then on the iPhone in light, dark, largest text, Bold Text and VoiceOver (AC-19, AC-20, AC-21)
-- [x] Verify it: `/check verify readable redesign` (you checked the app yourself on 2026-12-23 and said it is good)
+- [ ] Verify it: `/check verify readable redesign`
 - [ ] Test it: `/test readable redesign`
 
 ## Deferred
