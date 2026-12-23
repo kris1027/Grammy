@@ -5,7 +5,7 @@ import { contrastRatio } from '@/ui/contrast';
 import * as theme from '@/ui/theme';
 import { schemeOf, useTheme } from '@/ui/use-theme';
 
-const { border, CONTRAST_PAIRS, MIN_CONTRAST, TEXT_COLOR_KEYS, themes } = theme;
+const { border, CONTRAST_PAIRS, MIN_CONTRAST, sizes, TEXT_COLOR_KEYS, themes, typeScale } = theme;
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
   __esModule: true,
@@ -61,6 +61,25 @@ describe('tokens (covers: AC-1)', () => {
     expect(Object.keys(border)).toEqual(['hairline']);
     expect(theme).not.toHaveProperty('shadowOffset');
   });
+});
+
+// The table in spec 0010, Type scale, as [style, size, line height, weight].
+test.each([
+  ['largeTitle', 34, 41, '700'],
+  ['title', 22, 28, '700'],
+  ['headline', 17, 22, '600'],
+  ['body', 17, 24, undefined],
+  ['strong', 17, 24, '600'],
+  ['example', 17, 24, '500'],
+  ['callout', 16, 21, undefined],
+  ['subhead', 15, 20, undefined],
+  ['caption', 13, 18, undefined],
+] as const)('%s is %s points on a %s point line (covers: AC-4)', (style, size, line, weight) => {
+  expect(typeScale[style]).toEqual({ fontSize: size, lineHeight: line, fontWeight: weight });
+});
+
+test('titles stop growing at 1.5 times and graphics at 2 times (covers: AC-4)', () => {
+  expect(sizes).toMatchObject({ maxTitleScale: 1.5, maxGraphicScale: 2, minTouch: 44 });
 });
 
 describe('useTheme (covers: AC-1)', () => {

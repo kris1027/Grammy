@@ -140,6 +140,59 @@ test('the start card shows no summary and opens Present Simple (covers: AC-2)', 
   });
 });
 
+test('the start card is soft orange, with a card title and a chevron (spec 0010, covers: AC-15)', async () => {
+  await render(<HomeScreen />);
+
+  const { colors } = themes.light;
+  const card = screen.getByRole('link', { name: START_LABEL });
+  expect(card.parent).toHaveStyle({ backgroundColor: colors.accentSoft });
+  expect(within(card).getByText('Present Simple')).toHaveStyle({ fontSize: 17, fontWeight: '600' });
+  expect(within(card).getByText('czas teraźniejszy prosty')).toHaveStyle({ fontSize: 15 });
+  expect(
+    within(card)
+      .getAllByTestId('icon', { includeHiddenElements: true })
+      .map(({ props }) => [props.name, props.tintColor]),
+  ).toEqual([['chevron.right', colors.inkMuted]]);
+});
+
+test.each([
+  [1.4, 'row'],
+  [sizes.rowStackFontScale, 'stack'],
+  [3.1, 'stack'],
+] as const)(
+  'at font scale %s the guide card is a plain %s with its icon tile (spec 0010, covers: AC-4, AC-15)',
+  async (scale, layout) => {
+    setFontScale(scale);
+    await render(<HomeScreen />);
+
+    const card = screen.getByRole('link', { name: GUIDE_CARD_LABEL });
+    const title = within(card).getByText('Nie wiesz, który czas wybrać?');
+    expect(title).toHaveStyle({ fontSize: 17, fontWeight: '600' });
+    expect(within(card).getByText('Odpowiedz na dwa pytania.')).toHaveStyle({ fontSize: 15 });
+    expect(card.children[0]).toHaveStyle({ backgroundColor: themes.light.colors.card });
+
+    const body = within(card).getByTestId('icon-tile').parent;
+    expect(body).toContainElement(title);
+    if (layout === 'row') expect(body).toHaveStyle({ flexDirection: 'row' });
+    else expect(body).not.toHaveStyle({ flexDirection: 'row' });
+  },
+);
+
+test('time frame icons are orange and tiles are plain cards (spec 0010, covers: AC-15, AC-19)', async () => {
+  await render(<HomeScreen />);
+
+  const { colors } = themes.light;
+  const tintOf = (name: string) =>
+    screen
+      .getAllByTestId('icon', { includeHiddenElements: true })
+      .find(({ props }) => props.name === name)?.props.tintColor;
+  ['smallcircle.filled.circle', 'arrow.left.circle', 'arrow.right.circle'].forEach((name) =>
+    expect(tintOf(name)).toBe(colors.accentText),
+  );
+  const tile = screen.getByRole('link', { name: 'Past Simple, czas przeszły prosty' });
+  expect(tile.children[0]).toHaveStyle({ backgroundColor: colors.card });
+});
+
 test('the intro is plain text on the page, with bold words and no asterisks (spec 0010, covers: AC-15)', async () => {
   await render(<HomeScreen />);
 

@@ -313,3 +313,32 @@ test('a topic that is not written yet still shows its level (spec 0009, covers: 
   expect(screen.getByText(NOT_WRITTEN_TEXT)).toBeOnTheScreen();
   expect(screen.queryByText(DRAFT_CHIP)).toBeNull();
 });
+
+test('the top has a large title, a small Polish name and the summary on a plain card (spec 0010, covers: AC-22)', async () => {
+  const found = realGetLesson('articles');
+  if (found.kind !== 'ok') throw new Error('articles should be written');
+  await open('/lesson/articles');
+
+  const { colors } = themes.light;
+  expect(screen.getByRole('heading', { name: found.topic.title })).toHaveStyle({ fontSize: 34 });
+  expect(screen.getByText(found.topic.subtitle ?? '')).toHaveStyle({
+    fontSize: 15,
+    color: colors.inkMuted,
+  });
+
+  const level = screen.getByText('Poziom A1');
+  expect(level).toHaveStyle({ fontSize: 13 });
+  // On the page, so the chip is white, not the grey of the page behind it.
+  expect(level.parent).toHaveStyle({ backgroundColor: colors.card });
+
+  const summary = screen.getByText(found.topic.summary);
+  expect(summary).toHaveStyle({ fontSize: 17, color: colors.ink });
+  expect(summary.parent).toHaveStyle({ backgroundColor: colors.card, borderRadius: 14 });
+  expect(screen.getByRole('heading', { name: SEE_ALSO })).toHaveStyle({ fontSize: 22 });
+});
+
+test('the not found page uses the large title too (spec 0010, covers: AC-22)', async () => {
+  await open('/lesson/nie-ma-takiej');
+
+  expect(screen.getByRole('heading', { name: NOT_FOUND_TITLE })).toHaveStyle({ fontSize: 34 });
+});

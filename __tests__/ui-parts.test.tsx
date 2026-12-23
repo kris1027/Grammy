@@ -60,6 +60,20 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
     expect(heading.props.maxFontSizeMultiplier).toBe(1.5);
   });
 
+  test.each([
+    [1, 34, '700'],
+    [2, 22, '700'],
+    [3, 17, '600'],
+  ] as const)(
+    'Heading level %s is %s points and capped at 1.5x (covers: AC-4, AC-5)',
+    async (level, fontSize, fontWeight) => {
+      await render(<Heading level={level}>Budowa</Heading>);
+      const heading = screen.getByRole('heading', { name: 'Budowa' });
+      expect(heading).toHaveStyle({ fontSize, fontWeight, color: colors.ink });
+      expect(heading.props.maxFontSizeMultiplier).toBe(1.5);
+    },
+  );
+
   test('AppText variants use the system font and their colours', async () => {
     await render(
       <>
@@ -171,7 +185,10 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
         <Text>rada</Text>
       </TipCard>,
     );
-    expect(screen.getByTestId('tip-card')).toHaveStyle({ backgroundColor: colors.accentSoft });
+    expect(screen.getByTestId('tip-card')).toHaveStyle({
+      backgroundColor: colors.accentSoft,
+      borderRadius: 14,
+    });
     expect(screen.getByRole('image', { name: 'Wskazówka' })).toHaveProp(
       'tintColor',
       colors.accentText,
@@ -295,6 +312,18 @@ describe('Table (covers: AC-4, AC-5)', () => {
     expect(all.indexOf(screen.getByText('Czasownik'))).toBeGreaterThan(
       all.indexOf(screen.getByText('y')),
     );
+  });
+
+  test('splits columns with a hairline and has no line before the first (covers: AC-11)', async () => {
+    await render(<Table rows={[['x', 'y']]} />);
+    const [first, second] = [screen.getByText('x').parent, screen.getByText('y').parent];
+    expect(first).not.toHaveStyle({ borderLeftWidth: border.hairline });
+    expect(second).toHaveStyle({
+      borderLeftWidth: border.hairline,
+      borderLeftColor: themes.light.colors.divider,
+    });
+    // With no header the first row has no line above it either.
+    expect(first?.parent).not.toHaveStyle({ borderTopWidth: border.hairline });
   });
 
   test('pads a short row with empty cells', async () => {

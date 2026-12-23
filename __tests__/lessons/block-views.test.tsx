@@ -167,6 +167,17 @@ describe('BlockView (covers: AC-6, AC-7)', () => {
     expect(screen.getByText('czas')).toBeOnTheScreen();
   });
 
+  test('formula parts are white chips under a small label (spec 0010, covers: AC-13)', async () => {
+    await render(
+      <BlockView block={{ type: 'formula', label: 'Pytanie', parts: ['Do', 'podmiot'] }} />,
+    );
+    expect(screen.getByText('Pytanie')).toHaveStyle({ fontSize: 13, color: colors.inkMuted });
+    ['Do', 'podmiot'].forEach((part) => {
+      expect(screen.getByText(part)).toHaveStyle({ fontSize: 16 });
+      expect(screen.getByText(part).parent).toHaveStyle({ backgroundColor: colors.card });
+    });
+  });
+
   test('formula block without a label', async () => {
     await render(<BlockView block={{ type: 'formula', parts: ['a', 'b'] }} />);
     expect(screen.getByLabelText('Wzór: a plus b')).toBeOnTheScreen();
