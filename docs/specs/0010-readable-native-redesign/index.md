@@ -1,7 +1,7 @@
 # 0010. Readable redesign: a calm native iPhone look with one orange accent
 
 **Date**: 2026-12-22
-**Status**: In Progress
+**Status**: Accepted
 **Supersedes**: [0003](../0003-design-system-ui-foundation/index.md)
 
 ## Summary

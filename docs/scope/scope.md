@@ -38,7 +38,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 17 | Sentences and clauses | Slice 5 | done |
 | 18 | Advanced structures | Slice 6 | done |
 | 19 | Words and spelling | Slice 5 | done |
-| 20 | Readable redesign | Slice 7 | in-progress |
+| 20 | Readable redesign | Slice 7 | done |
 
 ## Foundations
 
@@ -275,7 +275,7 @@ _From spec 0009._ 3 lessons in `words-and-spelling`: numbers, dates and time, pu
 
 ## Slice 7: Easier to read
 
-### 20. Readable redesign · Beta · in-progress
+### 20. Readable redesign · Beta · done
 The app is hard to read: outlines and shadows on everything, hand written headings, orange everywhere. Restyle it to a calm native iPhone look (Apple grey and white in light, black and dark grey in dark, the system font, one orange accent used only for meaning), with all text at 7:1 contrast and no lesson text changed.
 **Done when:** every screen and lesson block follows spec 0010 in light and dark, Jest proves every text pair reaches 7:1, Patrick Hand is gone, and you find lessons easy to read on your iPhone.
 **Spec:** [0010](../specs/0010-readable-native-redesign/index.md) (supersedes 0003)
@@ -287,7 +287,7 @@ The app is hard to read: outlines and shadows on everything, hand written headin
   - [x] Home, category pages and the tense picker (AC-15, AC-16, AC-17, AC-23)
   - [x] `docs/design.md` rewritten, the orange rule checked, then on the iPhone in light, dark, largest text, Bold Text and VoiceOver (AC-19, AC-20, AC-21)
 - [x] Verify it: `/check verify readable redesign`
-- [ ] Test it: `/test readable redesign`
+- [x] Test it: `/test readable redesign`
 
 ## Deferred
 Left out for now, kept so the plan stays honest.
