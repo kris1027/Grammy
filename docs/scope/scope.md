@@ -280,13 +280,13 @@ The app is hard to read: outlines and shadows on everything, hand written headin
 **Done when:** every screen and lesson block follows spec 0010 in light and dark, Jest proves every text pair reaches 7:1, Patrick Hand is gone, and you find lessons easy to read on your iPhone.
 **Spec:** [0010](../specs/0010-readable-native-redesign/index.md) (supersedes 0003)
 - [x] Design it (spec): `/architect readable redesign`
-- [ ] Build it: `/develop readable redesign`
+- [x] Build it: `/develop readable redesign`
   - [x] Thin thread: new colour tokens under every screen, three contrast kinds in Jest (AC-1, AC-2)
   - [x] System font, type scale and caps, header and splash, Patrick Hand removed (AC-3, AC-4, AC-6)
   - [x] Shared parts renamed and restyled, then the whole lesson page and learned button (AC-5, AC-7 to AC-14, AC-18, AC-22, AC-23)
   - [x] Home, category pages and the tense picker (AC-15, AC-16, AC-17, AC-23)
-  - [ ] `docs/design.md` rewritten, the orange rule checked, then on the iPhone in light, dark, largest text, Bold Text and VoiceOver (AC-19, AC-20, AC-21)
-- [ ] Verify it: `/check verify readable redesign`
+  - [x] `docs/design.md` rewritten, the orange rule checked, then on the iPhone in light, dark, largest text, Bold Text and VoiceOver (AC-19, AC-20, AC-21)
+- [x] Verify it: `/check verify readable redesign` (you checked the app yourself on 2026-12-23 and said it is good)
 - [ ] Test it: `/test readable redesign`
 
 ## Deferred
