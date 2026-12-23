@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { Card } from './card';
 import { Icon } from './icon';
 import { createThemedStyles, useThemedStyles } from './themed-styles';
 
@@ -10,16 +11,9 @@ export type TipCardProps = {
   readonly children: ReactNode;
 };
 
-const themed = createThemedStyles(({ colors, radius, spacing }) =>
+const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    card: {
-      flexDirection: 'row',
-      alignItems: 'flex-start',
-      gap: spacing.md,
-      backgroundColor: colors.accentSoft,
-      borderRadius: radius.md,
-      padding: spacing.lg,
-    },
+    row: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
     content: { flex: 1 },
   }),
 );
@@ -32,9 +26,11 @@ export function TipCard({ children }: TipCardProps) {
   const styles = useThemedStyles(themed);
 
   return (
-    <View testID="tip-card" style={styles.card}>
-      <Icon name="lightbulb.fill" color="accentText" label={TIP_LABEL} />
-      <View style={styles.content}>{children}</View>
-    </View>
+    <Card variant="accent">
+      <View testID="tip-row" style={styles.row}>
+        <Icon name="lightbulb.fill" color="accentText" label={TIP_LABEL} />
+        <View style={styles.content}>{children}</View>
+      </View>
+    </Card>
   );
 }

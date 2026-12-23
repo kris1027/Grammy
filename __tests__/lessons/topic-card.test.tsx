@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { useColorScheme } from 'react-native';
 
-import { getTopic, TopicCard, type TopicId } from '@/features/lessons';
+import { getTopic, TopicCard, type TopicCardProps, type TopicId } from '@/features/lessons';
 import { sizes, themes } from '@/ui/theme';
 
 // All 12 tenses are written now; this file tests unwritten tenses, so it keeps the
@@ -76,6 +76,18 @@ test('the tile layout has no chevron and fills its cell (spec 0005, covers: AC-5
   const card = screen.getByRole('link', { name: 'Present Simple, czas teraźniejszy prosty' });
   expect(card).toHaveStyle({ flexGrow: 1 });
   expect(screen.queryByTestId('icon', { includeHiddenElements: true })).toBeNull();
+});
+
+test('a tile cannot take an eyebrow: `pnpm typecheck` fails if the types allow it', () => {
+  // @ts-expect-error `eyebrow` belongs to the row layout only.
+  const props: TopicCardProps = {
+    topicId: 'past-simple',
+    variant: 'plain',
+    layout: 'tile',
+    eyebrow: 'Kontynuuj',
+    onPress: jest.fn(),
+  };
+  expect(props.layout).toBe('tile');
 });
 
 describe('eyebrow (spec 0010, covers: AC-15)', () => {

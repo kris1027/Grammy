@@ -76,7 +76,7 @@ Where the spacing goes:
 - `xxl` between lesson sections, home sections and picker questions
 - `xl` between the time frames of the tense map
 - `lg` between the blocks of a section, and from a screen's title block to the next item
-- `md` from a section title to its first block, and between cards in a list
+- `md` from a section title (with its count line, if any) to its first block, and between cards in a list
 - `sm` from a title to its subtitle and chips, and between tense tiles
 - Page: `lg` on the sides, `xl` at the bottom
 
@@ -112,11 +112,12 @@ One file each, named exports.
 | `Heading` | Levels 1 to 3, `role="heading"`, capped at 1.5 times. Optional `tone` (a text colour key) and `accessibilityLabel`. `look="eyebrow"` draws it as small orange capitals above a card title, scaling fully; VoiceOver still gets the words as written |
 | `AppText` | `body`, `strong`, `headline`, `example` and `callout` in `ink`; `muted` (body size), `subhead` and `caption` in `inkMuted`. `tone` picks another text colour key. `headline` is for a title that is not a heading (an answer name) and is capped like one |
 | `Card` | `card` fill, radius `md`, padding `lg`, inner gap `md`. `variant="accent"` fills `accentSoft`. `fill` grows the card to its parent, so cards side by side match heights. `flush` drops the padding and gap, for rows whose dividers reach the edges |
-| `TipCard` | `accentSoft` fill with a `lightbulb.fill` read as `Wskazówka`. Not grouped, so VoiceOver reaches each link in it |
+| `TipCard` | An `accent` `Card` with a `lightbulb.fill` read as `Wskazówka`. Not grouped, so VoiceOver reaches each link in it |
 | `SectionNumber` | The number before a section title: `strong` in `accentText`, capped at 1.5 times, no circle |
 | `Chip` | A pill with no outline. `surface="page"` fills it with `card`, `surface="card"` with `fill`, so it always differs from what is behind it. `size` is `callout` or `caption`. The corner radius is half of one line, so a chip that wraps at large text keeps its text inside |
 | `Table` | Rounded container on `card`, header row on `fill`, hairlines between rows and columns, no outer border. The caption sits below. When the columns need more than the space, it scrolls sideways and shows `Przesuń w bok, aby zobaczyć więcej →` under the caption |
 | `IconTile` | An SF Symbol on a rounded square: `accent` is `onAccent` on `accent`, `muted` is `inkMuted` on `fill`. Always decorative |
+| `IconRow` | The inside of a card with an `IconTile`: tile, text, then an optional `trailing` part such as a chevron. At `rowStackFontScale` and above the tile and `trailing` move above the text |
 | `Icon` | An SF Symbol (`expo-symbols`), tinted from the theme, decorative unless given a Polish `label` |
 | `TextLink` | A standalone underlined `accentText` link, at least `minTouch` tall; pressed lowers opacity to 0.6. The `role="link"` sits on a `Pressable`, because iOS reads a lone `Text` with that role as static text. Wrap it in `<Link asChild>` to navigate. Links inside a paragraph stay nested `Text` (see Inline markup) |
 
@@ -145,16 +146,16 @@ Numbered section: `SectionView` with `number` puts a `SectionNumber` (hidden fro
 - Not written: the title turns `inkMuted` and a `caption` line says `Lekcja jeszcze niegotowa` (also in the label).
 - `learned`: a `check` size `checkmark.circle.fill` in `success` at the end of the title row, and `, nauczone` at the end of the label. The word is not drawn.
 - `showLevel` (spec 0009, only the category page): a `Chip` with the bare level under the subtitle, and the label `<title>, <subtitle>, poziom <level>, lekcja jeszcze niegotowa, <summary>`, leaving out parts that do not apply.
-- `layout="tile"` (spec 0005): no chevron, and it fills its cell's height, for grids where two tiles share a row.
+- `layout="tile"` (spec 0005): no chevron, and it fills its cell's height, for grids where two tiles share a row. A tile takes no `eyebrow`.
 - `eyebrow` (home's start card): a small capital heading inside the card. The heading and the link are two VoiceOver elements, and a tap anywhere on the card opens the topic.
 
 ## Screens
 
-Home (`/`): no native header. The `largeTitle` title and the start card (`TopicCard` `accent` with the eyebrow `Zacznij tutaj`, `Kontynuuj` or `Następna lekcja`, no summary); the intro as plain `InlineText` on the page with a `Jak to działa?` `TextLink` below, then the guide card (`Card` with an `IconTile`); `Mapa czasów`; `Inne tematy` with one category card per non tense category.
+Home (`/`): no native header. The `largeTitle` title and the start card (`TopicCard` `accent` with the eyebrow `Zacznij tutaj`, `Kontynuuj` or `Następna lekcja`, no summary); the intro as plain `InlineText` on the page with a `Jak to działa?` `TextLink` below, then the guide card (`Card` with an `IconRow`); `Mapa czasów`; `Inne tematy` with one category card per non tense category.
 
 Tense map: the count line in `caption`, then three time frame blocks. Each is a row of a decorative icon in `accentText` (present `smallcircle.filled.circle`, past `arrow.left.circle`, future `arrow.right.circle`) and a level 3 heading, then its four tenses as plain tiles in two rows of two. At `gridMaxFontScale` and above each tile gets its own row.
 
-Category card (`CategoryCard`, spec 0009): `IconTile` (`muted` when nothing is written), then the title in `headline`, a `Chip` with the level range (`A1 do B1`, or `A1`), the summary in `subhead`, the count line in `caption`, and a chevron. With no written lesson the title turns `inkMuted` and the line reads `Lekcje jeszcze niegotowe`; the card still opens. One element, `role="link"`, labelled `<title>, poziom <range>, <count line>, <summary>`. At `rowStackFontScale` and above the tile and chevron move to a row above the text, which gets the full width. Icons live in `CATEGORY_ICONS`, so a new category fails `pnpm typecheck` until it has one.
+Category card (`CategoryCard`, spec 0009): an `IconRow` with the tile (`muted` when nothing is written), then the title in `headline`, a `Chip` with the level range (`A1 do B1`, or `A1`), the summary in `subhead`, the count line in `caption`, and a chevron. With no written lesson the title turns `inkMuted` and the line reads `Lekcje jeszcze niegotowe`; the card still opens. One element, `role="link"`, labelled `<title>, poziom <range>, <count line>, <summary>`. At `rowStackFontScale` and above the tile and chevron move to a row above the text, which gets the full width. Icons live in `CATEGORY_ICONS`, so a new category fails `pnpm typecheck` until it has one.
 
 Category page (`/category/[id]`): under the native header, whose title stays empty. Title, summary in `body`, count line in `caption`, then one plain `TopicCard` per topic with its level and summary. An unknown id shows `Nie znaleziono kategorii`.
 

@@ -185,7 +185,7 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
         <Text>rada</Text>
       </TipCard>,
     );
-    expect(screen.getByTestId('tip-card')).toHaveStyle({
+    expect(screen.getByTestId('tip-row').parent).toHaveStyle({
       backgroundColor: colors.accentSoft,
       borderRadius: 14,
     });

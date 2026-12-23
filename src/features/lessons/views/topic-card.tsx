@@ -15,19 +15,9 @@ import { getLesson, getTopic } from './queries';
 export const NOT_WRITTEN_CAPTION = 'Lekcja jeszcze niegotowa';
 const LEARNED_LABEL_PART = 'nauczone';
 
-export type TopicCardProps = {
+type SharedProps = {
   readonly topicId: TopicId;
   readonly variant: 'accent' | 'plain';
-  /**
-   * Default `row`: text beside a chevron. `tile` drops the chevron and fills its cell's
-   * height, so two tiles in a grid row match (spec 0005).
-   */
-  readonly layout?: 'row' | 'tile';
-  /**
-   * A small heading over the title, inside the card. VoiceOver reads it as a level 2 heading
-   * of its own, then the link; a tap anywhere on the card opens the topic (spec 0010, AC-15).
-   */
-  readonly eyebrow?: string;
   /** Default false. Shows the topic summary under the subtitle. */
   readonly showSummary?: boolean;
   /**
@@ -41,6 +31,27 @@ export type TopicCardProps = {
   readonly learned?: boolean;
   readonly onPress: () => void;
 };
+
+type RowProps = {
+  /** Default `row`: text beside a chevron. */
+  readonly layout?: 'row';
+  /**
+   * A small heading over the title, inside the card. VoiceOver reads it as a level 2 heading
+   * of its own, then the link; a tap anywhere on the card opens the topic (spec 0010, AC-15).
+   */
+  readonly eyebrow?: string;
+};
+
+type TileProps = {
+  /**
+   * Drops the chevron and fills its cell's height, so two tiles in a grid row match
+   * (spec 0005). A tile has no eyebrow.
+   */
+  readonly layout: 'tile';
+  readonly eyebrow?: undefined;
+};
+
+export type TopicCardProps = SharedProps & (RowProps | TileProps);
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
