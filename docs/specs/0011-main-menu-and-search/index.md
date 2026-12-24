@@ -1,7 +1,7 @@
 # 0011. Main menu and search: four native tabs with a shared lesson page and an offline search
 
 **Date**: 2026-12-23
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 
@@ -201,5 +201,5 @@ Tracer Bullet: a thin working thread first, then thicker. Step 1 is usable alone
 
 ## Follow-up
 
-- [ ] After the build, `/sync` should update the root and nested `AGENTS.md` files (new features, moved tense map, keywords step when adding a lesson)
+- [x] After the build, `/sync` should update the root and nested `AGENTS.md` files (new features, moved tense map, keywords step when adding a lesson)
 - [ ] The `expo-router` skill's native tabs import is out of date for SDK 58; update the skill when a new version is out

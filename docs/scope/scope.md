@@ -39,7 +39,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 18 | Advanced structures | Slice 6 | done |
 | 19 | Words and spelling | Slice 5 | done |
 | 20 | Readable redesign | Slice 7 | done |
-| 21 | Main menu and search | Slice 8 | in-progress |
+| 21 | Main menu and search | Slice 8 | done |
 
 ## Foundations
 
@@ -292,7 +292,7 @@ The app is hard to read: outlines and shadows on everything, hand written headin
 
 ## Slice 8: Faster to reach
 
-### 21. Main menu and search · Beta · in-progress
+### 21. Main menu and search · Beta · done
 All 79 lessons hang off one long home page, so anything outside the tenses takes a long scroll and two more taps. Give the app a native iPhone tab bar and an offline search. Finding a lesson you have in mind comes first, browsing by topic second.
 **Done when:** you can reach any of the 79 lessons from any screen, by search or by browsing, in light, dark, largest text and VoiceOver on your iPhone.
 **Spec:** [0011](../specs/0011-main-menu-and-search/index.md)
@@ -314,8 +314,8 @@ All 79 lessons hang off one long home page, so anything outside the tenses takes
   - [x] Search: the rules, the field, the full list, results and no result (AC-9 to AC-12, AC-14, AC-15)
   - [x] Keywords for 79 lessons, the two word lists and the `pasuje:` line, then your check of the keywords (AC-10, AC-12, AC-13, AC-16)
   - [x] VoiceOver, then on the iPhone in light, dark, largest text and Bold Text, with no lesson or saved data changed (AC-17, AC-18, AC-20)
-- [ ] Verify it: `/check verify main menu and search`
-- [ ] Test it: `/test main menu and search`
+- [x] Verify it: `/check verify main menu and search`
+- [x] Test it: `/test main menu and search`
 
 ## Deferred
 Left out for now, kept so the plan stays honest.
