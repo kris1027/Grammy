@@ -2,11 +2,12 @@ import { act, fireEvent } from '@testing-library/react-native';
 import Storage from 'expo-sqlite/kv-store';
 import { router } from 'expo-router';
 import { renderRouter, screen } from 'expo-router/testing-library';
-import { AccessibilityInfo, useColorScheme } from 'react-native';
+import { AccessibilityInfo, useColorScheme, type ScrollViewInstance } from 'react-native';
 
 import { listCategories, listTopics } from '@/features/lessons';
 import { PROGRESS_KEY } from '@/features/progress/storage';
 import { SEARCH_ANNOUNCE_DELAY_MS } from '@/features/search/screens/search-screen';
+import type { ScreenProps } from '@/ui/screen';
 import { sizes, themes } from '@/ui/theme';
 
 import { appRoutes } from '../../test-fixtures/app-routes';
@@ -18,6 +19,21 @@ jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
   __esModule: true,
   default: jest.fn(),
 }));
+
+// The real ScrollView has no scrollTo in Jest, so the search page gets a stand in.
+const mockScrollTo = jest.fn();
+jest.mock('@/ui/screen', () => {
+  const real = jest.requireActual<typeof import('@/ui/screen')>('@/ui/screen');
+  return {
+    ...real,
+    Screen: ({ scrollRef, ...props }: ScreenProps) => {
+      if (scrollRef !== undefined) {
+        scrollRef.current = { scrollTo: mockScrollTo } as unknown as ScrollViewInstance;
+      }
+      return <real.Screen {...props} />;
+    },
+  };
+});
 
 const announce = jest
   .spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions')
@@ -54,6 +70,7 @@ const open = () => renderRouter(appRoutes, { initialUrl: '/search' });
 beforeEach(() => {
   jest.mocked(useColorScheme).mockReturnValue('light');
   announce.mockClear();
+  mockScrollTo.mockClear();
   setText.mockClear();
 });
 
@@ -206,4 +223,58 @@ test('nothing about search is saved (covers: AC-15, AC-20)', async () => {
 
   expect(save).not.toHaveBeenCalled();
   save.mockRestore();
+});
+
+test('new words start at the top of the list, the same words leave it alone (covers: AC-10)', async () => {
+  await open();
+  mockScrollTo.mockClear();
+
+  await type('przed');
+  expect(mockScrollTo.mock.calls).toEqual([[{ y: 0, animated: false }]]);
+
+  // A space at the end or a capital searches for the same words.
+  await type('przed ');
+  await type('Przed ');
+  expect(mockScrollTo).toHaveBeenCalledTimes(1);
+
+  await type('');
+  expect(mockScrollTo).toHaveBeenCalledTimes(2);
+});
+
+test('VoiceOver says nothing about results once you left the tab (covers: AC-17)', async () => {
+  await open();
+  await type('przedimki');
+  await goToTab('/tenses');
+  await wait(SEARCH_ANNOUNCE_DELAY_MS);
+
+  expect(announce).not.toHaveBeenCalled();
+});
+
+test('a lesson learned from a result is marked there, in the full list and on the other tabs (covers: AC-3, AC-4, AC-5, AC-9, AC-13, AC-17)', async () => {
+  await open();
+  await type('past perfect');
+  await fireEvent.press(currentPage().getByRole('link', { name: 'Past Perfect, Czasy' }));
+  await fireEvent.press(currentPage().getByRole('button', { name: 'Oznacz jako nauczone' }));
+  await act(async () => router.back());
+
+  expect(labels()[0]).toBe('Past Perfect, Czasy, nauczone');
+  expect(currentPage().getAllByTestId('learned-mark')).toHaveLength(1);
+
+  await type('');
+  expect(labels()).toContain('Past Perfect, nauczone');
+  expect(currentPage().getAllByTestId('learned-mark')).toHaveLength(1);
+
+  await type('przedimki');
+  await fireEvent.press(currentPage().getByRole('link', { name: /^a, an, the/ }));
+  await fireEvent.press(currentPage().getByRole('button', { name: 'Oznacz jako nauczone' }));
+
+  await goToTab('/tenses');
+  expect(currentPage().getByText('Nauczone: 1 z 12 gotowych lekcji')).toBeOnTheScreen();
+  expect(currentPage().getAllByTestId('learned-mark')).toHaveLength(1);
+  await goToTab('/topics');
+  expect(
+    currentPage().getByRole('link', { name: /^Rzeczowniki i przedimki, Nauczone: 1 z/ }),
+  ).toBeOnTheScreen();
+  await goToTab('/');
+  expect(currentPage().getByRole('heading', { name: 'Następna lekcja' })).toBeOnTheScreen();
 });

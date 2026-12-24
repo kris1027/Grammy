@@ -3,6 +3,7 @@ import {
   listCategories,
   listTopics,
   TOPIC_KEYWORDS,
+  type CategoryId,
   type TopicId,
 } from '@/features/lessons';
 import { foldWords } from '@/features/search/model/fold-words';
@@ -100,6 +101,55 @@ describe('on made up lessons', () => {
     expect(reason('dwa')).toBeUndefined();
     expect(reason('dwa kot')).toBe('mój kot');
   });
+});
+
+test('a keyword beats the category, and the category beats the summary (covers: AC-12)', () => {
+  const at = (id: TopicId, categoryId: CategoryId, summary: string) => ({
+    id,
+    categoryId,
+    title: 'x',
+    summary,
+    isWritten: true,
+  });
+  // The catalog order is the opposite of the right order, so only the rank can sort them.
+  const index = buildSearchIndex({
+    categories: [
+      { id: 'pronouns', title: 'Inne', summary: 'x' },
+      { id: 'sentences-and-questions', title: 'Kot', summary: 'x' },
+    ],
+    topicsOf: (id) =>
+      id === 'pronouns'
+        ? [at('articles', id, 'kot')]
+        : [at('questions', id, 'x'), at('negatives', id, 'x')],
+    lessonOf: () => ({ kind: 'unknown' }),
+    keywords: { negatives: ['kot'] },
+  });
+
+  expect(items(index, 'kot').map(({ topic, reason }) => [topic.id, reason])).toEqual([
+    ['negatives', 'kot'],
+    ['questions', undefined],
+    ['articles', undefined],
+  ]);
+});
+
+test('a word list with no lesson is still found, only without its table words (covers: AC-10)', () => {
+  const index = buildSearchIndex({ ...real, lessonOf: () => ({ kind: 'unknown' }) });
+
+  expect(index).toHaveLength(realIndex.length);
+  expect(items(index, 'irregular verbs')[0]?.topic.id).toBe('irregular-verbs');
+  expect(items(index, 'bought').map(({ topic }) => topic.id)).not.toContain('irregular-verbs');
+});
+
+test.each(['(', '[a', 'a*', '\\', '.*+?^$', '😀', '„went”', 'went '.repeat(500)])(
+  'odd text never throws: %j (covers: AC-10)',
+  (query) => {
+    expect(() => searchLessons(realIndex, query)).not.toThrow();
+  },
+);
+
+test('quotes and brackets around a word change nothing (covers: AC-10)', () => {
+  expect(ids('„went”')).toEqual(ids('went'));
+  expect(ids('(went)')).toEqual(ids('went'));
 });
 
 test.each(['', '   ', "'", '…'])('%j is not a search yet (covers: AC-9)', (query) => {
