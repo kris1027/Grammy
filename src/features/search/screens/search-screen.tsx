@@ -51,6 +51,7 @@ export function SearchScreen() {
   const scroller = useRef<ScrollViewInstance>(null);
   const [index] = useState(createIndex);
   const [query, setQuery] = useState('');
+  const lastTyped = useRef('');
 
   const outcome = searchLessons(index, query);
   const words = foldWords(query).join(' ');
@@ -61,15 +62,21 @@ export function SearchScreen() {
         ? NO_RESULTS_SPOKEN
         : resultsSpoken(outcome.items.length);
 
+  const changeQuery = (text: string) => {
+    lastTyped.current = text;
+    setQuery(text);
+  };
+
   // iOS may empty the field as the page goes away. That is not you clearing it, so it is
-  // ignored, and the text goes back into the field when the page returns (AC-15).
+  // ignored, and the text goes back into the field when the page returns (AC-15). Only then:
+  // a write takes a moment to arrive, so one sent as you type would wipe newer letters.
   const onChangeText = ({ nativeEvent: { text } }: NativeSyntheticEvent<{ text: string }>) => {
-    if (text !== '' || navigation.isFocused()) setQuery(text);
+    if (text !== '' || navigation.isFocused()) changeQuery(text);
   };
   useFocusEffect(
     useCallback(() => {
-      if (query !== '') field.current?.setText(query);
-    }, [query]),
+      if (lastTyped.current !== '') field.current?.setText(lastTyped.current);
+    }, []),
   );
 
   // New words start at the top of their list.
@@ -110,7 +117,7 @@ export function SearchScreen() {
             tintColor: colors.accentText,
             textColor: colors.ink,
             onChangeText,
-            onCancelButtonPress: () => setQuery(''),
+            onCancelButtonPress: () => changeQuery(''),
           },
         }}
       />

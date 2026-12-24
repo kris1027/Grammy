@@ -23,6 +23,13 @@ const announce = jest
   .spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions')
   .mockImplementation(() => {});
 
+// The native calls of the field, in the build of the library that Jest loads.
+const { Commands } = jest.requireActual<
+  typeof import('react-native-screens/src/fabric/SearchBarNativeComponent')
+>('react-native-screens/lib/commonjs/fabric/SearchBarNativeComponent');
+const setText = jest.spyOn(Commands, 'setText').mockImplementation(() => {});
+const textsPutBack = () => setText.mock.calls.map(([, text]) => text);
+
 const field = () => {
   const [bar] = screen.container.queryAll((node) => node.type === 'RNSSearchBar');
   if (bar === undefined) throw new Error('no search field');
@@ -47,6 +54,7 @@ const open = () => renderRouter(appRoutes, { initialUrl: '/search' });
 beforeEach(() => {
   jest.mocked(useColorScheme).mockReturnValue('light');
   announce.mockClear();
+  setText.mockClear();
 });
 
 afterEach(() => {
@@ -126,6 +134,22 @@ test('the text stays when you come back from a lesson or another tab (covers: AC
   await type('');
   await goToTab('/search');
   expect(labels()[0]).toMatch(/^Irregular Verbs/);
+});
+
+// A write takes a moment to reach the field, so one sent while you type wipes newer letters.
+test('the field is written to only when you come back, never while you type (covers: AC-10, AC-15)', async () => {
+  await open();
+  for (const text of ['p', 'pr', 'prz', 'prze']) await type(text);
+  expect(textsPutBack()).toEqual([]);
+
+  await goToTab('/tenses');
+  await goToTab('/search');
+  expect(textsPutBack()).toEqual(['prze']);
+
+  await fireEvent(field(), 'cancelButtonPress', { nativeEvent: {} });
+  await goToTab('/tenses');
+  await goToTab('/search');
+  expect(textsPutBack()).toEqual(['prze']);
 });
 
 test.each([
