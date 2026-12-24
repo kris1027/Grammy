@@ -39,6 +39,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 18 | Advanced structures | Slice 6 | done |
 | 19 | Words and spelling | Slice 5 | done |
 | 20 | Readable redesign | Slice 7 | done |
+| 21 | Main menu and search | Slice 8 | in-progress |
 
 ## Foundations
 
@@ -289,12 +290,38 @@ The app is hard to read: outlines and shadows on everything, hand written headin
 - [x] Verify it: `/check verify readable redesign`
 - [x] Test it: `/test readable redesign`
 
+## Slice 8: Faster to reach
+
+### 21. Main menu and search · Beta · in-progress
+All 79 lessons hang off one long home page, so anything outside the tenses takes a long scroll and two more taps. Give the app a native iPhone tab bar and an offline search. Finding a lesson you have in mind comes first, browsing by topic second.
+**Done when:** you can reach any of the 79 lessons from any screen, by search or by browsing, in light, dark, largest text and VoiceOver on your iPhone.
+**Spec:** [0011](../specs/0011-main-menu-and-search/index.md)
+**Code:** code in `src/features/search/`, `src/features/tense-map/`, `src/features/grammar-map/screens/topics-screen.tsx`, `src/features/lessons/content/keywords.ts`, `src/ui/list-card.tsx`, `src/ui/list-row.tsx`, routes in `src/app/` (tests in `__tests__/search/`, `__tests__/tense-map/`, `__tests__/tabs.test.tsx`)
+**Agreed so far** (input for the spec):
+- Four tabs. `Start`: the lesson card, the intro and the tense picker card, nothing new. `Czasy`: the tense map. `Tematy`: the 15 other categories. `Szukaj`: the system search tab.
+- Expo Router native tabs. The bar stays inside lessons and shrinks as you scroll down. Each tab remembers its place, tapping the open tab goes back to its first page, and a full restart opens `Start`.
+- The selected tab is orange (`accentText`), the rest are muted. This joins the orange rule in `docs/design.md`.
+- `Tematy` shows compact rows: icon, name and learned count. Summaries and levels stay on the category page.
+- Before you type, `Szukaj` lists every lesson in short rows grouped by category.
+- Search covers title, subtitle, summary, category name and a short list of hidden keywords per lesson (AI drafts them, you check them), not the full lesson text. It updates as you type, matches the start of words, and ignores capitals, Polish accents and apostrophes. No typo correction.
+- Results show title, category, level and the learned check. Title matches come first, then keywords, then summaries. A keyword match shows its keyword (`pasuje: went`). No match shows a short message and a button to `Tematy`.
+- Build in two steps: the tabs first, then search.
+
+- [x] Design it (spec): `/architect main menu and search`
+- [ ] Build it: `/develop main menu and search`
+  - [x] Thin thread: four tabs with lessons opening inside each, page insets, the home link and outside links (AC-1, AC-2, AC-7, AC-8)
+  - [x] `Czasy` and `Tematy` as their own pages, a short `Start`, tab colours, Polish as the app language, `docs/design.md` (AC-3 to AC-6, AC-19)
+  - [x] Search: the rules, the field, the full list, results and no result (AC-9 to AC-12, AC-14, AC-15)
+  - [ ] Keywords for 79 lessons, the two word lists and the `pasuje:` line, then your check of the keywords (AC-10, AC-12, AC-13, AC-16)
+  - [ ] VoiceOver, then on the iPhone in light, dark, largest text and Bold Text, with no lesson or saved data changed (AC-17, AC-18, AC-20)
+- [ ] Verify it: `/check verify main menu and search`
+- [ ] Test it: `/test main menu and search`
+
 ## Deferred
 Left out for now, kept so the plan stays honest.
 - **Exercises and quizzes**: you chose lessons only
 - **Review reminders**: bringing back older topics
-- **Search**: worth another look once the app grows beyond tenses
-- **Favourites**: bookmark topics
+- **Favourites**: bookmark topics (left out of feature 21 on purpose, with a recently opened list)
 - **Pronunciation audio**: hear the examples
 - **Android**: iPhone only for now
 - **Longer lasting install**: a paid Apple developer account, if the weekly reinstall annoys you
