@@ -22,12 +22,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/tense-map.jpg" alt="The tense map: present and past blocks of four tiles, two of them with a green learned check" width="250">
-  <img src="docs/screenshots/lesson.jpg" alt="Present Perfect lesson: the summary card and section 1, Kiedy używamy, with examples" width="250">
+  <img src="docs/screenshots/tense-map.jpg" alt="The Czasy tab: present and past blocks of four tense tiles, two of them with a green learned check" width="250">
+  <img src="docs/screenshots/search.jpg" alt="The Szukaj tab: typing went finds Irregular Verbs, with its category, level and matched word" width="250">
   <img src="docs/screenshots/lesson-dark.jpg" alt="Second Conditional lesson in dark mode, level B1, with English examples and Polish translations" width="250">
 </p>
 
-Grammy is a personal iPhone app for learning English grammar, written in Polish for one learner. It starts with simple A1 explanations and goes up to C1, as short lessons with tables, examples, common mistakes and tips. There are no accounts, no server and no network requests: every lesson ships inside the app, and your progress stays on the phone.
+Grammy is a personal iPhone app for learning English grammar, written in Polish for one learner. It starts with simple A1 explanations and goes up to C1, as short lessons with tables, examples, common mistakes and tips. Four tabs (`Start`, `Czasy`, `Tematy`, `Szukaj`) and an offline search put every lesson close at hand. There are no accounts, no server and no network requests: every lesson ships inside the app, and your progress stays on the phone.
 
 The stack and the project rules live in [AGENTS.md](AGENTS.md); installed versions live in [package.json](package.json).
 
@@ -39,11 +39,12 @@ The stack and the project rules live in [AGENTS.md](AGENTS.md); installed versio
 | Tenses | Beyond tenses | Your progress |
 | --- | --- | --- |
 | All 12 tenses on a map of 3 time frames by 4 aspects (Simple, Continuous, Perfect, Perfect Continuous). | 67 more topics in 14 categories, from word order and articles to inversion and the subjunctive. | Mark any lesson as learned (`Nauczone`) and unmark it again. |
-| Each tense lesson follows the same 8 sections: when to use it, form, spelling, negatives, questions, signal words, typical mistakes and how it differs from its neighbour. | Every topic carries a level, A1 to C1, shown on its card and its lesson. | Counts of learned lessons on the tense map and on each category page. |
-| A two question picker (`Jak wybrać czas?`): when does it happen, and how do you see it? It names the matching tense and opens its lesson. | Three side by side comparisons of forms that are easy to mix up, such as Present Perfect or Past Simple. | The home screen offers `Kontynuuj` for the last lesson you opened, or `Następna lekcja` once that one is learned. |
+| Each tense lesson follows the same 8 sections: when to use it, form, spelling, negatives, questions, signal words, typical mistakes and how it differs from its neighbour. | Every topic carries a level, A1 to C1, shown on its card, its lesson and in search results. | Counts of learned lessons on the tense map, in the topic list and on each category page. |
+| A two question picker (`Jak wybrać czas?`): when does it happen, and how do you see it? It names the matching tense and opens its lesson. | Three side by side comparisons of forms that are easy to mix up, such as Present Perfect or Past Simple. | The `Start` tab offers `Kontynuuj` for the last lesson you opened, or `Następna lekcja` once that one is learned. |
 
 - **Lessons:** 79 topics in 16 categories, every one written and checked. Lessons link to each other, and English example lines are read by VoiceOver in an English voice.
-- **Grammar map:** the home screen holds the tense map and `Inne tematy`, one card per category: sentences and questions, nouns and articles, quantifiers, pronouns, adjectives and adverbs, prepositions, verb forms, modal verbs, words and spelling, conditionals, the passive, reported speech, clauses and advanced grammar.
+- **Four tabs:** `Start` holds the lesson to continue, a short intro and the tense picker. `Czasy` is the tense map. `Tematy` lists the other 15 categories with their learned counts: choosing a tense and comparisons, sentences and questions, nouns and articles, quantifiers, pronouns, adjectives and adverbs, prepositions, verb forms, modal verbs, words and spelling, conditionals, the passive, reported speech, clauses and advanced grammar. `Szukaj` is search. The native tab bar stays inside lessons and shrinks as you scroll down, and each tab remembers its place.
+- **Search:** works offline and updates as you type. It looks at titles, subtitles, category names, summaries, hidden keywords and the full word lists, so `went` finds Irregular Verbs and shows why (`pasuje: went`). Capitals, Polish accents and apostrophes do not matter; typos are not corrected. Before you type, it lists every lesson by category.
 - **Look:** calm and close to Apple's own apps. Light mode is white cards on light grey, dark mode is dark grey cards on black, and orange marks only what you can press or what carries meaning. All text uses the iPhone's own font, so it follows Dynamic Type and Bold Text. The rules are in [docs/design.md](docs/design.md).
 - **Accessibility:** text at 7:1 contrast in both schemes, checked by tests, headings and labels for VoiceOver, and text that scales with your text size.
 
@@ -51,19 +52,23 @@ The stack and the project rules live in [AGENTS.md](AGENTS.md); installed versio
 
 ## Screenshots
 
-Captured on 2026-12-22 in the iOS Simulator (iPhone 18 Pro) from a Release build, with a few lessons already marked as learned.
+Captured on 2026-12-24 in the iOS Simulator (iPhone 18 Pro) from a Release build, with a few lessons already marked as learned.
 
-| Home | Tense map | Tense picker | Category page |
+| Start | Tenses (`Czasy`) | Topics (`Tematy`) | Search (`Szukaj`) |
 | --- | --- | --- | --- |
-| ![Home: the Kontynuuj card, the short intro about the 12 tenses and the tense picker card](docs/screenshots/home.jpg) | ![The tense map: present and past blocks of four tiles, two of them with a green learned check](docs/screenshots/tense-map.jpg) | ![The tense picker after choosing the past and an ongoing action: it suggests Past Continuous](docs/screenshots/picker.jpg) | ![The modal verbs category: lessons with their A1 and A2 levels](docs/screenshots/category.jpg) |
+| ![The Start tab: the Kontynuuj card, the short intro about the 12 tenses and the tense picker card](docs/screenshots/home.jpg) | ![The Czasy tab: present and past blocks of four tense tiles, two of them with a green learned check](docs/screenshots/tense-map.jpg) | ![The Tematy tab: one row per category with its icon and learned count](docs/screenshots/topics.jpg) | ![The Szukaj tab: typing went finds Irregular Verbs, with its category, level and matched word](docs/screenshots/search.jpg) |
 
-| Lesson | Home, dark | Lesson, dark |
+| Lesson | Tense picker | Category page |
 | --- | --- | --- |
-| ![Present Perfect lesson: the summary card and section 1, Kiedy używamy, with examples](docs/screenshots/lesson.jpg) | ![Home in dark mode, offering to continue the Second Conditional lesson](docs/screenshots/home-dark.jpg) | ![Second Conditional lesson in dark mode, level B1, with English examples and Polish translations](docs/screenshots/lesson-dark.jpg) |
+| ![Present Perfect lesson: the summary card and section 1, Kiedy używamy, with examples](docs/screenshots/lesson.jpg) | ![The tense picker after choosing the past and an ongoing action: it suggests Past Continuous](docs/screenshots/picker.jpg) | ![The modal verbs category: lessons with their A1 and A2 levels](docs/screenshots/category.jpg) |
+
+| Start, dark | Tenses, dark | Lesson, dark |
+| --- | --- | --- |
+| ![The Start tab in dark mode, offering to continue the Second Conditional lesson](docs/screenshots/home-dark.jpg) | ![The tense map in dark mode](docs/screenshots/tense-map-dark.jpg) | ![Second Conditional lesson in dark mode, level B1, with English examples and Polish translations](docs/screenshots/lesson-dark.jpg) |
 
 ## Development status
 
-All 19 features of the [scope](docs/scope/scope.md) are done: the foundations, the first lesson, all 12 tenses, the tense picker, the comparisons, the full grammar map and every lesson on it. The decisions behind each feature are in [docs/specs/](docs/specs/). Left out for now, and listed in the scope: exercises, review reminders, search, favourites, audio and Android.
+All 21 features of the [scope](docs/scope/scope.md) are done: the foundations, the first lesson, all 12 tenses, the tense picker, the comparisons, the full grammar map and every lesson on it, the readable redesign, and the tab bar with search. The decisions behind each feature are in [docs/specs/](docs/specs/). Left out for now, and listed in the scope: exercises, review reminders, favourites, audio and Android.
 
 ## How it fits together
 
@@ -73,7 +78,9 @@ flowchart LR
     routes["Routes<br/>src/app"]
     subgraph features["Features"]
       home["home"]
+      tenses["tense-map"]
       map["grammar-map"]
+      search["search"]
       picker["tense-picker"]
       lessons["lessons<br/>catalog and content"]
       progress["progress"]
@@ -83,11 +90,14 @@ flowchart LR
   end
 
   routes --> features
-  home --> map
   home --> lessons
   home --> progress
+  tenses --> lessons
+  tenses --> progress
   map --> lessons
   map --> progress
+  search --> lessons
+  search --> progress
   picker --> lessons
   picker --> progress
   progress --> lessons
@@ -95,7 +105,7 @@ flowchart LR
   progress --> kv
 ```
 
-Routes in `src/app` are thin and hand off to a feature. Lesson text is plain TypeScript data in `src/features/lessons/content`, so a new lesson is one file and one line in an index, with no new screen. Only `src/features/progress` touches storage; a missing or unreadable saved value falls back to an empty default and never crashes the app.
+Routes in `src/app` are thin and hand off to a feature. Each tab is a route group, and the lesson and category pages are shared by all four, so a page opens in the tab you are in. Lesson text is plain TypeScript data in `src/features/lessons/content`, so a new lesson is one file and one line in an index, with no new screen, and it shows up in search by itself. Only `src/features/progress` touches storage; a missing or unreadable saved value falls back to an empty default and never crashes the app.
 
 ## Local setup
 
@@ -158,15 +168,17 @@ Before each commit, `simple-git-hooks` and `lint-staged` lint and format the sta
 
 | Path | Contents |
 | --- | --- |
-| [src/app/](src/app/) | Thin Expo Router routes: home, `/lesson/[id]`, `/category/[id]` and `/choose-tense`. |
-| [src/features/lessons/](src/features/lessons/) | The lesson model, the catalog of 16 categories and 79 topics, every lesson's content and the lesson screen. |
-| [src/features/home/](src/features/home/) | The home screen: the start card, the intro, the tense map and `Inne tematy`. |
-| [src/features/grammar-map/](src/features/grammar-map/) | The category cards on home and the category page, with their icons. |
+| [src/app/](src/app/) | Thin Expo Router routes: the four tabs (`/`, `/tenses`, `/topics`, `/search`), `/choose-tense`, and the shared `/lesson/[id]` and `/category/[id]`. |
+| [src/features/lessons/](src/features/lessons/) | The lesson model, the catalog of 16 categories and 79 topics, every lesson's content and search keywords, and the lesson screen. |
+| [src/features/home/](src/features/home/) | The `Start` tab: the start card, the intro and the tense picker card. |
+| [src/features/tense-map/](src/features/tense-map/) | The `Czasy` tab: the 12 tenses as tiles in three time frames. |
+| [src/features/grammar-map/](src/features/grammar-map/) | The `Tematy` tab with one row per category, and the category page, with their icons. |
+| [src/features/search/](src/features/search/) | The `Szukaj` tab: the offline search rules, the native search field and the results. |
 | [src/features/tense-picker/](src/features/tense-picker/) | The two question tense picker, built from the tense grid. |
 | [src/features/progress/](src/features/progress/) | Learned marks and the last lesson, and the only code that touches storage. |
-| [src/ui/](src/ui/) | Shared parts: theme tokens, cards, tables, tips, chips, headings and text. |
+| [src/ui/](src/ui/) | Shared parts: theme tokens, cards, lists, tables, tips, chips, headings and text. |
 | [__tests__/](__tests__/) | Jest tests, one folder per feature, plus theme, contrast and import boundary checks. |
-| [test-fixtures/](test-fixtures/) | Test helpers: the import resolver, the lesson template checker and starter data. |
+| [test-fixtures/](test-fixtures/) | Test helpers: the route map, tab queries, the import resolver, the lesson template checker and starter data. |
 | [assets/](assets/) | The app icon and the splash images. |
 | [docs/](docs/) | The scope, the specs, the design system and screenshots. |
 | [.github/](.github/) | CI. |
