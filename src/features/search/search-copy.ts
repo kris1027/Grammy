@@ -10,4 +10,3 @@ export const resultsSpoken = (count: number): string => `Wyniki: ${count}`;
 
 /** Why a lesson was found, when it was one of its hidden words. */
 export const matchedLine = (word: string): string => `pasuje: ${word}`;
-export const spokenLevel = (level: string): string => `poziom ${level}`;

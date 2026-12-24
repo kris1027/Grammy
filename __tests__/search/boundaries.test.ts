@@ -1,4 +1,4 @@
-import { importsIn, isInside } from '../../test-fixtures/source-imports';
+import { importsIn, isInside, type SourceImport } from '../../test-fixtures/source-imports';
 
 // Import rules from spec 0011 (*Key invariants*, covers: AC-20).
 
@@ -10,19 +10,20 @@ const ALLOWED: readonly string[] = [
   'react-native',
   'expo-router',
 ];
-/** Search needs the type of the native field's commands. */
-const TYPE_ONLY = 'react-native-screens';
+/** Search needs the type of the native field's commands, and nothing that runs. */
+const isSearchFieldType = ({ file, target, isTypeOnly }: SourceImport): boolean =>
+  isTypeOnly && target === 'react-native-screens' && isInside('src/features/search', file);
 
 test.each(FEATURES)('%s imports only the allowed doors, src/ui and its own files', (feature) => {
   const imports = importsIn(feature);
   expect(imports.length).toBeGreaterThan(0);
   expect(
     imports.filter(
-      ({ target }) =>
-        !ALLOWED.includes(target) &&
-        target !== TYPE_ONLY &&
-        !isInside('src/ui', target) &&
-        !isInside(feature, target),
+      (found) =>
+        !ALLOWED.includes(found.target) &&
+        !isSearchFieldType(found) &&
+        !isInside('src/ui', found.target) &&
+        !isInside(feature, found.target),
     ),
   ).toEqual([]);
 });

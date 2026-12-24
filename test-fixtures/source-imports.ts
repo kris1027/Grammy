@@ -16,6 +16,8 @@ export type SourceImport = {
    * `../../lessons/model/types` cannot pass for a file of its own folder. A package keeps its name.
    */
   readonly target: string;
+  /** True for `import type … from`, which is gone when the app runs. */
+  readonly isTypeOnly: boolean;
 };
 
 const pathsIn = (dir: string): readonly string[] =>
@@ -39,8 +41,20 @@ export const resolveImport = (file: string, name: string): string => {
 
 export const importsIn = (folder: string): readonly SourceImport[] =>
   sourcesIn(folder).flatMap(({ path, text }) =>
-    [...text.matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].flatMap((match) =>
-      match[1] === undefined ? [] : [{ file: path, target: resolveImport(path, match[1]) }],
+    [
+      ...text.matchAll(
+        /(\b(?:import|export)\s+type\s[^'";]*?)?(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g,
+      ),
+    ].flatMap(([, typePrefix, name]) =>
+      name === undefined
+        ? []
+        : [
+            {
+              file: path,
+              target: resolveImport(path, name),
+              isTypeOnly: typePrefix !== undefined,
+            },
+          ],
     ),
   );
 

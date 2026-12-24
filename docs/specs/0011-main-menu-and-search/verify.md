@@ -11,7 +11,7 @@ Tabs:
 - [x] Scroll a long lesson down → the bar is there and shrinks; the last row scrolls clear of it, with no extra empty band        → AC-1, AC-7
 - [x] Open a lesson in `Czasy`, scroll, visit `Tematy`, come back → same lesson, same place; Back returns to the map; tapping the open tab goes to its first page        → AC-2
 - [x] `Start` → title, start card, intro with `Jak to działa?`, picker card, nothing else; the picker opens inside `Start`        → AC-3
-- [ ] Mark a lesson as learned → the check and the counts on `Czasy`, `Tematy` and `Szukaj` all follow        → AC-3, AC-4, AC-5, AC-9
+- [x] Mark a lesson as learned → the check and the counts on `Czasy`, `Tematy` and `Szukaj` all follow        → AC-3, AC-4, AC-5, AC-9
 - [x] `Czasy` → `Mapa czasów`, the count line and three time frames of tiles        → AC-4
 - [x] `Tematy` → 15 rows in one card, each with icon, name, count and chevron; a row opens its category page        → AC-5
 - [x] Look at the bar in light and dark → the selected tab is orange, the others are not        → AC-6

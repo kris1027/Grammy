@@ -392,24 +392,28 @@ test('a scrolling Screen leaves the bottom to iOS, a fixed one pads it (spec 001
   expect(screen.root?.props.edges).toMatchObject({ top: 'additive', bottom: 'additive' });
 });
 
-test('ListCard splits its rows with hairlines, none above the first (spec 0011, covers: AC-5)', async () => {
-  await render(
-    <ListCard>
-      {['a', 'b', 'c'].map((name) => (
-        <ListRow key={name} title={name} accessibilityLabel={name} onPress={jest.fn()} />
-      ))}
-    </ListCard>,
-  );
+test.each(['light', 'dark'] as const)(
+  '%s: ListCard splits its rows with hairlines, none above the first (spec 0011, covers: AC-5)',
+  async (mode) => {
+    mockColorScheme.mockReturnValue(mode);
+    await render(
+      <ListCard>
+        {['a', 'b', 'c'].map((name) => (
+          <ListRow key={name} title={name} accessibilityLabel={name} onPress={jest.fn()} />
+        ))}
+      </ListCard>,
+    );
 
-  const [first, ...rest] = screen.getAllByRole('link').map((row) => row.parent);
-  expect(first).not.toHaveStyle({ borderTopWidth: border.hairline });
-  rest.forEach((row) =>
-    expect(row).toHaveStyle({
-      borderTopWidth: border.hairline,
-      borderTopColor: themes.light.colors.divider,
-    }),
-  );
-});
+    const [first, ...rest] = screen.getAllByRole('link').map((row) => row.parent);
+    expect(first).not.toHaveStyle({ borderTopWidth: border.hairline });
+    rest.forEach((row) =>
+      expect(row).toHaveStyle({
+        borderTopWidth: border.hairline,
+        borderTopColor: themes[mode].colors.divider,
+      }),
+    );
+  },
+);
 
 test('ListRow gives the title the whole width at large text (spec 0011, covers: AC-18)', async () => {
   const chevronIsBesideTitle = async (fontScale: number) => {
@@ -431,33 +435,37 @@ test('ListRow gives the title the whole width at large text (spec 0011, covers: 
   expect(await chevronIsBesideTitle(sizes.rowStackFontScale)).toBe(false);
 });
 
-test('ListRow is one link: body title, small lines, learned check and chevron (spec 0011, covers: AC-13, AC-17, AC-18)', async () => {
-  const { colors } = themes.light;
-  const onPress = jest.fn();
-  await render(
-    <ListRow
-      title="Zaimki"
-      lines={['A1']}
-      learned
-      accessibilityLabel="Zaimki, A1"
-      onPress={onPress}
-    />,
-  );
+test.each(['light', 'dark'] as const)(
+  '%s: ListRow is one link: body title, small lines, learned check and chevron (spec 0011, covers: AC-13, AC-17, AC-18)',
+  async (mode) => {
+    mockColorScheme.mockReturnValue(mode);
+    const { colors } = themes[mode];
+    const onPress = jest.fn();
+    await render(
+      <ListRow
+        title="Zaimki"
+        lines={['A1']}
+        learned
+        accessibilityLabel="Zaimki, A1"
+        onPress={onPress}
+      />,
+    );
 
-  const row = screen.getByRole('link', { name: 'Zaimki, A1' });
-  expect(row).toHaveStyle({ minHeight: sizes.minTouch });
-  expect(screen.queryByRole('heading')).toBeNull();
-  expect(screen.getByText('Zaimki')).toHaveStyle({ fontSize: 17, color: colors.ink });
-  expect(screen.getByText('Zaimki').props.maxFontSizeMultiplier).toBeUndefined();
-  expect(screen.getByText('A1')).toHaveStyle({ fontSize: 13, color: colors.inkMuted });
-  expect(
-    screen
-      .getAllByTestId('icon', { includeHiddenElements: true })
-      .map(({ props }) => [props.name, props.tintColor]),
-  ).toEqual([
-    ['checkmark.circle.fill', colors.success],
-    ['chevron.right', colors.inkMuted],
-  ]);
-  await fireEvent.press(row);
-  expect(onPress).toHaveBeenCalledTimes(1);
-});
+    const row = screen.getByRole('link', { name: 'Zaimki, A1' });
+    expect(row).toHaveStyle({ minHeight: sizes.minTouch });
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(screen.getByText('Zaimki')).toHaveStyle({ fontSize: 17, color: colors.ink });
+    expect(screen.getByText('Zaimki').props.maxFontSizeMultiplier).toBeUndefined();
+    expect(screen.getByText('A1')).toHaveStyle({ fontSize: 13, color: colors.inkMuted });
+    expect(
+      screen
+        .getAllByTestId('icon', { includeHiddenElements: true })
+        .map(({ props }) => [props.name, props.tintColor]),
+    ).toEqual([
+      ['checkmark.circle.fill', colors.success],
+      ['chevron.right', colors.inkMuted],
+    ]);
+    await fireEvent.press(row);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  },
+);

@@ -13,8 +13,7 @@ test('is still listed, muted, and says so on screen and to VoiceOver', async () 
     <LessonRow
       topic={{ ...topic, isWritten: false }}
       learned={false}
-      lines={['Zaimki · A1']}
-      spoken={['Zaimki', 'poziom A1']}
+      facts={[{ line: 'Zaimki · A1', spoken: 'Zaimki, poziom A1' }]}
     />,
   );
 

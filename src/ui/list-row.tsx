@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { AppText } from './app-text';
 import { Icon, type SymbolName } from './icon';
 import { IconRow } from './icon-row';
+import { LearnedMark } from './learned-mark';
 import { sizes } from './theme';
 import { createThemedStyles, useThemedStyles } from './themed-styles';
 
@@ -70,11 +71,7 @@ export function ListRow({
   );
   const trailing = (
     <View style={styles.trailing}>
-      {learned && (
-        <View testID="learned-mark">
-          <Icon name="checkmark.circle.fill" color="success" size={sizes.check} />
-        </View>
-      )}
+      {learned && <LearnedMark />}
       <Icon name="chevron.right" color="inkMuted" />
     </View>
   );

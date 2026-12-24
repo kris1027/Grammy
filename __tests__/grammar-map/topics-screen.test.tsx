@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useColorScheme, useWindowDimensions } from 'react-native';
 
 import TopicsRoute from '@/app/(topics)/topics';
-import { listCategories, listTopics } from '@/features/lessons';
+import { listCategories, listTopicGroups } from '@/features/lessons';
 import { sizes, themes } from '@/ui/theme';
 
 // The first page of the `Tematy` tab, on the real catalog (spec 0011, AC-5).
@@ -22,7 +22,7 @@ jest.mock('expo-router', () => ({
 }));
 jest.mock('@/features/lessons', () => {
   const actual = jest.requireActual('@/features/lessons');
-  return { ...actual, listTopics: jest.fn(actual.listTopics) };
+  return { ...actual, listTopicGroups: jest.fn(actual.listTopicGroups) };
 });
 
 const actual = jest.requireActual<typeof import('@/features/lessons')>('@/features/lessons');
@@ -40,7 +40,7 @@ const icons = (node: ReturnType<typeof row>) =>
 
 beforeEach(() => {
   jest.mocked(useColorScheme).mockReturnValue('light');
-  jest.mocked(listTopics).mockImplementation(actual.listTopics);
+  jest.mocked(listTopicGroups).mockImplementation(actual.listTopicGroups);
   setFontScale(1);
 });
 
@@ -88,11 +88,12 @@ test.each(['light', 'dark'] as const)(
   'a category with no written lesson is muted and says so in %s (covers: AC-5, AC-17)',
   async (mode) => {
     jest.mocked(useColorScheme).mockReturnValue(mode);
-    jest
-      .mocked(listTopics)
-      .mockImplementation((id) =>
-        actual.listTopics(id).map((topic) => ({ ...topic, isWritten: id !== 'pronouns' })),
-      );
+    jest.mocked(listTopicGroups).mockImplementation(() =>
+      actual.listTopicGroups().map(({ category, topics }) => ({
+        category,
+        topics: topics.map((topic) => ({ ...topic, isWritten: category.id !== 'pronouns' })),
+      })),
+    );
     await render(<TopicsRoute />);
 
     const { inkMuted } = themes[mode].colors;

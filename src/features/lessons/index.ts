@@ -15,6 +15,7 @@ export type {
   TenseSlot,
   TenseTime,
   Topic,
+  TopicGroup,
   TopicStatus,
 } from './model/types';
 export type { CategoryId, TopicId } from './content/catalog';
@@ -28,6 +29,7 @@ export {
   listCategories,
   getCategory,
   listTopics,
+  listTopicGroups,
   getTopic,
   getLesson,
   getTenseGrid,
@@ -41,8 +43,10 @@ export type { BlockViewProps, SectionViewProps } from './views/block-view';
 export { InlineText } from './views/inline-text';
 export type { InlineTextProps } from './views/inline-text';
 export { plainText } from './views/plain-text';
-export { LEARNED_LABEL_PART, NOT_WRITTEN_CAPTION, TopicCard } from './views/topic-card';
+export { TopicCard } from './views/topic-card';
 export type { TopicCardProps } from './views/topic-card';
+export { NOT_WRITTEN_CAPTION, spokenLevel, topicLabel } from './views/topic-label';
+export type { TopicLabelParts } from './views/topic-label';
 // The one screen for every topic; progress wraps it for the route (spec 0006).
 export { LessonScreen } from './screens/lesson-screen';
 export type { LessonScreenProps } from './screens/lesson-screen';

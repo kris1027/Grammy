@@ -2,7 +2,7 @@ import type { TopicId } from './catalog';
 
 // Hidden words that search also looks at (spec 0011, AC-16): English forms and Polish names
 // you might think of, 3 to 10 per lesson, best one first. The word that matched is shown as
-// `pasuje: <word>`, so write each one as you want to read it. AI draft: you check it.
+// `pasuje: <word>`, so write each one as you want to read it. AI drafted, checked by the author.
 //
 // Leave out words already in the lesson's title or subtitle, they add nothing. The verbs of
 // `irregular-verbs` and `phrasal-verbs` are found through their tables, not here.

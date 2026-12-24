@@ -10,6 +10,7 @@ import {
   type TenseGrid,
   type TenseTime,
   type Topic,
+  type TopicGroup,
   type TopicStatus,
 } from './types';
 
@@ -18,6 +19,8 @@ export type CatalogQueries<Id extends string = string, CategoryId extends string
   /** Undefined for anything that is not a category id, whatever its type. */
   readonly getCategory: (id: unknown) => Category<CategoryId> | undefined;
   readonly listTopics: (categoryId: string) => readonly TopicStatus<Id>[];
+  /** Every category that has topics, each with them. */
+  readonly listTopicGroups: () => readonly TopicGroup<Id, CategoryId>[];
   readonly getTopic: (id: unknown) => Topic<Id> | undefined;
   readonly getLesson: (id: unknown) => LessonLookup<Id>;
   readonly getTenseGrid: () => TenseGrid<Id>;
@@ -63,6 +66,14 @@ export const createQueries = <Id extends string, CategoryId extends string>(
     return lesson === undefined ? { kind: 'not-written', topic } : { kind: 'ok', topic, lesson };
   };
 
+  const listTopics = (categoryId: string): readonly TopicStatus<Id>[] =>
+    topics.filter((topic) => topic.categoryId === categoryId).map(withStatus);
+
+  const listTopicGroups = (): readonly TopicGroup<Id, CategoryId>[] =>
+    categories
+      .map((category) => ({ category, topics: listTopics(category.id) }))
+      .filter((group) => group.topics.length > 0);
+
   const cellTopic = (time: TenseTime, aspect: TenseAspect): TopicStatus<Id> | undefined => {
     const topic = topics.find((t) => t.tense?.time === time && t.tense.aspect === aspect);
     return topic === undefined ? undefined : withStatus(topic);
@@ -86,8 +97,8 @@ export const createQueries = <Id extends string, CategoryId extends string>(
   return {
     listCategories: () => categories,
     getCategory: (id) => (typeof id === 'string' ? categoryById.get(id) : undefined),
-    listTopics: (categoryId) =>
-      topics.filter((topic) => topic.categoryId === categoryId).map(withStatus),
+    listTopics,
+    listTopicGroups,
     getTopic,
     getLesson,
     getTenseGrid,

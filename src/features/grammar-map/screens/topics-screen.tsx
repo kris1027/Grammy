@@ -1,6 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 
-import { listCategories, listTopics, type Category, type CategoryId } from '@/features/lessons';
+import {
+  listTopicGroups,
+  type CategoryId,
+  type TopicGroup,
+  type TopicId,
+} from '@/features/lessons';
 import { useProgress } from '@/features/progress';
 import { Heading } from '@/ui/heading';
 import { ListCard } from '@/ui/list-card';
@@ -19,17 +24,16 @@ const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({ page: { gap: spacing.lg, paddingTop: spacing.lg } }),
 );
 
-const hasRow = (category: Category<CategoryId>): category is Category<RowCategoryId> =>
-  category.id !== 'tenses';
+const hasRow = (
+  group: TopicGroup<TopicId, CategoryId>,
+): group is TopicGroup<TopicId, RowCategoryId> => group.category.id !== 'tenses';
 
 /** The first page of the `Tematy` tab: every category outside the tenses (spec 0011, AC-5). */
 export function TopicsScreen() {
   const styles = useThemedStyles(themed);
   const { isLearned } = useProgress();
-  const rows = listCategories()
+  const rows = listTopicGroups()
     .filter(hasRow)
-    .map((category) => ({ category, topics: listTopics(category.id) }))
-    .filter(({ topics }) => topics.length > 0)
     .map(({ category, topics }) => ({ category, counts: categoryCounts(topics, isLearned) }));
 
   return (

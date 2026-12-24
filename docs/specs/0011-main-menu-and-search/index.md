@@ -140,11 +140,11 @@ Each entry has 3 to 10, for example `articles: ['rodzajniki', 'przedimek określ
 | No result | typed text | the field's text, trimmed |
 | Announcement | the number | length of `items`, 500 ms after the last change (`SEARCH_ANNOUNCE_DELAY_MS`), with `announceForAccessibilityWithOptions` and `queue: true` so the keyboard echo does not cut it off |
 
-**The search field**: `headerSearchBarOptions` with `placeholder: 'Szukaj lekcji'`, `autoCapitalize: 'none'`, `hideWhenScrolling: false`, `obscureBackground: false`, `tintColor` `accentText` and `textColor` `ink`. The typed text lives in the search screen's state, which survives because tabs stay mounted. An empty `onChangeText` counts only while the search page is focused, or together with cancel. One that arrives as you leave the tab or open a lesson is ignored, and if the field came back empty, its `setText` puts the text back when the page gets focus.
+**The search field**: `headerSearchBarOptions` with `placeholder: 'Szukaj lekcji'`, `autoCapitalize: 'none'`, `hideWhenScrolling: false`, `hideNavigationBar: false`, `obscureBackground: false`, `tintColor` `accentText` and `textColor` `ink`. The page also sets `headerTransparent: false`: with a solid header that stays while you type, the list starts below it, so scrolling to 0 shows the first row fully. The typed text lives in the search screen's state, which survives because tabs stay mounted. An empty `onChangeText` counts only while the search page is focused, or together with cancel. One that arrives as you leave the tab or open a lesson is ignored, and if the field came back empty, its `setText` puts the text back when the page gets focus.
 
 **Key invariants**:
 - The catalog is the only list of topics. A new lesson needs one keywords entry and shows up in search by itself.
-- Imports flow `app → features → ui`. `search` and `tense-map` import only the lessons and progress doors, `src/ui`, React, React Native and `expo-router`. Nothing imports them except `src/app`.
+- Imports flow `app → features → ui`. `search` and `tense-map` import only the lessons and progress doors, `src/ui`, React, React Native and `expo-router`. The one exception: `search` may `import type` from `react-native-screens`, for the commands of the native field. Nothing imports them except `src/app`.
 - A lesson that is not written yet still appears, with a muted title and the line `Lekcja jeszcze niegotowa`.
 - Nothing about search is stored, and `src/features/progress` stays the one storage door.
 

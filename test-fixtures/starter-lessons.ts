@@ -44,6 +44,7 @@ export const {
   listCategories,
   getCategory,
   listTopics,
+  listTopicGroups,
   getTopic,
   getLesson,
   getTenseGrid,

@@ -123,6 +123,7 @@ One file each, named exports.
 | `IconRow` | The inside of a card with an `IconTile`: tile, text, then an optional `trailing` part such as a chevron. At `rowStackFontScale` and above the tile and `trailing` move above the text |
 | `ListCard` | The grouped list: a flush `Card` around `ListRow`s, with a hairline between them |
 | `ListRow` | One pressable row, `role="link"`, at least `minTouch` tall. The title is `body` and not a heading, so it scales fully; extra `lines` are `caption`. Optional `icon` (an `IconTile` through `IconRow`), `muted` (grey title and tile), `learned` (the green check), and always a chevron. At `rowStackFontScale` and above a row with no icon moves the check and chevron under the text, so a long word gets the whole width. Pressed lowers opacity to 0.6. The caller gives the whole `accessibilityLabel`, learned state included |
+| `LearnedMark` | The green check of a learned lesson, on `ListRow` and `TopicCard`. Decorative: the row or card says `nauczone` in its label |
 | `Icon` | An SF Symbol (`expo-symbols`), tinted from the theme, decorative unless given a Polish `label` |
 | `TextLink` | A standalone underlined `accentText` link, at least `minTouch` tall; pressed lowers opacity to 0.6. The `role="link"` sits on a `Pressable`, because iOS reads a lone `Text` with that role as static text. Links inside a paragraph stay nested `Text` (see Inline markup) |
 
@@ -149,7 +150,7 @@ Numbered section: `SectionView` with `number` puts a `SectionNumber` (hidden fro
 `TopicCard`: a `Pressable` around a `Card` (`accent` or `plain`), with a level 3 heading, the subtitle in `subhead`, an optional `summary` in `subhead`, and a `chevron.right` in `inkMuted`. One element, `role="link"`, labelled `<title>, <subtitle>`. Pressed lowers opacity to 0.6. An id not in the catalog renders nothing.
 
 - Not written: the title turns `inkMuted` and a `caption` line says `Lekcja jeszcze niegotowa` (also in the label).
-- `learned`: a `check` size `checkmark.circle.fill` in `success` at the end of the title row, and `, nauczone` at the end of the label. The word is not drawn.
+- `learned`: a `LearnedMark` (a `check` size `checkmark.circle.fill` in `success`) at the end of the title row, and `, nauczone` at the end of the label. The word is not drawn.
 - `showLevel` (spec 0009, only the category page): a `Chip` with the bare level under the subtitle, and the label `<title>, <subtitle>, poziom <level>, lekcja jeszcze niegotowa, <summary>`, leaving out parts that do not apply.
 - `layout="tile"` (spec 0005): no chevron, and it fills its cell's height, for grids where two tiles share a row. A tile takes no `eyebrow`.
 - `eyebrow` (the start card): a small capital heading inside the card. The heading and the link are two VoiceOver elements, and a tap anywhere on the card opens the topic.
