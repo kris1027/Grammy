@@ -90,6 +90,12 @@ export type TopicStatus<Id extends string = string> = Topic<Id> & {
   readonly isWritten: boolean;
 };
 
+/** A category with its topics, in screen order. */
+export type TopicGroup<Id extends string = string, CategoryId extends string = string> = {
+  readonly category: Category<CategoryId>;
+  readonly topics: readonly TopicStatus<Id>[];
+};
+
 export type TenseGrid<Id extends string = string> = Readonly<
   Record<TenseTime, Readonly<Record<TenseAspect, TopicStatus<Id> | undefined>>>
 >;

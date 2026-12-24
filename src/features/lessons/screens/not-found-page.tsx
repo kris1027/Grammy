@@ -1,10 +1,12 @@
-import { Link, Stack } from 'expo-router';
+import { Stack } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { Heading } from '@/ui/heading';
 import { Screen, UNDER_HEADER_EDGES } from '@/ui/screen';
 import { TextLink } from '@/ui/text-link';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
+
+import { openFirstPage } from './open-first-page';
 
 export const BACK_HOME = 'Wróć do strony głównej';
 
@@ -28,9 +30,7 @@ export function NotFoundPage({ title }: NotFoundPageProps) {
       <Stack.Screen options={{ title: '' }} />
       <View style={styles.page}>
         <Heading level={1}>{title}</Heading>
-        <Link href="/" dismissTo asChild>
-          <TextLink>{BACK_HOME}</TextLink>
-        </Link>
+        <TextLink onPress={() => openFirstPage('/')}>{BACK_HOME}</TextLink>
       </View>
     </Screen>
   );

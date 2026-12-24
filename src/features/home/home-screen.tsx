@@ -1,8 +1,7 @@
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import { CategoryList } from '@/features/grammar-map';
-import { getTopic, GUIDE_TOPIC_ID, InlineText, TopicCard, type TopicId } from '@/features/lessons';
+import { getTopic, GUIDE_TOPIC_ID, InlineText, openTopic, TopicCard } from '@/features/lessons';
 import { useProgress } from '@/features/progress';
 import { Heading } from '@/ui/heading';
 import { Screen } from '@/ui/screen';
@@ -23,9 +22,6 @@ import {
 } from './home-copy';
 import { startBlockFor, writtenTopicOrder } from './start-block';
 import { GuideCard } from './views/guide-card';
-import { TenseMap } from './views/tense-map';
-
-export const openTopic = (id: TopicId) => router.push({ pathname: '/lesson/[id]', params: { id } });
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
@@ -40,7 +36,7 @@ const START_COPY = {
   next: { heading: NEXT_HEADING, labelPrefix: NEXT_CARD_LABEL_PREFIX },
 } as const;
 
-/** The front door: title, start card, intro, the tense map (spec 0005) and the category cards (spec 0009). */
+/** The first page of the `Start` tab: title, start card, intro and the tense picker card (spec 0011, AC-3). */
 export function HomeScreen() {
   const styles = useThemedStyles(themed);
   const { lastTopicId, isLearned } = useProgress();
@@ -85,8 +81,6 @@ export function HomeScreen() {
           </View>
           <GuideCard onPress={() => router.push('/choose-tense')} />
         </View>
-        <TenseMap onOpenTopic={openTopic} isLearned={isLearned} />
-        <CategoryList />
       </View>
     </Screen>
   );

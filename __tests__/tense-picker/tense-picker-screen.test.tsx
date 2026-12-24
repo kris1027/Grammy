@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import type { ReactNode, RefObject } from 'react';
 import { AccessibilityInfo, useColorScheme } from 'react-native';
 
-import TensePickerRoute from '@/app/choose-tense';
+import TensePickerRoute from '@/app/(start)/choose-tense';
 import { getLessonExample, getTenseGrid, getTopic } from '@/features/lessons';
 import { ProgressProvider } from '@/features/progress';
 import { ANNOUNCE_DELAY_MS } from '@/features/tense-picker/pick-tense';

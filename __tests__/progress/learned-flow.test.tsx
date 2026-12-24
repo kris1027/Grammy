@@ -4,12 +4,11 @@ import { router } from 'expo-router';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { useColorScheme } from 'react-native';
 
-import RootLayout from '@/app/_layout';
-import CategoryRoute from '@/app/category/[id]';
-import HomeScreen from '@/app/index';
-import LessonRoute from '@/app/lesson/[id]';
 import { PROGRESS_KEY } from '@/features/progress/storage';
 import { themes } from '@/ui/theme';
+
+import { appRoutes } from '../../test-fixtures/app-routes';
+import { currentTab, currentTabNode, goToTab } from '../../test-fixtures/current-tab';
 
 // All 12 tenses are written now; this file tests unwritten tenses, so it keeps the
 // starter lesson set (feature 7).
@@ -22,14 +21,7 @@ jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
   default: jest.fn(),
 }));
 
-const routes = {
-  _layout: RootLayout,
-  index: HomeScreen,
-  'category/[id]': CategoryRoute,
-  'lesson/[id]': LessonRoute,
-};
-
-const open = (path: string) => renderRouter(routes, { initialUrl: path });
+const open = (path: string) => renderRouter(appRoutes, { initialUrl: path });
 const back = () =>
   act(async () => {
     router.back();
@@ -42,12 +34,12 @@ const saved = () => {
 };
 const seed = (value: unknown) => Storage.setItemSync(PROGRESS_KEY, JSON.stringify(value));
 
-const markButton = () => screen.getByRole('button', { name: 'Oznacz jako nauczone' });
-const learnedButton = () => screen.getByRole('button', { name: 'Nauczone' });
+const markButton = () => currentTab().getByRole('button', { name: 'Oznacz jako nauczone' });
+const learnedButton = () => currentTab().getByRole('button', { name: 'Nauczone' });
 
 /** Labels of headings and buttons, in screen order, so position can be checked. */
 const outline = () =>
-  screen.container
+  currentTabNode()
     .queryAll(
       (node) =>
         typeof node.type === 'string' &&
@@ -66,10 +58,9 @@ afterEach(() => {
 
 test('mark a lesson, go home: tile, next lesson card, count and storage agree (covers: AC-1, AC-2, AC-3, AC-4, AC-5, AC-6)', async () => {
   await open('/');
-  expect(screen.getByRole('heading', { name: 'Zacznij tutaj' })).toBeOnTheScreen();
-  expect(screen.getByText('Nauczone: 0 z 4 gotowych lekcji')).toBeOnTheScreen();
+  expect(currentTab().getByRole('heading', { name: 'Zacznij tutaj' })).toBeOnTheScreen();
 
-  await fireEvent.press(screen.getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
+  await fireEvent.press(currentTab().getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
   const icon = within(markButton()).getByTestId('icon', { includeHiddenElements: true });
   expect(icon.props.name).toBe('circle');
   expect(icon.props.tintColor).toBe(themes.light.colors.onAccent);
@@ -88,18 +79,21 @@ test('mark a lesson, go home: tile, next lesson card, count and storage agree (c
   await back();
 
   expect(screen).toHavePathname('/');
-  expect(screen.queryByRole('heading', { name: 'Zacznij tutaj' })).toBeNull();
-  expect(screen.queryByRole('heading', { name: 'Kontynuuj' })).toBeNull();
-  expect(screen.getByRole('heading', { name: 'Następna lekcja' })).toBeOnTheScreen();
+  expect(currentTab().queryByRole('heading', { name: 'Zacznij tutaj' })).toBeNull();
+  expect(currentTab().queryByRole('heading', { name: 'Kontynuuj' })).toBeNull();
+  expect(currentTab().getByRole('heading', { name: 'Następna lekcja' })).toBeOnTheScreen();
   expect(
-    screen.getByRole('link', { name: 'Następna lekcja: Present Continuous' }),
+    currentTab().getByRole('link', { name: 'Następna lekcja: Present Continuous' }),
   ).toBeOnTheScreen();
+  // The next lesson card is never learned.
+  expect(currentTab().queryAllByTestId('learned-mark')).toHaveLength(0);
+
+  await goToTab('/tenses');
   expect(
-    screen.getByRole('link', { name: 'Present Simple, czas teraźniejszy prosty, nauczone' }),
+    currentTab().getByRole('link', { name: 'Present Simple, czas teraźniejszy prosty, nauczone' }),
   ).toBeOnTheScreen();
-  expect(screen.getByText('Nauczone: 1 z 4 gotowych lekcji')).toBeOnTheScreen();
-  // Only the tile: the next lesson card is never learned.
-  expect(screen.getAllByTestId('learned-mark')).toHaveLength(1);
+  expect(currentTab().getByText('Nauczone: 1 z 4 gotowych lekcji')).toBeOnTheScreen();
+  expect(currentTab().getAllByTestId('learned-mark')).toHaveLength(1);
 });
 
 test('the button sits after the last section and before Zobacz też (covers: AC-1)', async () => {
@@ -114,8 +108,8 @@ test('the button sits after the last section and before Zobacz też (covers: AC-
 
 test('a second tap unmarks everywhere and in storage, with no dialog (covers: AC-1, AC-2)', async () => {
   seed({ version: 1, learned: [{ topicId: 'present-simple', learnedAt: AT }] });
-  await open('/');
-  await fireEvent.press(screen.getByRole('link', { name: /^Present Simple, .*, nauczone$/ }));
+  await open('/tenses');
+  await fireEvent.press(currentTab().getByRole('link', { name: /^Present Simple, .*, nauczone$/ }));
 
   await fireEvent.press(learnedButton());
 
@@ -124,9 +118,9 @@ test('a second tap unmarks everywhere and in storage, with no dialog (covers: AC
 
   await back();
 
-  expect(screen.queryAllByTestId('learned-mark')).toHaveLength(0);
-  expect(screen.queryByText('Nauczone')).toBeNull();
-  expect(screen.getByText('Nauczone: 0 z 4 gotowych lekcji')).toBeOnTheScreen();
+  expect(currentTab().queryAllByTestId('learned-mark')).toHaveLength(0);
+  expect(currentTab().queryByText('Nauczone')).toBeNull();
+  expect(currentTab().getByText('Nauczone: 0 z 4 gotowych lekcji')).toBeOnTheScreen();
 });
 
 test('after a restart the marks and Kontynuuj are there on the first render (covers: AC-5, AC-6)', async () => {
@@ -140,19 +134,26 @@ test('after a restart the marks and Kontynuuj are there on the first render (cov
   });
   await open('/');
 
-  expect(screen.queryByRole('heading', { name: 'Zacznij tutaj' })).toBeNull();
-  expect(screen.getByRole('link', { name: 'Kontynuuj lekcję: Future Simple' })).toBeOnTheScreen();
-  // Articles is learned but is not a tense, so it does not count (AC-3).
-  expect(screen.getByText('Nauczone: 1 z 4 gotowych lekcji')).toBeOnTheScreen();
-  // Its category card counts it instead (spec 0009, AC-4).
+  expect(currentTab().queryByRole('heading', { name: 'Zacznij tutaj' })).toBeNull();
   expect(
-    screen.getByRole('link', { name: /^Rzeczowniki.*Nauczone: 1 z 1 gotowej lekcji/ }),
+    currentTab().getByRole('link', { name: 'Kontynuuj lekcję: Future Simple' }),
   ).toBeOnTheScreen();
 
-  await fireEvent.press(screen.getByRole('link', { name: 'Kontynuuj lekcję: Future Simple' }));
+  await fireEvent.press(
+    currentTab().getByRole('link', { name: 'Kontynuuj lekcję: Future Simple' }),
+  );
 
   expect(screen).toHavePathname('/lesson/future-simple');
-  expect(screen.getByRole('heading', { name: 'Future Simple' })).toBeOnTheScreen();
+  expect(currentTab().getByRole('heading', { name: 'Future Simple' })).toBeOnTheScreen();
+
+  // Articles is learned but is not a tense, so the map does not count it (AC-3).
+  await goToTab('/tenses');
+  expect(currentTab().getByText('Nauczone: 1 z 4 gotowych lekcji')).toBeOnTheScreen();
+  // Its row on the topics page counts it instead (spec 0009, AC-4).
+  await goToTab('/topics');
+  expect(
+    currentTab().getByRole('link', { name: /^Rzeczowniki.*Nauczone: 1 z 1 gotowej lekcji/ }),
+  ).toBeOnTheScreen();
 });
 
 test('a learned last lesson offers the next unlearned written one, skipping learned and unwritten (covers: AC-5)', async () => {
@@ -166,14 +167,16 @@ test('a learned last lesson offers the next unlearned written one, skipping lear
   });
   await open('/');
 
-  expect(screen.getByRole('heading', { name: 'Następna lekcja' })).toBeOnTheScreen();
-  await fireEvent.press(screen.getByRole('link', { name: 'Następna lekcja: Past Simple' }));
+  expect(currentTab().getByRole('heading', { name: 'Następna lekcja' })).toBeOnTheScreen();
+  await fireEvent.press(currentTab().getByRole('link', { name: 'Następna lekcja: Past Simple' }));
 
   expect(screen).toHavePathname('/lesson/past-simple');
   expect(saved()).toMatchObject({ lastTopicId: 'past-simple' });
 
   await back();
-  expect(screen.getByRole('link', { name: 'Kontynuuj lekcję: Past Simple' })).toBeOnTheScreen();
+  expect(
+    currentTab().getByRole('link', { name: 'Kontynuuj lekcję: Past Simple' }),
+  ).toBeOnTheScreen();
 });
 
 test('from the last written lesson the next one wraps to the start (covers: AC-5)', async () => {
@@ -188,7 +191,7 @@ test('from the last written lesson the next one wraps to the start (covers: AC-5
   await open('/');
 
   expect(
-    screen.getByRole('link', { name: 'Następna lekcja: Present Continuous' }),
+    currentTab().getByRole('link', { name: 'Następna lekcja: Present Continuous' }),
   ).toBeOnTheScreen();
 });
 
@@ -209,9 +212,10 @@ test('with every written lesson learned there is no start block (covers: AC-5)',
   const order = outline();
   expect(order.slice(0, 1)).toEqual(['Gramatyka angielska']);
   for (const name of ['Zacznij tutaj', 'Kontynuuj', 'Następna lekcja']) {
-    expect(screen.queryByRole('heading', { name })).toBeNull();
+    expect(currentTab().queryByRole('heading', { name })).toBeNull();
   }
-  expect(screen.getByText('Nauczone: 4 z 4 gotowych lekcji')).toBeOnTheScreen();
+  await goToTab('/tenses');
+  expect(currentTab().getByText('Nauczone: 4 z 4 gotowych lekcji')).toBeOnTheScreen();
 });
 
 test('unmarking the last lesson brings Kontynuuj back at once (covers: AC-5)', async () => {
@@ -221,22 +225,29 @@ test('unmarking the last lesson brings Kontynuuj back at once (covers: AC-5)', a
     lastTopicId: 'past-simple',
   });
   await open('/');
-  expect(screen.getByRole('link', { name: 'Następna lekcja: Future Simple' })).toBeOnTheScreen();
+  expect(
+    currentTab().getByRole('link', { name: 'Następna lekcja: Future Simple' }),
+  ).toBeOnTheScreen();
 
-  await fireEvent.press(screen.getByRole('link', { name: /^Past Simple, .*, nauczone$/ }));
+  await goToTab('/tenses');
+  await fireEvent.press(currentTab().getByRole('link', { name: /^Past Simple, .*, nauczone$/ }));
   await fireEvent.press(learnedButton());
   await back();
+  await goToTab('/');
 
-  expect(screen.queryByRole('heading', { name: 'Następna lekcja' })).toBeNull();
-  expect(screen.getByRole('link', { name: 'Kontynuuj lekcję: Past Simple' })).toBeOnTheScreen();
+  expect(currentTab().queryByRole('heading', { name: 'Następna lekcja' })).toBeNull();
+  expect(
+    currentTab().getByRole('link', { name: 'Kontynuuj lekcję: Past Simple' }),
+  ).toBeOnTheScreen();
 });
 
 test('a broken saved value starts fresh (covers: AC-5, AC-7)', async () => {
   Storage.setItemSync(PROGRESS_KEY, 'not json');
   await open('/');
 
-  expect(screen.getByRole('heading', { name: 'Zacznij tutaj' })).toBeOnTheScreen();
-  expect(screen.getByText('Nauczone: 0 z 4 gotowych lekcji')).toBeOnTheScreen();
+  expect(currentTab().getByRole('heading', { name: 'Zacznij tutaj' })).toBeOnTheScreen();
+  await goToTab('/tenses');
+  expect(currentTab().getByText('Nauczone: 0 z 4 gotowych lekcji')).toBeOnTheScreen();
 });
 
 test.each(['/lesson/present-perfect', '/lesson/nope'])(
@@ -245,16 +256,18 @@ test.each(['/lesson/present-perfect', '/lesson/nope'])(
     seed({ version: 1, learned: [], lastTopicId: 'past-simple' });
     await open(path);
 
-    expect(screen.queryByRole('button', { name: 'Oznacz jako nauczone' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Nauczone' })).toBeNull();
+    expect(currentTab().queryByRole('button', { name: 'Oznacz jako nauczone' })).toBeNull();
+    expect(currentTab().queryByRole('button', { name: 'Nauczone' })).toBeNull();
     expect(saved()).toEqual({ version: 1, learned: [], lastTopicId: 'past-simple' });
   },
 );
 
 test('going back to a lesson underneath does not change the last lesson (covers: AC-4)', async () => {
   await open('/');
-  await fireEvent.press(screen.getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
-  await fireEvent.press(screen.getByRole('link', { name: 'Past Simple, czas przeszły prosty' }));
+  await fireEvent.press(currentTab().getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
+  await fireEvent.press(
+    currentTab().getByRole('link', { name: 'Past Simple, czas przeszły prosty' }),
+  );
   expect(saved()).toMatchObject({ lastTopicId: 'past-simple' });
 
   await back();
@@ -262,13 +275,15 @@ test('going back to a lesson underneath does not change the last lesson (covers:
   expect(saved()).toMatchObject({ lastTopicId: 'past-simple' });
 
   await back();
-  expect(screen.getByRole('link', { name: 'Kontynuuj lekcję: Past Simple' })).toBeOnTheScreen();
+  expect(
+    currentTab().getByRole('link', { name: 'Kontynuuj lekcję: Past Simple' }),
+  ).toBeOnTheScreen();
 });
 
 test('an inline link makes that lesson the last one (covers: AC-4)', async () => {
   await open('/lesson/present-simple');
 
-  await fireEvent.press(screen.getByRole('link', { name: 'Present Continuous' }));
+  await fireEvent.press(currentTab().getByRole('link', { name: 'Present Continuous' }));
 
   expect(saved()).toMatchObject({ lastTopicId: 'present-continuous' });
 });
@@ -278,22 +293,24 @@ test('a learned topic shows its mark on a Zobacz też card (covers: AC-2)', asyn
   await open('/lesson/present-simple');
 
   expect(
-    screen.getByRole('link', { name: 'Past Simple, czas przeszły prosty, nauczone' }),
+    currentTab().getByRole('link', { name: 'Past Simple, czas przeszły prosty, nauczone' }),
   ).toBeOnTheScreen();
   expect(
-    screen.getByRole('link', { name: 'Present Continuous, czas teraźniejszy ciągły' }),
+    currentTab().getByRole('link', { name: 'Present Continuous, czas teraźniejszy ciągły' }),
   ).toBeOnTheScreen();
 });
 
 test('marking in a lesson updates its Zobacz też cards in the lesson underneath (covers: AC-2)', async () => {
   await open('/lesson/present-simple');
-  await fireEvent.press(screen.getByRole('link', { name: 'Past Simple, czas przeszły prosty' }));
+  await fireEvent.press(
+    currentTab().getByRole('link', { name: 'Past Simple, czas przeszły prosty' }),
+  );
   await fireEvent.press(markButton());
 
   await back();
 
   expect(
-    screen.getByRole('link', { name: 'Past Simple, czas przeszły prosty, nauczone' }),
+    currentTab().getByRole('link', { name: 'Past Simple, czas przeszły prosty, nauczone' }),
   ).toBeOnTheScreen();
 });
 
@@ -324,36 +341,39 @@ test.each(['light', 'dark'] as const)(
     expect(check.props.name).toBe('checkmark.circle.fill');
     expect(check.props.tintColor).toBe(colors.success);
     expect(learnedButton()).toHaveStyle({ backgroundColor: colors.successSoft, borderRadius: 14 });
-    expect(screen.getByText('Nauczone')).toHaveStyle({ color: colors.ink, fontWeight: '600' });
+    expect(currentTab().getByText('Nauczone')).toHaveStyle({
+      color: colors.ink,
+      fontWeight: '600',
+    });
 
     // Undone, it is orange again (spec 0010, covers: AC-18).
     await fireEvent.press(learnedButton());
     expect(markButton()).toHaveStyle({ backgroundColor: colors.accent, borderRadius: 14 });
-    expect(screen.getByText('Oznacz jako nauczone')).toHaveStyle({ color: colors.onAccent });
+    expect(currentTab().getByText('Oznacz jako nauczone')).toHaveStyle({ color: colors.onAccent });
   },
 );
 
-test('marking a lesson opened from a category updates the page and the home card (covers: spec 0009 AC-10)', async () => {
-  await open('/');
-  await fireEvent.press(screen.getByRole('link', { name: /^Rzeczowniki i przedimki/ }));
+test('marking a lesson opened from a category updates the page and the topics row (covers: spec 0009 AC-10)', async () => {
+  await open('/topics');
+  await fireEvent.press(currentTab().getByRole('link', { name: /^Rzeczowniki i przedimki/ }));
   expect(screen).toHavePathname('/category/nouns-and-articles');
-  expect(screen.getByText('Nauczone: 0 z 1 gotowej lekcji')).toBeOnTheScreen();
+  expect(currentTab().getByText('Nauczone: 0 z 1 gotowej lekcji')).toBeOnTheScreen();
 
-  await fireEvent.press(screen.getByRole('link', { name: /^a, an, the, przedimki/ }));
+  await fireEvent.press(currentTab().getByRole('link', { name: /^a, an, the, przedimki/ }));
   expect(screen).toHavePathname('/lesson/articles');
   await fireEvent.press(markButton());
 
   await back();
   expect(screen).toHavePathname('/category/nouns-and-articles');
-  expect(screen.getByText('Nauczone: 1 z 1 gotowej lekcji')).toBeOnTheScreen();
+  expect(currentTab().getByText('Nauczone: 1 z 1 gotowej lekcji')).toBeOnTheScreen();
   expect(
-    screen.getByRole('link', { name: /^a, an, the, przedimki.*, nauczone$/ }),
+    currentTab().getByRole('link', { name: /^a, an, the, przedimki.*, nauczone$/ }),
   ).toBeOnTheScreen();
 
   await back();
-  expect(screen).toHavePathname('/');
+  expect(screen).toHavePathname('/topics');
   expect(
-    screen.getByRole('link', { name: /^Rzeczowniki.*Nauczone: 1 z 1 gotowej lekcji/ }),
+    currentTab().getByRole('link', { name: /^Rzeczowniki.*Nauczone: 1 z 1 gotowej lekcji/ }),
   ).toBeOnTheScreen();
   expect(saved()).toEqual({
     version: 1,

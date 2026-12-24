@@ -1,12 +1,12 @@
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { NativeTabs } from 'expo-router/native-tabs';
 import { StatusBar } from 'expo-status-bar';
 
 import { ProgressProvider } from '@/features/progress';
-import { PICKER_TITLE } from '@/features/tense-picker';
 import { useTheme } from '@/ui/use-theme';
 
 export default function RootLayout() {
-  const { scheme, colors, typeScale } = useTheme();
+  const { scheme, colors } = useTheme();
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
 
   return (
@@ -25,26 +25,29 @@ export default function RootLayout() {
           },
         }}
       >
-        <Stack
-          screenOptions={{
-            headerShown: true,
-            headerStyle: { backgroundColor: colors.page },
-            headerShadowVisible: false,
-            headerTintColor: colors.accentText,
-            headerTitleStyle: {
-              fontSize: typeScale.headline.fontSize,
-              fontWeight: typeScale.headline.fontWeight,
-              color: colors.ink,
-            },
-            headerBackTitle: 'Wstecz',
-            headerBackButtonDisplayMode: 'default',
-          }}
+        <NativeTabs
+          minimizeBehavior="onScrollDown"
+          tintColor={colors.accentText}
+          iconColor={{ default: colors.inkMuted }}
+          labelStyle={{ default: { color: colors.inkMuted } }}
         >
-          <Stack.Screen name="index" options={{ headerShown: false }} />
-          <Stack.Screen name="lesson/[id]" options={{ title: '' }} />
-          <Stack.Screen name="category/[id]" options={{ title: '' }} />
-          <Stack.Screen name="choose-tense" options={{ title: PICKER_TITLE }} />
-        </Stack>
+          <NativeTabs.Trigger name="(start)">
+            <NativeTabs.Trigger.Icon sf="house" />
+            <NativeTabs.Trigger.Label>Start</NativeTabs.Trigger.Label>
+          </NativeTabs.Trigger>
+          <NativeTabs.Trigger name="(tenses)">
+            <NativeTabs.Trigger.Icon sf="clock" />
+            <NativeTabs.Trigger.Label>Czasy</NativeTabs.Trigger.Label>
+          </NativeTabs.Trigger>
+          <NativeTabs.Trigger name="(topics)">
+            <NativeTabs.Trigger.Icon sf="square.grid.2x2" />
+            <NativeTabs.Trigger.Label>Tematy</NativeTabs.Trigger.Label>
+          </NativeTabs.Trigger>
+          {/* Last, so iOS sets it apart. iOS draws its icon and names it in the app language. */}
+          <NativeTabs.Trigger name="(search)" role="search">
+            <NativeTabs.Trigger.Label>Szukaj</NativeTabs.Trigger.Label>
+          </NativeTabs.Trigger>
+        </NativeTabs>
         <StatusBar style="auto" />
       </ThemeProvider>
     </ProgressProvider>

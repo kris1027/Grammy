@@ -8,7 +8,7 @@ Learned marks and resume: which lessons you marked as learned and the last lesso
 - `model/progress.ts`: the saved shape (`{ version: 1, learned, lastTopicId? }`) plus pure functions (`parseProgress`, `serializeProgress`, `toggleLearned`, `recordOpened`, `isLearned`). No React, no storage.
 - `storage.ts`: the only file in the app that imports `expo-sqlite/kv-store`. One key, `PROGRESS_KEY` (`grammy.progress`), read and written with the sync calls.
 - `progress-provider.tsx`: `ProgressProvider`, mounted once in `src/app/_layout.tsx`. It reads storage once at launch (a lazy sync read, so the first frame shows saved state) and writes only when the saved text changes. `useProgress()` outside the provider gives the first launch state, it never throws.
-- `screens/lesson-with-progress.tsx`: `LessonWithProgressScreen`, re-exported by the thin route `src/app/lesson/[id].tsx`. It wraps `LessonScreen` from lessons and fills in the learned button and `recordOpened`.
+- `screens/lesson-with-progress.tsx`: `LessonWithProgressScreen`, re-exported by the thin route `src/app/(start,tenses,topics,search)/lesson/[id].tsx`. It wraps `LessonScreen` from lessons and fills in the learned button and `recordOpened`.
 - `views/learned-button.tsx`: the `Oznacz jako nauczone` / `Nauczone` toggle at the end of a lesson.
 - `progress-copy.ts`: every Polish string in this folder.
 

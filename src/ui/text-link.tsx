@@ -18,7 +18,6 @@ const themed = createThemedStyles(({ sizes }) =>
 /**
  * A standalone underlined text link, at least `minTouch` tall. The link role sits on a
  * `Pressable`, because iOS reads a lone `Text` with `role="link"` as static text.
- * Wrap it in expo-router's `<Link asChild>` to navigate.
  */
 export function TextLink({ children, ...rest }: TextLinkProps) {
   const styles = useThemedStyles(themed);

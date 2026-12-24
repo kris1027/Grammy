@@ -2,11 +2,10 @@ import { fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { useColorScheme } from 'react-native';
 
-import RootLayout from '@/app/_layout';
-import CategoryRoute from '@/app/category/[id]';
-import HomeScreen from '@/app/index';
-import LessonRoute from '@/app/lesson/[id]';
 import { NOT_WRITTEN_TEXT } from '@/features/lessons/screens/lesson-screen';
+
+import { appRoutes } from '../../test-fixtures/app-routes';
+import { currentTab } from '../../test-fixtures/current-tab';
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
   __esModule: true,
@@ -25,13 +24,6 @@ jest.mock('@/features/lessons/views/queries', () => {
   return createQueries(categories, topics, withoutPair3);
 });
 
-const routes = {
-  _layout: RootLayout,
-  index: HomeScreen,
-  'category/[id]': CategoryRoute,
-  'lesson/[id]': LessonRoute,
-};
-
 beforeEach(() => {
   jest.mocked(useColorScheme).mockReturnValue('light');
 });
@@ -42,22 +34,22 @@ afterEach(() => {
 });
 
 test('a missing comparison shows a not written card that opens the not written page (covers: AC-13)', async () => {
-  await renderRouter(routes, { initialUrl: '/category/tense-guide' });
+  await renderRouter(appRoutes, { initialUrl: '/category/tense-guide' });
 
-  const card = screen.getByRole('link', {
+  const card = currentTab().getByRole('link', {
     name: 'will czy going to?, poziom A2, lekcja jeszcze niegotowa, Decyzja w chwili mówienia czy wcześniejszy plan',
   });
   await fireEvent.press(card);
 
   expect(screen).toHavePathname('/lesson/will-vs-going-to');
-  expect(screen.getByText(NOT_WRITTEN_TEXT)).toBeOnTheScreen();
+  expect(currentTab().getByText(NOT_WRITTEN_TEXT)).toBeOnTheScreen();
 });
 
 test('a link to a missing comparison opens the not written page (covers: AC-13)', async () => {
-  await renderRouter(routes, { initialUrl: '/lesson/future-simple' });
+  await renderRouter(appRoutes, { initialUrl: '/lesson/future-simple' });
 
-  await fireEvent.press(screen.getAllByRole('link', { name: /^will czy going to\?/ })[0]!);
+  await fireEvent.press(currentTab().getAllByRole('link', { name: /^will czy going to\?/ })[0]!);
 
   expect(screen).toHavePathname('/lesson/will-vs-going-to');
-  expect(screen.getByText(NOT_WRITTEN_TEXT)).toBeOnTheScreen();
+  expect(currentTab().getByText(NOT_WRITTEN_TEXT)).toBeOnTheScreen();
 });

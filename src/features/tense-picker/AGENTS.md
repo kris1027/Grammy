@@ -4,7 +4,7 @@ The two question tense picker at route `/choose-tense`: `Kiedy to się dzieje?` 
 
 ## Layout
 
-- `index.ts`: the only door. Exports `TensePickerScreen` (re-exported by the thin route `src/app/choose-tense.tsx`) and `PICKER_TITLE` (the native header title in `src/app/_layout.tsx`).
+- `index.ts`: the only door. Exports `TensePickerScreen` (re-exported by the thin route `src/app/(start)/choose-tense.tsx`) and `PICKER_TITLE` (the native header title in `src/app/(start,tenses,topics,search)/_layout.tsx`).
 - `pick-tense.ts`: `pickTense(grid, answers)`, a pure function returning `incomplete`, `empty` or `ok` with the topic. The result is derived every render from `getTenseGrid()`, never stored and never a hand written lookup. Also `ANNOUNCE_DELAY_MS`, the pause before VoiceOver hears the result.
 - `picker-copy.ts`: every Polish string on the screen, `TIME_HINTS` and `VIEW_CHOICES` (name, English aspect name, one line, one example per aspect). Change copy here, not in the views.
 - `screens/tense-picker-screen.tsx`: holds the two answers in `useState`, scrolls the result into view through `Screen`'s `scrollRef` (no animation with Reduce Motion), and announces `Pasuje: <tense>`.

@@ -37,6 +37,7 @@ Stored in `docs/specs/`, one folder each: `docs/specs/NNNN-title/index.md`. Scop
 
 - **Functional style**: pure functions and plain, immutable data (`const`, `readonly`, `as const`). No classes where a function works, no shared mutable state, side effects only at the edges.
 - **Folders by feature**: `src/app` holds thin route files only; `src/features/<name>` holds data, logic and views; `src/ui` holds shared parts (theme, cards, tables). Imports flow `app → features → ui`, never back.
+- **Tabs**: each tab is a route group (`(start)`, `(tenses)`, `(topics)`, `(search)`), and `src/app/(start,tenses,topics,search)/` holds the stack, lesson and category pages they all share, so a page opens in the tab you are in. Use `openFirstPage` from lessons to reach a tab's first page. A plain `navigate` stacks a second one ([spec 0011](docs/specs/0011-main-menu-and-search/index.md)).
 - **File names** use `kebab-case` (`lesson-table.tsx`). **Named exports only**, except the default export Expo Router needs in `src/app`.
 - **Storage has one door**: only `src/features/progress` imports `expo-sqlite/kv-store`. Expected failures return a typed result or a safe empty default; a missing or unreadable saved value never crashes the app.
 - **Offline and free account safe**: no network requests; icons and lessons are bundled, and the font is the system one. No push, iCloud, Sign in with Apple, Apple Pay, NFC or in app purchases. No env vars or secrets.
@@ -54,6 +55,7 @@ Chosen here, installed by `/develop tooling`:
 - CI: `.github/workflows/ci.yml` runs lint, format check, typecheck and tests on pull requests and pushes to `main`.
 - Jest: `jest.setup.ts` mocks `expo-symbols` as a plain `View` (testID `icon`, keeps `name` and `tintColor`), so tests can check which icon shows. It also mocks `expo-sqlite/kv-store` as an in memory `Map`, which `jest.after-env.ts` clears before each test.
 - Look rules in Jest: `drawn-colours.test.tsx` fails when a screen draws a colour pair missing from `CONTRAST_PAIRS`, or a new file uses orange; `design-doc.test.ts` fails when `docs/design.md` and `src/ui/theme.ts` differ, so change both together; `no-stray-styles.test.ts` scans for colours, fonts, shadows and borders set outside the theme.
+- Screen tests with real navigation: `renderRouter(appRoutes)` with the route map in `test-fixtures/app-routes.ts` (a new route needs a line there, `app-routes.test.ts` checks it). All four tabs stay mounted, so query with `currentTab()` or `currentPage()` from `test-fixtures/current-tab.ts`, not `screen`.
 - Import rules: each feature's `boundaries.test.ts` uses `importsIn` and `isInside` from `test-fixtures/source-imports.ts`, which resolves every import to its real path. Use it for new features too.
 
 ## Git
@@ -80,8 +82,10 @@ Declined: `expo-font`, `expo-symbols` Agent Skills (covered by `expo-native-ui`)
 - Design system: build all UI to [docs/design.md](docs/design.md) (calm native iPhone look, the orange rule, shared parts); token values live in `src/ui/theme.ts`.
 <!-- Nested AGENTS.md files are listed here as they are created -->
 - [src/features/lessons/AGENTS.md](src/features/lessons/AGENTS.md): lesson content model, catalog, how to add a lesson or topic
-- [src/features/home/AGENTS.md](src/features/home/AGENTS.md): the home screen, start card, tense map and `Inne tematy`, where its Polish copy lives
-- [src/features/grammar-map/AGENTS.md](src/features/grammar-map/AGENTS.md): the category cards on home and the `/category/[id]` page, category icons
+- [src/features/home/AGENTS.md](src/features/home/AGENTS.md): the first page of the `Start` tab: start card, intro and picker card, where its Polish copy lives
+- [src/features/grammar-map/AGENTS.md](src/features/grammar-map/AGENTS.md): the `Tematy` tab with one row per category, the `/category/[id]` page, category icons
+- [src/features/tense-map/AGENTS.md](src/features/tense-map/AGENTS.md): the `Czasy` tab, the 12 tenses as tiles in three time frames
+- [src/features/search/AGENTS.md](src/features/search/AGENTS.md): the `Szukaj` tab, the offline search rules, the native search field
 - [src/features/tense-picker/AGENTS.md](src/features/tense-picker/AGENTS.md): the two question tense picker at `/choose-tense`, derived from the tense grid, saves nothing
 - [src/features/progress/AGENTS.md](src/features/progress/AGENTS.md): learned marks and the last lesson, the saved shape and the one storage file
 

@@ -11,7 +11,6 @@ export const INTRO =
 export const INTRO_LINK = 'Jak to działa?';
 /** What VoiceOver reads for `INTRO_LINK`, the same as on the tense picker. */
 export const INTRO_LINK_LABEL = 'Otwórz lekcję: Jak wybrać czas?';
-export const MAP_HEADING = 'Mapa czasów';
 
 export const CONTINUE_HEADING = 'Kontynuuj';
 export const CONTINUE_CARD_LABEL_PREFIX = 'Kontynuuj lekcję: ';

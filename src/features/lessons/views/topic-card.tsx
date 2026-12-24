@@ -5,15 +5,12 @@ import { Card } from '@/ui/card';
 import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
 import { Icon } from '@/ui/icon';
-import { sizes } from '@/ui/theme';
-import { joinLabel, withoutFinalPeriod } from '@/ui/spoken-text';
+import { LearnedMark } from '@/ui/learned-mark';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import type { TopicId } from '../content/catalog';
 import { getLesson, getTopic } from './queries';
-
-export const NOT_WRITTEN_CAPTION = 'Lekcja jeszcze niegotowa';
-const LEARNED_LABEL_PART = 'nauczone';
+import { NOT_WRITTEN_CAPTION, spokenLevel, topicLabel, withLearned } from './topic-label';
 
 type SharedProps = {
   readonly topicId: TopicId;
@@ -84,16 +81,19 @@ export function TopicCard({
 
   const written = getLesson(topicId).kind === 'ok';
   const tile = layout === 'tile';
-  const baseLabel =
-    accessibilityLabel ??
-    joinLabel([
-      topic.title,
-      topic.subtitle,
-      showLevel && topic.level !== undefined ? `poziom ${topic.level}` : undefined,
-      written ? undefined : NOT_WRITTEN_CAPTION.toLowerCase(),
-      showLevel ? withoutFinalPeriod(topic.summary) : undefined,
-    ]);
-  const label = learned ? `${baseLabel}, ${LEARNED_LABEL_PART}` : baseLabel;
+  const label =
+    accessibilityLabel === undefined
+      ? topicLabel({
+          title: topic.title,
+          facts: [
+            topic.subtitle,
+            showLevel && topic.level !== undefined ? spokenLevel(topic.level) : undefined,
+          ],
+          isWritten: written,
+          summary: showLevel ? topic.summary : undefined,
+          learned,
+        })
+      : withLearned(accessibilityLabel, learned);
 
   const text = (
     <View style={tile ? styles.tileText : styles.text}>
@@ -103,11 +103,7 @@ export function TopicCard({
             {topic.title}
           </Heading>
         </View>
-        {learned && (
-          <View testID="learned-mark">
-            <Icon name="checkmark.circle.fill" color="success" size={sizes.check} />
-          </View>
-        )}
+        {learned && <LearnedMark />}
       </View>
       {topic.subtitle !== undefined && <AppText variant="subhead">{topic.subtitle}</AppText>}
       {showLevel && topic.level !== undefined && (

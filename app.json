@@ -12,7 +12,11 @@
       "bundleIdentifier": "com.personal.grammygrammar",
       "appleTeamId": "V9X9PDTWD7",
       "supportsTablet": false,
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "pl",
+        "CFBundleLocalizations": ["pl"]
+      }
     },
     "plugins": [
       "expo-router",

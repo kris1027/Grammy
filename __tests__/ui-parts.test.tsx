@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { Text, useColorScheme, useWindowDimensions } from 'react-native';
+import { StyleSheet, Text, useColorScheme, useWindowDimensions } from 'react-native';
 
 import { AppText } from '@/ui/app-text';
 import { Card } from '@/ui/card';
@@ -7,6 +7,8 @@ import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
 import { Icon } from '@/ui/icon';
 import { IconTile } from '@/ui/icon-tile';
+import { ListCard } from '@/ui/list-card';
+import { ListRow } from '@/ui/list-row';
 import { Screen } from '@/ui/screen';
 import { SectionNumber } from '@/ui/section-number';
 import {
@@ -381,3 +383,89 @@ describe('TextLink (spec 0004, covers: AC-6, AC-10)', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
+
+test('a scrolling Screen leaves the bottom to iOS, a fixed one pads it (spec 0011, covers: AC-7)', async () => {
+  await render(<Screen>{null}</Screen>);
+  expect(screen.root?.props.edges).toMatchObject({ top: 'additive', bottom: 'off' });
+
+  await render(<Screen scroll={false}>{null}</Screen>);
+  expect(screen.root?.props.edges).toMatchObject({ top: 'additive', bottom: 'additive' });
+});
+
+test.each(['light', 'dark'] as const)(
+  '%s: ListCard splits its rows with hairlines, none above the first (spec 0011, covers: AC-5)',
+  async (mode) => {
+    mockColorScheme.mockReturnValue(mode);
+    await render(
+      <ListCard>
+        {['a', 'b', 'c'].map((name) => (
+          <ListRow key={name} title={name} accessibilityLabel={name} onPress={jest.fn()} />
+        ))}
+      </ListCard>,
+    );
+
+    const [first, ...rest] = screen.getAllByRole('link').map((row) => row.parent);
+    expect(first).not.toHaveStyle({ borderTopWidth: border.hairline });
+    rest.forEach((row) =>
+      expect(row).toHaveStyle({
+        borderTopWidth: border.hairline,
+        borderTopColor: themes[mode].colors.divider,
+      }),
+    );
+  },
+);
+
+test('ListRow gives the title the whole width at large text (spec 0011, covers: AC-18)', async () => {
+  const chevronIsBesideTitle = async (fontScale: number) => {
+    setFontScale(fontScale);
+    const { unmount } = await render(
+      <ListRow title="Continuous" accessibilityLabel="Continuous" onPress={jest.fn()} />,
+    );
+    const row = screen.getByText('Continuous').parent?.parent;
+    const beside = StyleSheet.flatten(row?.props.style).flexDirection === 'row';
+    expect(screen.getByTestId('icon', { includeHiddenElements: true })).toHaveProp(
+      'name',
+      'chevron.right',
+    );
+    await unmount();
+    return beside;
+  };
+
+  expect(await chevronIsBesideTitle(sizes.rowStackFontScale - 0.1)).toBe(true);
+  expect(await chevronIsBesideTitle(sizes.rowStackFontScale)).toBe(false);
+});
+
+test.each(['light', 'dark'] as const)(
+  '%s: ListRow is one link: body title, small lines, learned check and chevron (spec 0011, covers: AC-13, AC-17, AC-18)',
+  async (mode) => {
+    mockColorScheme.mockReturnValue(mode);
+    const { colors } = themes[mode];
+    const onPress = jest.fn();
+    await render(
+      <ListRow
+        title="Zaimki"
+        lines={['A1']}
+        learned
+        accessibilityLabel="Zaimki, A1"
+        onPress={onPress}
+      />,
+    );
+
+    const row = screen.getByRole('link', { name: 'Zaimki, A1' });
+    expect(row).toHaveStyle({ minHeight: sizes.minTouch });
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(screen.getByText('Zaimki')).toHaveStyle({ fontSize: 17, color: colors.ink });
+    expect(screen.getByText('Zaimki').props.maxFontSizeMultiplier).toBeUndefined();
+    expect(screen.getByText('A1')).toHaveStyle({ fontSize: 13, color: colors.inkMuted });
+    expect(
+      screen
+        .getAllByTestId('icon', { includeHiddenElements: true })
+        .map(({ props }) => [props.name, props.tintColor]),
+    ).toEqual([
+      ['checkmark.circle.fill', colors.success],
+      ['chevron.right', colors.inkMuted],
+    ]);
+    await fireEvent.press(row);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  },
+);

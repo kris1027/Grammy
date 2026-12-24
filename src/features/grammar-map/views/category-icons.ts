@@ -1,11 +1,11 @@
 import type { CategoryId } from '@/features/lessons';
 import type { SymbolName } from '@/ui/icon';
 
-/** Every category except the tenses, which home shows as the tense map. */
-export type CardCategoryId = Exclude<CategoryId, 'tenses'>;
+/** Every category except the tenses, which have their own tab. */
+export type RowCategoryId = Exclude<CategoryId, 'tenses'>;
 
 /** Decorative. A new category fails `pnpm typecheck` until it has an icon here. */
-export const CATEGORY_ICONS: Readonly<Record<CardCategoryId, SymbolName>> = {
+export const CATEGORY_ICONS: Readonly<Record<RowCategoryId, SymbolName>> = {
   'tense-guide': 'arrow.left.arrow.right',
   'sentences-and-questions': 'questionmark.bubble',
   'nouns-and-articles': 'cube',

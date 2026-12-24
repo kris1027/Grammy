@@ -1,18 +1,10 @@
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
-import HomeScreen from '@/app/index';
+import HomeScreen from '@/app/(start)/index';
 import { NEXT_HEADING } from '@/features/home/home-copy';
 import { startBlockFor, writtenTopicOrder } from '@/features/home/start-block';
-import {
-  getTenseGrid,
-  listCategories,
-  listTopics,
-  TENSE_ASPECTS,
-  TENSE_TIMES,
-  type TopicId,
-} from '@/features/lessons';
-import { spacing } from '@/ui/theme';
+import { getTenseGrid, TENSE_ASPECTS, TENSE_TIMES, type TopicId } from '@/features/lessons';
 
 // Home with the real catalog, after the guide lesson joined it (spec 0007).
 
@@ -22,27 +14,6 @@ const TENSE_IDS = TENSE_TIMES.flatMap((time) =>
     return id === undefined ? [] : [id];
   }),
 );
-
-const linkLabels = () =>
-  screen.getAllByRole('link').map((node) => String(node.props.accessibilityLabel));
-
-test('`Inne tematy` shows one card per category except the tenses, and no topic cards (covers: spec 0009 AC-3)', async () => {
-  await render(<HomeScreen />);
-
-  const headings = screen.getAllByRole('heading').map((node) => String(node.props.children));
-  const expected = listCategories().filter((category) => category.id !== 'tenses');
-  expect(headings.slice(headings.indexOf('Inne tematy'))).toEqual([
-    'Inne tematy',
-    ...expected.map((category) => category.title),
-  ]);
-
-  expect(expected).toHaveLength(15);
-
-  const cards = linkLabels().slice(-expected.length);
-  cards.forEach((label, i) => expect(label.startsWith(`${expected[i]?.title}, `)).toBe(true));
-  // The start card, the intro link, the guide card and the 12 tiles.
-  expect(linkLabels()).toHaveLength(15 + expected.length);
-});
 
 test('the intro link opens the guide lesson (spec 0010, covers: AC-15)', async () => {
   const push = jest.spyOn(router, 'push').mockImplementation(() => {});
@@ -57,31 +28,6 @@ test('the intro link opens the guide lesson (spec 0010, covers: AC-15)', async (
     params: { id: 'choosing-a-tense' },
   });
   push.mockRestore();
-});
-
-test('both home section titles sit `md` above their first block (spec 0010, covers: AC-23)', async () => {
-  await render(<HomeScreen />);
-
-  const topics = screen.getByRole('heading', { name: 'Inne tematy' });
-  expect(topics.parent).toHaveStyle({ gap: spacing.md });
-  // The map title shares a small block with its count line.
-  const map = screen.getByRole('heading', { name: 'Mapa czasów' });
-  expect(map.parent?.parent).toHaveStyle({ gap: spacing.md });
-});
-
-test('a category with no written lesson is grey and says so (covers: spec 0009 AC-5)', async () => {
-  await render(<HomeScreen />);
-
-  const waiting = listCategories().filter(
-    ({ id }) => id !== 'tenses' && !listTopics(id).some((topic) => topic.isWritten),
-  );
-  expect(screen.queryAllByText('Lekcje jeszcze niegotowe')).toHaveLength(waiting.length);
-});
-
-test('the count line still counts only the 12 tenses (covers: AC-8)', async () => {
-  await render(<HomeScreen />);
-
-  expect(screen.getByText('Nauczone: 0 z 12 gotowych lekcji')).toBeOnTheScreen();
 });
 
 test('the guide follows the last tense in the written order (covers: AC-8)', () => {

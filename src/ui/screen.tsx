@@ -4,6 +4,7 @@ import {
   StyleSheet,
   View,
   type NativeScrollEvent,
+  type ScrollViewProps,
   type ScrollViewInstance,
   type NativeSyntheticEvent,
 } from 'react-native';
@@ -16,11 +17,20 @@ const ALL_EDGES: readonly Edge[] = ['top', 'right', 'bottom', 'left'];
 /** For a screen under a native header, which already covers the top safe area. */
 export const UNDER_HEADER_EDGES: readonly Edge[] = ['left', 'right', 'bottom'];
 
-export type ScreenProps = {
+type KeyboardProps = Pick<
+  ScrollViewProps,
+  'keyboardDismissMode' | 'keyboardShouldPersistTaps' | 'automaticallyAdjustKeyboardInsets'
+>;
+
+/** The keyboard props go straight to the ScrollView. */
+export type ScreenProps = KeyboardProps & {
   readonly children: ReactNode;
   /** Default true. */
   readonly scroll?: boolean;
-  /** Default all four. Under a native header pass `UNDER_HEADER_EDGES`. */
+  /**
+   * Default all four. Under a native header pass `UNDER_HEADER_EDGES`. A scrolling page never
+   * pads the bottom, because iOS already insets it for the tab bar it scrolls behind.
+   */
   readonly edges?: readonly Edge[];
   /** Passed to the ScrollView. Ignored when `scroll` is false. */
   readonly onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
@@ -46,11 +56,17 @@ export function Screen({
   onScroll,
   scrollEventThrottle = 16,
   scrollRef,
+  keyboardDismissMode,
+  keyboardShouldPersistTaps,
+  automaticallyAdjustKeyboardInsets,
 }: ScreenProps) {
   const styles = useThemedStyles(themed);
 
   return (
-    <SafeAreaView edges={edges} style={styles.root}>
+    <SafeAreaView
+      edges={scroll ? edges.filter((edge) => edge !== 'bottom') : edges}
+      style={styles.root}
+    >
       {scroll ? (
         <ScrollView
           ref={scrollRef}
@@ -58,6 +74,9 @@ export function Screen({
           contentContainerStyle={styles.content}
           onScroll={onScroll}
           scrollEventThrottle={scrollEventThrottle}
+          keyboardDismissMode={keyboardDismissMode}
+          keyboardShouldPersistTaps={keyboardShouldPersistTaps}
+          automaticallyAdjustKeyboardInsets={automaticallyAdjustKeyboardInsets}
         >
           {children}
         </ScrollView>
