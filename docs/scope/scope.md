@@ -308,12 +308,12 @@ All 79 lessons hang off one long home page, so anything outside the tenses takes
 - Build in two steps: the tabs first, then search.
 
 - [x] Design it (spec): `/architect main menu and search`
-- [ ] Build it: `/develop main menu and search`
+- [x] Build it: `/develop main menu and search`
   - [x] Thin thread: four tabs with lessons opening inside each, page insets, the home link and outside links (AC-1, AC-2, AC-7, AC-8)
   - [x] `Czasy` and `Tematy` as their own pages, a short `Start`, tab colours, Polish as the app language, `docs/design.md` (AC-3 to AC-6, AC-19)
   - [x] Search: the rules, the field, the full list, results and no result (AC-9 to AC-12, AC-14, AC-15)
-  - [ ] Keywords for 79 lessons, the two word lists and the `pasuje:` line, then your check of the keywords (AC-10, AC-12, AC-13, AC-16)
-  - [ ] VoiceOver, then on the iPhone in light, dark, largest text and Bold Text, with no lesson or saved data changed (AC-17, AC-18, AC-20)
+  - [x] Keywords for 79 lessons, the two word lists and the `pasuje:` line, then your check of the keywords (AC-10, AC-12, AC-13, AC-16)
+  - [x] VoiceOver, then on the iPhone in light, dark, largest text and Bold Text, with no lesson or saved data changed (AC-17, AC-18, AC-20)
 - [ ] Verify it: `/check verify main menu and search`
 - [ ] Test it: `/test main menu and search`
 

@@ -177,8 +177,8 @@ Tracer Bullet: a thin working thread first, then thicker. Step 1 is usable alone
 
 7. [x] Write the search model with tests, first over title, subtitle, category and summary, satisfies **AC-10**, **AC-11**, **AC-12**
 8. [x] Build the search screen: field, full list, results, no result, kept text, satisfies **AC-9**, **AC-13**, **AC-14**, **AC-15**
-9. [ ] Draft the keywords for all 79 lessons with their tests, add the word tables and the `pasuje:` line, then run the four AC-12 searches on the final keywords. You check the keywords, satisfies **AC-10**, **AC-12**, **AC-13**, **AC-16**
-10. [ ] Add the VoiceOver labels and announcement, then check light, dark, largest text and Bold Text on the iPhone, satisfies **AC-17**, **AC-18**
+9. [x] Draft the keywords for all 79 lessons with their tests, add the word tables and the `pasuje:` line, then run the four AC-12 searches on the final keywords. You check the keywords, satisfies **AC-10**, **AC-12**, **AC-13**, **AC-16**
+10. [x] Add the VoiceOver labels and announcement, then check light, dark, largest text and Bold Text on the iPhone, satisfies **AC-17**, **AC-18**
 11. [x] Run the full test suite, and confirm that no lesson file, saved shape or dependency changed, satisfies **AC-20**
 
 ## Consequences
