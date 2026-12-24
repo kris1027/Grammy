@@ -13,7 +13,7 @@ import type { TopicId } from '../content/catalog';
 import { getLesson, getTopic } from './queries';
 
 export const NOT_WRITTEN_CAPTION = 'Lekcja jeszcze niegotowa';
-const LEARNED_LABEL_PART = 'nauczone';
+export const LEARNED_LABEL_PART = 'nauczone';
 
 type SharedProps = {
   readonly topicId: TopicId;
