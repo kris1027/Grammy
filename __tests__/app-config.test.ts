@@ -46,3 +46,11 @@ test('paints the splash in the page colours, light and dark (covers spec 0010: A
 test('keeps the app icon in the .icon file', () => {
   expect(expo.ios.icon).toBe('./assets/expo.icon');
 });
+
+// Spec 0011: the system's own words (the search tab, clear, cancel) follow the app language.
+test('says the app is Polish (covers spec 0011: AC-19)', () => {
+  expect(expo.ios.infoPlist).toMatchObject({
+    CFBundleDevelopmentRegion: 'pl',
+    CFBundleLocalizations: ['pl'],
+  });
+});

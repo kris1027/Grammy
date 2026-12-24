@@ -3,11 +3,10 @@ import { renderRouter, screen } from 'expo-router/testing-library';
 import { fireEvent } from '@testing-library/react-native';
 import { Text, useColorScheme } from 'react-native';
 
-import RootLayout from '@/app/_layout';
-import TensePickerRoute from '@/app/choose-tense';
-import HomeScreen from '@/app/index';
-import LessonRoute from '@/app/lesson/[id]';
 import { themes } from '@/ui/theme';
+
+import { appRoutes } from '../test-fixtures/app-routes';
+import { currentTab, currentTabNode } from '../test-fixtures/current-tab';
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
   __esModule: true,
@@ -36,19 +35,19 @@ afterEach(() => {
 });
 
 test('opens on the home screen', async () => {
-  await renderRouter({ _layout: RootLayout, index: HomeScreen });
+  await renderRouter(appRoutes);
 
   expect(screen).toHavePathname('/');
-  expect(screen.getByRole('heading', { name: 'Gramatyka angielska' })).toBeOnTheScreen();
+  expect(currentTab().getByRole('heading', { name: 'Gramatyka angielska' })).toBeOnTheScreen();
 });
 
 test('hides the navigation header above the home screen', async () => {
-  await renderRouter({ _layout: RootLayout, index: HomeScreen });
+  await renderRouter(appRoutes);
 
   // The iPhone draws the header itself, so there is no header text to query.
   // This reads the setting handed to the native view (a react-native-screens
   // internal name, so check it first if an upgrade breaks this test).
-  const headers = screen.container.queryAll((node) => node.type === 'RNSScreenStackHeaderConfig');
+  const headers = currentTabNode().queryAll((node) => node.type === 'RNSScreenStackHeaderConfig');
   expect(headers).not.toHaveLength(0);
   headers.forEach((header) => expect(header.props.hidden).toBe(true));
 });
@@ -62,9 +61,9 @@ test.each([
   async (mode, expected) => {
     mockColorScheme.mockReturnValue(mode);
 
-    await renderRouter({ _layout: RootLayout, index: ThemeProbe });
+    await renderRouter({ ...appRoutes, '(start)/index': ThemeProbe });
 
-    expect(screen.getByText(expected)).toBeOnTheScreen();
+    expect(currentTab().getByText(expected)).toBeOnTheScreen();
   },
 );
 
@@ -74,9 +73,11 @@ test.each(['light', 'dark'] as const)(
     mockColorScheme.mockReturnValue(mode);
     const { colors } = themes[mode];
 
-    await renderRouter({ _layout: RootLayout, index: NavigationColours });
+    await renderRouter({ ...appRoutes, '(start)/index': NavigationColours });
 
-    expect(JSON.parse(String(screen.getByTestId('navigation-colours').props.children))).toEqual({
+    expect(
+      JSON.parse(String(currentTab().getByTestId('navigation-colours').props.children)),
+    ).toEqual({
       primary: colors.accentText,
       background: colors.page,
       card: colors.page,
@@ -89,12 +90,9 @@ test.each(['light', 'dark'] as const)(
 
 test('the header is dark in dark mode, with no shadow line (spec 0010, covers: AC-6)', async () => {
   mockColorScheme.mockReturnValue('dark');
-  await renderRouter(
-    { _layout: RootLayout, index: HomeScreen, 'lesson/[id]': LessonRoute },
-    { initialUrl: '/lesson/present-simple' },
-  );
+  await renderRouter(appRoutes, { initialUrl: '/lesson/present-simple' });
 
-  const header = screen.container
+  const header = currentTabNode()
     .queryAll((node) => node.type === 'RNSScreenStackHeaderConfig')
     .find((node) => node.props.hidden !== true);
   expect(header?.props).toMatchObject({
@@ -106,13 +104,13 @@ test('the header is dark in dark mode, with no shadow line (spec 0010, covers: A
 });
 
 test('a lesson opened from home sits under a themed header (covers: AC-8)', async () => {
-  await renderRouter({ _layout: RootLayout, index: HomeScreen, 'lesson/[id]': LessonRoute });
+  await renderRouter(appRoutes);
 
-  await fireEvent.press(screen.getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
+  await fireEvent.press(currentTab().getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
 
   expect(screen).toHavePathname('/lesson/present-simple');
 
-  const header = screen.container
+  const header = currentTabNode()
     .queryAll((node) => node.type === 'RNSScreenStackHeaderConfig')
     .find((node) => node.props.hidden !== true);
   expect(header?.props.titleFontFamily).not.toBe('PatrickHand-Regular');
@@ -128,14 +126,16 @@ test('a lesson opened from home sits under a themed header (covers: AC-8)', asyn
 });
 
 test('the guide card opens the picker under a native `Jak wybrać czas?` header (spec 0007, covers: AC-1)', async () => {
-  await renderRouter({ _layout: RootLayout, index: HomeScreen, 'choose-tense': TensePickerRoute });
+  await renderRouter(appRoutes);
 
-  await fireEvent.press(screen.getByRole('link', { name: 'Otwórz przewodnik: jak wybrać czas' }));
+  await fireEvent.press(
+    currentTab().getByRole('link', { name: 'Otwórz przewodnik: jak wybrać czas' }),
+  );
 
   expect(screen).toHavePathname('/choose-tense');
-  const header = screen.container
+  const header = currentTabNode()
     .queryAll((node) => node.type === 'RNSScreenStackHeaderConfig')
     .find((node) => node.props.hidden !== true);
   expect(header?.props).toMatchObject({ title: 'Jak wybrać czas?', backTitle: 'Wstecz' });
-  expect(screen.getByRole('heading', { name: '1. Kiedy to się dzieje?' })).toBeOnTheScreen();
+  expect(currentTab().getByRole('heading', { name: '1. Kiedy to się dzieje?' })).toBeOnTheScreen();
 });

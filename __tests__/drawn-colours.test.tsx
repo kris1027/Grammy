@@ -1,17 +1,14 @@
 import { fireEvent } from '@testing-library/react-native';
 import Storage from 'expo-sqlite/kv-store';
-import { renderRouter, screen } from 'expo-router/testing-library';
+import { renderRouter } from 'expo-router/testing-library';
 import { StyleSheet, useColorScheme } from 'react-native';
 
-import RootLayout from '@/app/_layout';
-import CategoryRoute from '@/app/category/[id]';
-import TensePickerRoute from '@/app/choose-tense';
-import HomeScreen from '@/app/index';
-import LessonRoute from '@/app/lesson/[id]';
 import { PROGRESS_KEY } from '@/features/progress/storage';
 import { CONTRAST_PAIRS, themes, type ColorScheme, type ContrastKind } from '@/ui/theme';
 
 import { sourcesIn } from '../test-fixtures/source-imports';
+import { appRoutes } from '../test-fixtures/app-routes';
+import { currentPageNode, currentTab, currentTabNode } from '../test-fixtures/current-tab';
 
 // theme.test.ts proves that every pair in CONTRAST_PAIRS is readable. This file proves that
 // the real screens draw only those pairs, so a new colour combination cannot skip the check.
@@ -21,15 +18,7 @@ jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({
   default: jest.fn(),
 }));
 
-const routes = {
-  _layout: RootLayout,
-  index: HomeScreen,
-  'category/[id]': CategoryRoute,
-  'choose-tense': TensePickerRoute,
-  'lesson/[id]': LessonRoute,
-};
-
-type Node = ReturnType<typeof screen.container.queryAll>[number];
+type Node = ReturnType<typeof currentTabNode>;
 type Drawn = {
   readonly what: string;
   readonly kind: ContrastKind;
@@ -54,8 +43,8 @@ const words = (node: Node): string =>
   node.children.filter((child) => typeof child === 'string').join('');
 
 /** Every text and icon on screen, with the colour behind it. */
-const drawn = (): readonly Drawn[] =>
-  screen.container
+const drawn = (root = currentTabNode()): readonly Drawn[] =>
+  root
     .queryAll(() => true)
     .flatMap((node): readonly Drawn[] => {
       const bg = inherited(node, 'backgroundColor');
@@ -89,7 +78,7 @@ const open = async (scheme: ColorScheme, path: string) => {
       lastTopicId: 'past-simple',
     }),
   );
-  await renderRouter(routes, { initialUrl: path });
+  await renderRouter(appRoutes, { initialUrl: path });
 };
 
 afterEach(() => {
@@ -100,7 +89,10 @@ afterEach(() => {
 describe.each(['light', 'dark'] as const)('%s mode', (scheme) => {
   // Each page names something only it draws, so an empty page cannot pass.
   test.each([
-    ['/', 'Mapa czasów'],
+    ['/', 'Gramatyka angielska'],
+    ['/tenses', 'Mapa czasów'],
+    ['/topics', 'Tematy'],
+    ['/search', 'Rzeczowniki i przedimki'],
     ['/lesson/present-perfect', 'Błędnie'],
     ['/lesson/choosing-a-tense', 'Nauczone'],
     ['/lesson/articles', 'Poziom A1'],
@@ -118,8 +110,8 @@ describe.each(['light', 'dark'] as const)('%s mode', (scheme) => {
 
   test('the picker with both answers draws only checked colour pairs (covers: AC-2, AC-17)', async () => {
     await open(scheme, '/choose-tense');
-    await fireEvent.press(screen.getByRole('radio', { name: /^Teraźniejszość/ }));
-    await fireEvent.press(screen.getByRole('radio', { name: /^Fakt/ }));
+    await fireEvent.press(currentTab().getByRole('radio', { name: /^Teraźniejszość/ }));
+    await fireEvent.press(currentTab().getByRole('radio', { name: /^Fakt/ }));
 
     expect(drawn().map(({ what }) => what)).toContain('Present Simple');
     expect(unlisted(scheme)).toEqual([]);
@@ -129,7 +121,7 @@ describe.each(['light', 'dark'] as const)('%s mode', (scheme) => {
     await open(scheme, '/category/tense-guide');
 
     const { accent, accentSoft, accentText } = themes[scheme].colors;
-    const colours = drawn().flatMap(({ fg, bg }) => [fg, bg]);
+    const colours = drawn(currentPageNode()).flatMap(({ fg, bg }) => [fg, bg]);
     expect(colours).not.toHaveLength(0);
     [accent, accentSoft, accentText].forEach((orange) => expect(colours).not.toContain(orange));
   });
@@ -147,19 +139,21 @@ test('only the parts named in the orange rule use orange (covers: AC-19)', () =>
       .map(({ path }) => path)
       .sort(),
   ).toEqual([
-    'src/app/_layout.tsx', // the header back button
-    'src/features/grammar-map/views/category-card.tsx', // its icon tile
+    'src/app/(start,tenses,topics,search)/_layout.tsx', // the header back button
+    'src/app/_layout.tsx', // the selected tab
     'src/features/home/home-screen.tsx', // the start card
-    'src/features/home/views/tense-map.tsx', // the time frame icons
     'src/features/lessons/views/inline-text.tsx', // links and highlights
     'src/features/lessons/views/topic-card.tsx', // the start and result cards
     'src/features/progress/views/learned-button.tsx', // not learned yet
+    'src/features/search/screens/search-screen.tsx', // the cursor in the search field
+    'src/features/tense-map/views/tense-map.tsx', // the time frame icons
     'src/features/tense-picker/views/choice-card.tsx', // the chosen answer
     'src/features/tense-picker/views/picker-result.tsx', // the result card
     'src/ui/app-text.tsx', // the text tones
     'src/ui/card.tsx', // the accent card
     'src/ui/heading.tsx', // the eyebrow
     'src/ui/icon-tile.tsx',
+    'src/ui/list-row.tsx', // its icon tile
     'src/ui/section-number.tsx',
     'src/ui/text-link.tsx',
     'src/ui/theme.ts',

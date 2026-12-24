@@ -18,7 +18,7 @@ import { Icon, type SymbolName } from '@/ui/icon';
 import { sizes } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
-import { MAP_HEADING } from '../home-copy';
+import { MAP_HEADING } from '../tense-map-copy';
 
 /** Read together they make a timeline: now, back, forward. Decorative. */
 export const TIME_FRAME_ICONS: Readonly<Record<TenseTime, SymbolName>> = {
@@ -40,7 +40,7 @@ export type TenseMapProps = {
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    map: { gap: spacing.md },
+    map: { gap: spacing.lg },
     top: { gap: spacing.sm },
     blocks: { gap: spacing.xl },
     block: { gap: spacing.md },
@@ -52,7 +52,7 @@ const themed = createThemedStyles(({ spacing }) =>
   }),
 );
 
-/** The 12 tenses as three time frame blocks of 2×2 tiles (one column at large text). */
+/** The page title and count, then the 12 tenses as three blocks of 2×2 tiles (one column at large text). */
 export function TenseMap({ onOpenTopic, isLearned }: TenseMapProps) {
   const styles = useThemedStyles(themed);
   const { fontScale } = useWindowDimensions();
@@ -106,7 +106,7 @@ export function TenseMap({ onOpenTopic, isLearned }: TenseMapProps) {
   return (
     <View style={styles.map}>
       <View style={styles.top}>
-        <Heading level={2}>{MAP_HEADING}</Heading>
+        <Heading level={1}>{MAP_HEADING}</Heading>
         {writtenIds.length > 0 && (
           <AppText variant="caption">{learnedCountLine(learnedCount, writtenIds.length)}</AppText>
         )}

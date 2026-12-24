@@ -1,4 +1,4 @@
-// The only door into the grammar map for routes and other features (spec 0009).
+// The only door into the grammar map for routes (specs 0009 and 0011).
 
-export { CategoryList } from './views/category-list';
 export { CategoryScreen } from './screens/category-screen';
+export { TopicsScreen } from './screens/topics-screen';

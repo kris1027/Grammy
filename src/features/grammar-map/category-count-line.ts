@@ -6,7 +6,7 @@ import { hasWrittenLessons, type CategoryCounts } from './model/category-counts'
 const countLine = (counts: CategoryCounts, notReady: string): string =>
   hasWrittenLessons(counts) ? learnedCountLine(counts.learned, counts.written) : notReady;
 
-/** The line on the card and on the page: the learned count, or that nothing is written yet. */
+/** The line on the row and on the page: the learned count, or that nothing is written yet. */
 export const categoryCountLine = (counts: CategoryCounts): string =>
   countLine(counts, CATEGORY_NOT_READY);
 
