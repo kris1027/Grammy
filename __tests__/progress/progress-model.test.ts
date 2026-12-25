@@ -14,6 +14,9 @@ import {
 const KNOWN = new Set(['present-simple', 'past-simple', 'articles']);
 const isKnown: IsKnownTopic = (id): id is TopicId => KNOWN.has(id);
 
+/** No question is known here; the daily fields have their own file. */
+const parse = (raw: string | null) => parseProgress(raw, isKnown, () => false);
+
 const AT = '2026-11-29T18:04:11.000Z';
 const LATER = '2026-11-30T09:00:00.000Z';
 
@@ -31,7 +34,7 @@ describe('parseProgress (covers: AC-7)', () => {
     ['version as text', '{"version":"1","learned":[]}'],
     ['no version', '{"learned":[]}'],
   ])('%s reads as empty', (_, raw) => {
-    expect(parseProgress(raw, isKnown)).toEqual(emptyProgress);
+    expect(parse(raw)).toEqual(emptyProgress);
   });
 
   test('reads a valid version 1 value', () => {
@@ -41,7 +44,7 @@ describe('parseProgress (covers: AC-7)', () => {
       lastTopicId: 'past-simple',
     });
 
-    expect(parseProgress(raw, isKnown)).toEqual({
+    expect(parse(raw)).toEqual({
       version: 1,
       learned: [{ topicId: 'present-simple', learnedAt: AT }],
       lastTopicId: 'past-simple',
@@ -53,7 +56,7 @@ describe('parseProgress (covers: AC-7)', () => {
     ['an object', { version: 1, learned: { topicId: 'present-simple', learnedAt: AT } }],
     ['missing', { version: 1 }],
   ])('learned %s reads as no marks', (_, value) => {
-    expect(parseProgress(saved(value), isKnown).learned).toEqual([]);
+    expect(parse(saved(value)).learned).toEqual([]);
   });
 
   test('drops broken marks and keeps the good ones in order', () => {
@@ -72,7 +75,7 @@ describe('parseProgress (covers: AC-7)', () => {
       ],
     });
 
-    expect(parseProgress(raw, isKnown).learned).toEqual([
+    expect(parse(raw).learned).toEqual([
       { topicId: 'past-simple', learnedAt: AT },
       { topicId: 'articles', learnedAt: LATER },
     ]);
@@ -87,9 +90,7 @@ describe('parseProgress (covers: AC-7)', () => {
       ],
     });
 
-    expect(parseProgress(raw, isKnown).learned).toEqual([
-      { topicId: 'present-simple', learnedAt: AT },
-    ]);
+    expect(parse(raw).learned).toEqual([{ topicId: 'present-simple', learnedAt: AT }]);
   });
 
   test('strips extra fields from a mark', () => {
@@ -98,7 +99,7 @@ describe('parseProgress (covers: AC-7)', () => {
       learned: [{ topicId: 'present-simple', learnedAt: AT, extra: true }],
     });
 
-    expect(parseProgress(raw, isKnown).learned[0]).toEqual({
+    expect(parse(raw).learned[0]).toEqual({
       topicId: 'present-simple',
       learnedAt: AT,
     });
@@ -110,9 +111,8 @@ describe('parseProgress (covers: AC-7)', () => {
     ['not text', 3],
     ['null', null],
   ])('a lastTopicId that is %s is dropped, the marks stay', (_, lastTopicId) => {
-    const progress = parseProgress(
+    const progress = parse(
       saved({ version: 1, learned: [{ topicId: 'articles', learnedAt: AT }], lastTopicId }),
-      isKnown,
     );
 
     expect(progress).toEqual({ version: 1, learned: [{ topicId: 'articles', learnedAt: AT }] });
@@ -126,7 +126,7 @@ describe('parseProgress (covers: AC-7)', () => {
       lastTopicId: 'constructor',
     });
 
-    expect(parseProgress(raw, isKnown)).toEqual(emptyProgress);
+    expect(parse(raw)).toEqual(emptyProgress);
   });
 });
 
@@ -150,7 +150,7 @@ describe('serializeProgress (covers: AC-6, AC-7)', () => {
   test('round trips through parseProgress', () => {
     const progress = toggleLearned(recordOpened(emptyProgress, 'articles'), 'past-simple', AT);
 
-    expect(parseProgress(serializeProgress(progress), isKnown)).toEqual(progress);
+    expect(parse(serializeProgress(progress))).toEqual(progress);
   });
 
   test('a parsed broken value saves without the broken parts', () => {
@@ -161,7 +161,7 @@ describe('serializeProgress (covers: AC-6, AC-7)', () => {
       junk: 1,
     });
 
-    expect(serializeProgress(parseProgress(raw, isKnown))).toBe('{"version":1,"learned":[]}');
+    expect(serializeProgress(parse(raw))).toBe('{"version":1,"learned":[]}');
   });
 });
 

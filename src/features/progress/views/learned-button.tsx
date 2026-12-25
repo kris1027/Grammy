@@ -1,7 +1,8 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { AppText } from '@/ui/app-text';
 import { Icon } from '@/ui/icon';
+import { PressableScale } from '@/ui/pressable-scale';
 import { sizes } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
@@ -26,7 +27,6 @@ const themed = createThemedStyles(({ colors, radius, spacing }) =>
       backgroundColor: colors.accent,
     },
     learned: { backgroundColor: colors.successSoft },
-    pressed: { opacity: 0.6 },
     text: { flexShrink: 1 },
   }),
 );
@@ -37,13 +37,13 @@ export function LearnedButton({ learned, onToggle }: LearnedButtonProps) {
   const text = learned ? LEARNED : MARK_LEARNED;
 
   return (
-    <Pressable
+    <PressableScale
       role="button"
       accessibilityLabel={text}
       accessibilityHint={learned ? UNMARK_HINT : undefined}
       accessibilityState={{ selected: learned }}
       onPress={onToggle}
-      style={({ pressed }) => [styles.button, learned && styles.learned, pressed && styles.pressed]}
+      style={[styles.button, learned && styles.learned]}
     >
       <Icon
         name={learned ? 'checkmark.circle.fill' : 'circle'}
@@ -52,6 +52,6 @@ export function LearnedButton({ learned, onToggle }: LearnedButtonProps) {
       <AppText variant="strong" tone={learned ? 'ink' : 'onAccent'} style={styles.text}>
         {text}
       </AppText>
-    </Pressable>
+    </PressableScale>
   );
 }

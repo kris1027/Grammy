@@ -60,7 +60,7 @@ test('mark a lesson, go home: tile, next lesson card, count and storage agree (c
   await open('/');
   expect(currentTab().getByRole('heading', { name: 'Zacznij tutaj' })).toBeOnTheScreen();
 
-  await fireEvent.press(currentTab().getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
+  await fireEvent.press(currentTab().getByRole('link', { name: /^Otwórz lekcję: Present Simple/ }));
   const icon = within(markButton()).getByTestId('icon', { includeHiddenElements: true });
   expect(icon.props.name).toBe('circle');
   expect(icon.props.tintColor).toBe(themes.light.colors.onAccent);
@@ -83,7 +83,7 @@ test('mark a lesson, go home: tile, next lesson card, count and storage agree (c
   expect(currentTab().queryByRole('heading', { name: 'Kontynuuj' })).toBeNull();
   expect(currentTab().getByRole('heading', { name: 'Następna lekcja' })).toBeOnTheScreen();
   expect(
-    currentTab().getByRole('link', { name: 'Następna lekcja: Present Continuous' }),
+    currentTab().getByRole('link', { name: /^Następna lekcja: Present Continuous/ }),
   ).toBeOnTheScreen();
   // The next lesson card is never learned.
   expect(currentTab().queryAllByTestId('learned-mark')).toHaveLength(0);
@@ -136,11 +136,11 @@ test('after a restart the marks and Kontynuuj are there on the first render (cov
 
   expect(currentTab().queryByRole('heading', { name: 'Zacznij tutaj' })).toBeNull();
   expect(
-    currentTab().getByRole('link', { name: 'Kontynuuj lekcję: Future Simple' }),
+    currentTab().getByRole('link', { name: /^Kontynuuj lekcję: Future Simple/ }),
   ).toBeOnTheScreen();
 
   await fireEvent.press(
-    currentTab().getByRole('link', { name: 'Kontynuuj lekcję: Future Simple' }),
+    currentTab().getByRole('link', { name: /^Kontynuuj lekcję: Future Simple/ }),
   );
 
   expect(screen).toHavePathname('/lesson/future-simple');
@@ -168,14 +168,14 @@ test('a learned last lesson offers the next unlearned written one, skipping lear
   await open('/');
 
   expect(currentTab().getByRole('heading', { name: 'Następna lekcja' })).toBeOnTheScreen();
-  await fireEvent.press(currentTab().getByRole('link', { name: 'Następna lekcja: Past Simple' }));
+  await fireEvent.press(currentTab().getByRole('link', { name: /^Następna lekcja: Past Simple/ }));
 
   expect(screen).toHavePathname('/lesson/past-simple');
   expect(saved()).toMatchObject({ lastTopicId: 'past-simple' });
 
   await back();
   expect(
-    currentTab().getByRole('link', { name: 'Kontynuuj lekcję: Past Simple' }),
+    currentTab().getByRole('link', { name: /^Kontynuuj lekcję: Past Simple/ }),
   ).toBeOnTheScreen();
 });
 
@@ -191,7 +191,7 @@ test('from the last written lesson the next one wraps to the start (covers: AC-5
   await open('/');
 
   expect(
-    currentTab().getByRole('link', { name: 'Następna lekcja: Present Continuous' }),
+    currentTab().getByRole('link', { name: /^Następna lekcja: Present Continuous/ }),
   ).toBeOnTheScreen();
 });
 
@@ -209,8 +209,9 @@ test('with every written lesson learned the start block becomes a short message 
   });
   await open('/');
 
+  // The questions stay, so what follows the greeting is their block.
   const order = outline();
-  expect(order).toEqual(['Grammy, gramatyka angielska']);
+  expect(order.slice(0, 2)).toEqual(['Cześć!', 'Szybkie pytania']);
   expect(currentTab().getByText('Wszystkie lekcje nauczone!')).toBeOnTheScreen();
   for (const name of ['Zacznij tutaj', 'Kontynuuj', 'Następna lekcja']) {
     expect(currentTab().queryByRole('heading', { name })).toBeNull();
@@ -227,7 +228,7 @@ test('unmarking the last lesson brings Kontynuuj back at once (covers: AC-5)', a
   });
   await open('/');
   expect(
-    currentTab().getByRole('link', { name: 'Następna lekcja: Future Simple' }),
+    currentTab().getByRole('link', { name: /^Następna lekcja: Future Simple/ }),
   ).toBeOnTheScreen();
 
   await goToTab('/tenses');
@@ -238,7 +239,7 @@ test('unmarking the last lesson brings Kontynuuj back at once (covers: AC-5)', a
 
   expect(currentTab().queryByRole('heading', { name: 'Następna lekcja' })).toBeNull();
   expect(
-    currentTab().getByRole('link', { name: 'Kontynuuj lekcję: Past Simple' }),
+    currentTab().getByRole('link', { name: /^Kontynuuj lekcję: Past Simple/ }),
   ).toBeOnTheScreen();
 });
 
@@ -265,7 +266,7 @@ test.each(['/lesson/present-perfect', '/lesson/nope'])(
 
 test('going back to a lesson underneath does not change the last lesson (covers: AC-4)', async () => {
   await open('/');
-  await fireEvent.press(currentTab().getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
+  await fireEvent.press(currentTab().getByRole('link', { name: /^Otwórz lekcję: Present Simple/ }));
   await fireEvent.press(
     currentTab().getByRole('link', { name: 'Past Simple, czas przeszły prosty' }),
   );
@@ -277,7 +278,7 @@ test('going back to a lesson underneath does not change the last lesson (covers:
 
   await back();
   expect(
-    currentTab().getByRole('link', { name: 'Kontynuuj lekcję: Past Simple' }),
+    currentTab().getByRole('link', { name: /^Kontynuuj lekcję: Past Simple/ }),
   ).toBeOnTheScreen();
 });
 
