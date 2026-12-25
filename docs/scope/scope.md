@@ -337,11 +337,11 @@ All 79 lessons hang off one long home page, so anything outside the tenses takes
 **Spec:** [0012](../specs/0012-daily-learning-start-page/index.md)
 **Code:** `src/features/home`, `src/features/progress`, `src/features/lessons/content/questions.ts`, `src/features/lessons/content/timelines.ts`, `src/ui/motion.ts`
 - [x] Design it (spec): `/architect daily learning on the start page`
-- [ ] Build it: `/develop daily learning on the start page`
+- [x] Build it: `/develop daily learning on the start page`
   - [x] Thin thread: the new saved values, time counting, and `Start` with the streak and goal (AC-1, AC-4 to AC-7, AC-17)
   - [x] Libraries, shadows, radius and colours, `docs/design.md` (AC-12, AC-18, AC-20)
   - [x] Lesson progress and the 12 timelines, on `Start` and in the lessons (AC-2, AC-3, AC-15)
-  - [ ] Quick questions for the 12 tenses, then your check of all 72 (AC-8 to AC-11)
+  - [x] Quick questions for the 12 tenses, then your check of all 72 (AC-8 to AC-11)
   - [x] Motion on every page, then VoiceOver, largest text, light, dark and Reduce Motion (AC-13, AC-14, AC-16, AC-18, AC-19)
 - [ ] Verify it: `/check verify daily learning on the start page`
 - [ ] Test it: `/test daily learning on the start page`
