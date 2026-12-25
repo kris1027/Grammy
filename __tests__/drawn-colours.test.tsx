@@ -89,7 +89,7 @@ afterEach(() => {
 describe.each(['light', 'dark'] as const)('%s mode', (scheme) => {
   // Each page names something only it draws, so an empty page cannot pass.
   test.each([
-    ['/', 'Gramatyka angielska'],
+    ['/', 'Kontynuuj'],
     ['/tenses', 'Mapa czasów'],
     ['/topics', 'Tematy'],
     ['/search', 'Rzeczowniki i przedimki'],

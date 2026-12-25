@@ -19,6 +19,7 @@ Orange (`accent`, `accentSoft`, `accentText`) appears only on:
 
 - links and highlights in text
 - section numbers in a lesson
+- the logo on the start page
 - the start card on the start page, with its small capital heading
 - the chosen answer and the result card in the tense picker
 - `IconTile`
@@ -85,7 +86,7 @@ Where the spacing goes:
 
 ### Sizes
 
-`iconTile 28`, `icon 20`, `check 18` (learned check, symbol inside a tile), `dot 6`, `minColumn 64` (table column floor before font scale), `maxTitleScale 1.5`, `maxGraphicScale 2`, `minTouch 44` (minimum height of anything you can press; a standalone text link gets it from `TextLink`), `gridMaxFontScale 1.2` (at or above this text size the tense map shows one tile per row; lower it if a tile word breaks on the device), `rowStackFontScale 1.5` (at or above this text size a card with an `IconTile` stacks it above the text, and a plain `ListRow` moves its chevron under it).
+`iconTile 28`, `icon 20`, `check 18` (learned check, symbol inside a tile), `dot 6`, `logo 120` (the bubble on the start page, as wide as on the splash, fixed at every text size), `minColumn 64` (table column floor before font scale), `maxTitleScale 1.5`, `maxGraphicScale 2`, `minTouch 44` (minimum height of anything you can press; a standalone text link gets it from `TextLink`), `gridMaxFontScale 1.2` (at or above this text size the tense map shows one tile per row; lower it if a tile word breaks on the device), `rowStackFontScale 1.5` (at or above this text size a card with an `IconTile` stacks it above the text, and a plain `ListRow` moves its chevron under it).
 
 Table columns are sized by their longest word, not a flat minimum. `columnMinWidths` in `table.tsx` estimates each word from letter width classes (narrow `0.3`, regular `0.56`, capitals `0.7`, round capitals `0.78`, `m w` `0.86`, `M W` `0.98` em, calibrated against SF Pro semibold and rounded up), adds cell padding and the hairline, and never goes below `minColumn × fontScale`. The estimate leans wide on purpose: when unsure, a table scrolls instead of breaking a word. Pass `plain` when the cells are not plain strings.
 
@@ -157,9 +158,9 @@ Numbered section: `SectionView` with `number` puts a `SectionNumber` (hidden fro
 
 ## Screens
 
-Start (`/`): no native header. The `largeTitle` title and the start card (`TopicCard` `accent` with the eyebrow `Zacznij tutaj`, `Kontynuuj` or `Następna lekcja`, no summary); the intro as plain `InlineText` on the page with a `Jak to działa?` `TextLink` below, then the guide card (`Card` with an `IconRow`). Nothing else.
+Start (`/`): no native header. The logo (the splash bubble for light or dark), centred and `logo` wide, read by VoiceOver as the heading `Grammy, gramatyka angielska`, then the start card (`TopicCard` `accent` with the eyebrow `Zacznij tutaj`, `Kontynuuj` or `Następna lekcja`, no summary). With every lesson learned, `Wszystkie lekcje nauczone!` in `body`, centred, replaces the card. Nothing else.
 
-Tense map (`/tenses`): no native header. `Mapa czasów` as `largeTitle`, the count line in `caption`, then three time frame blocks. Each is a row of a decorative icon in `accentText` (present `smallcircle.filled.circle`, past `arrow.left.circle`, future `arrow.right.circle`) and a level 3 heading, then its four tenses as plain tiles in two rows of two. At `gridMaxFontScale` and above each tile gets its own row.
+Tense map (`/tenses`): no native header. `Mapa czasów` as `largeTitle`, the count line in `caption`, the intro as plain `InlineText` on the page with a `Jak to działa?` `TextLink` below, then three time frame blocks. Each is a row of a decorative icon in `accentText` (present `smallcircle.filled.circle`, past `arrow.left.circle`, future `arrow.right.circle`) and a level 3 heading, then its four tenses as plain tiles in two rows of two. At `gridMaxFontScale` and above each tile gets its own row. Last comes the guide card (`Card` with an `IconRow`), which opens the tense picker.
 
 Topics (`/topics`): no native header. `Tematy` as `largeTitle`, then one `ListCard` with a row per non tense category: icon tile, name and count line. No summary and no level, those are on the category page. With no written lesson the row is `muted` and the line reads `Lekcje jeszcze niegotowe`; it still opens. Labelled `<title>, <count line>`. Icons live in `CATEGORY_ICONS`, so a new category fails `pnpm typecheck` until it has one.
 
@@ -194,7 +195,7 @@ Tense picker (`/choose-tense`, spec 0007): the intro with its link, then two que
 
 ## App icon and splash
 
-The icon is still the orange speech bubble with a dark outline and a hand drawn `G`, the one drawn piece left from the first design (a calmer icon is on the deferred list). It is SVG paths made for this app (`assets/expo.icon/Assets/grammy-bubble.svg`). `assets/images/icon.png` is the 1024 px fallback. The splash shows the bubble on the `page` colour in light and dark; `app.json` repeats those two values, and Jest checks they match the theme.
+The icon is still the orange speech bubble with a dark outline and a hand drawn `G`, the one drawn piece left from the first design (a calmer icon is on the deferred list). It is SVG paths made for this app (`assets/expo.icon/Assets/grammy-bubble.svg`). `assets/images/icon.png` is the 1024 px fallback. The splash and the start page show the bubble on the `page` colour in light and dark; `app.json` repeats those two values, and Jest checks they match the theme.
 
 To redraw: edit the SVG, then render the PNGs with `pnpm dlx @resvg/resvg-js-cli --fit-width 1024 <in>.svg <out>.png` (not `qlmanage`, which paints a white background), and rebuild the app.
 

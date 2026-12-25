@@ -2,6 +2,9 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import {
   getTenseGrid,
+  getTopic,
+  GUIDE_TOPIC_ID,
+  InlineText,
   TENSE_ASPECTS,
   TENSE_TIME_LABELS,
   TENSE_TIMES,
@@ -15,10 +18,12 @@ import { learnedCountLine } from '@/features/progress';
 import { AppText } from '@/ui/app-text';
 import { Heading } from '@/ui/heading';
 import { Icon, type SymbolName } from '@/ui/icon';
+import { TextLink } from '@/ui/text-link';
 import { sizes } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
-import { MAP_HEADING } from '../tense-map-copy';
+import { INTRO, INTRO_LINK, INTRO_LINK_LABEL, MAP_HEADING } from '../tense-map-copy';
+import { GuideCard } from './guide-card';
 
 /** Read together they make a timeline: now, back, forward. Decorative. */
 export const TIME_FRAME_ICONS: Readonly<Record<TenseTime, SymbolName>> = {
@@ -35,6 +40,7 @@ const ASPECT_ROWS: readonly (readonly TenseAspect[])[] = [
 
 export type TenseMapProps = {
   readonly onOpenTopic: (id: TopicId) => void;
+  readonly onOpenPicker: () => void;
   readonly isLearned: (id: TopicId) => boolean;
 };
 
@@ -52,8 +58,11 @@ const themed = createThemedStyles(({ spacing }) =>
   }),
 );
 
-/** The page title and count, then the 12 tenses as three blocks of 2×2 tiles (one column at large text). */
-export function TenseMap({ onOpenTopic, isLearned }: TenseMapProps) {
+/**
+ * The page title, count and intro, the 12 tenses as three blocks of 2×2 tiles (one column at
+ * large text), then the card that opens the tense picker.
+ */
+export function TenseMap({ onOpenTopic, onOpenPicker, isLearned }: TenseMapProps) {
   const styles = useThemedStyles(themed);
   const { fontScale } = useWindowDimensions();
   const oneColumn = fontScale >= sizes.gridMaxFontScale;
@@ -111,6 +120,17 @@ export function TenseMap({ onOpenTopic, isLearned }: TenseMapProps) {
           <AppText variant="caption">{learnedCountLine(learnedCount, writtenIds.length)}</AppText>
         )}
       </View>
+      <View>
+        <InlineText text={INTRO} />
+        {getTopic(GUIDE_TOPIC_ID) !== undefined && (
+          <TextLink
+            accessibilityLabel={INTRO_LINK_LABEL}
+            onPress={() => onOpenTopic(GUIDE_TOPIC_ID)}
+          >
+            {INTRO_LINK}
+          </TextLink>
+        )}
+      </View>
       <View style={styles.blocks}>
         {TENSE_TIMES.map((time) => (
           <View key={time} style={styles.block}>
@@ -123,6 +143,7 @@ export function TenseMap({ onOpenTopic, isLearned }: TenseMapProps) {
             <View style={styles.tiles}>{tiles(time)}</View>
           </View>
         ))}
+        <GuideCard onPress={onOpenPicker} />
       </View>
     </View>
   );

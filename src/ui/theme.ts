@@ -55,6 +55,8 @@ export const sizes = {
   minColumn: 64,
   /** Default icon size. */
   icon: 20,
+  /** The logo on the start page, as wide as on the splash. Does not grow. */
+  logo: 120,
   /** Titles, card titles and section numbers stop growing here. */
   maxTitleScale: 1.5,
   /** Icons, tiles, checks and dots stop growing here. */

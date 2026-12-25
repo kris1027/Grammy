@@ -195,7 +195,7 @@ test('from the last written lesson the next one wraps to the start (covers: AC-5
   ).toBeOnTheScreen();
 });
 
-test('with every written lesson learned there is no start block (covers: AC-5)', async () => {
+test('with every written lesson learned the start block becomes a short message (covers: AC-5, spec 0011 AC-3)', async () => {
   seed({
     version: 1,
     learned: [
@@ -210,7 +210,8 @@ test('with every written lesson learned there is no start block (covers: AC-5)',
   await open('/');
 
   const order = outline();
-  expect(order.slice(0, 1)).toEqual(['Gramatyka angielska']);
+  expect(order).toEqual(['Grammy, gramatyka angielska']);
+  expect(currentTab().getByText('Wszystkie lekcje nauczone!')).toBeOnTheScreen();
   for (const name of ['Zacznij tutaj', 'Kontynuuj', 'Następna lekcja']) {
     expect(currentTab().queryByRole('heading', { name })).toBeNull();
   }

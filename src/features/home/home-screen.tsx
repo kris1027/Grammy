@@ -1,32 +1,27 @@
-import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import { getTopic, GUIDE_TOPIC_ID, InlineText, openTopic, TopicCard } from '@/features/lessons';
+import { getTopic, openTopic, TopicCard } from '@/features/lessons';
 import { useProgress } from '@/features/progress';
-import { Heading } from '@/ui/heading';
+import { AppText } from '@/ui/app-text';
 import { Screen } from '@/ui/screen';
-import { TextLink } from '@/ui/text-link';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import {
+  ALL_LEARNED,
   CONTINUE_CARD_LABEL_PREFIX,
   CONTINUE_HEADING,
-  HOME_TITLE,
-  INTRO,
-  INTRO_LINK,
-  INTRO_LINK_LABEL,
   NEXT_CARD_LABEL_PREFIX,
   NEXT_HEADING,
   START_CARD_LABEL_PREFIX,
   START_HEADING,
 } from './home-copy';
-import { startBlockFor, writtenTopicOrder } from './start-block';
-import { GuideCard } from './views/guide-card';
+import { startBlockFor, writtenTopicOrder, type StartBlock } from './start-block';
+import { Logo } from './views/logo';
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    page: { gap: spacing.xxl, paddingTop: spacing.lg },
-    block: { gap: spacing.lg },
+    page: { gap: spacing.lg, paddingTop: spacing.lg },
+    message: { alignItems: 'center' },
   }),
 );
 
@@ -36,51 +31,39 @@ const START_COPY = {
   next: { heading: NEXT_HEADING, labelPrefix: NEXT_CARD_LABEL_PREFIX },
 } as const;
 
-/** The first page of the `Start` tab: title, start card, intro and the tense picker card (spec 0011, AC-3). */
+const startCardFor = (block: StartBlock) => {
+  if (block.kind === 'none' || block.kind === 'all-learned') return undefined;
+  const topic = getTopic(block.id);
+  const { heading, labelPrefix } = START_COPY[block.kind];
+  return topic && { id: topic.id, heading, label: `${labelPrefix}${topic.title}` };
+};
+
+/** The first page of the `Start` tab: the logo and the start card (spec 0011, AC-3). */
 export function HomeScreen() {
   const styles = useThemedStyles(themed);
   const { lastTopicId, isLearned } = useProgress();
   const block = startBlockFor({ order: writtenTopicOrder(), lastTopicId, isLearned });
-  const topic = block.kind === 'none' ? undefined : getTopic(block.id);
-  const start =
-    block.kind === 'none' || topic === undefined
-      ? undefined
-      : {
-          id: topic.id,
-          heading: START_COPY[block.kind].heading,
-          label: `${START_COPY[block.kind].labelPrefix}${topic.title}`,
-        };
+  const start = startCardFor(block);
 
   return (
     <Screen>
       <View style={styles.page}>
-        <View style={styles.block}>
-          <Heading level={1}>{HOME_TITLE}</Heading>
-          {start !== undefined && (
-            <TopicCard
-              topicId={start.id}
-              variant="accent"
-              eyebrow={start.heading}
-              accessibilityLabel={start.label}
-              learned={isLearned(start.id)}
-              onPress={() => openTopic(start.id)}
-            />
-          )}
-        </View>
-        <View style={styles.block}>
-          <View>
-            <InlineText text={INTRO} />
-            {getTopic(GUIDE_TOPIC_ID) !== undefined && (
-              <TextLink
-                accessibilityLabel={INTRO_LINK_LABEL}
-                onPress={() => openTopic(GUIDE_TOPIC_ID)}
-              >
-                {INTRO_LINK}
-              </TextLink>
-            )}
+        <Logo />
+        {start !== undefined && (
+          <TopicCard
+            topicId={start.id}
+            variant="accent"
+            eyebrow={start.heading}
+            accessibilityLabel={start.label}
+            learned={isLearned(start.id)}
+            onPress={() => openTopic(start.id)}
+          />
+        )}
+        {block.kind === 'all-learned' && (
+          <View style={styles.message}>
+            <AppText>{ALL_LEARNED}</AppText>
           </View>
-          <GuideCard onPress={() => router.push('/choose-tense')} />
-        </View>
+        )}
       </View>
     </Screen>
   );

@@ -1,6 +1,6 @@
-import { useTheme } from 'expo-router';
+import { router, useTheme } from 'expo-router';
 import { renderRouter, screen } from 'expo-router/testing-library';
-import { fireEvent } from '@testing-library/react-native';
+import { act, fireEvent } from '@testing-library/react-native';
 import { Text, useColorScheme } from 'react-native';
 
 import { themes } from '@/ui/theme';
@@ -38,7 +38,9 @@ test('opens on the home screen', async () => {
   await renderRouter(appRoutes);
 
   expect(screen).toHavePathname('/');
-  expect(currentTab().getByRole('heading', { name: 'Gramatyka angielska' })).toBeOnTheScreen();
+  expect(
+    currentTab().getByRole('heading', { name: 'Grammy, gramatyka angielska' }),
+  ).toBeOnTheScreen();
 });
 
 test('hides the navigation header above the home screen', async () => {
@@ -125,8 +127,8 @@ test('a lesson opened from home sits under a themed header (covers: AC-8)', asyn
   });
 });
 
-test('the guide card opens the picker under a native `Jak wybrać czas?` header (spec 0007, covers: AC-1)', async () => {
-  await renderRouter(appRoutes);
+test('the guide card opens the picker in `Czasy`, under a native `Jak wybrać czas?` header (spec 0007, covers: AC-1, spec 0011 AC-3)', async () => {
+  await renderRouter(appRoutes, { initialUrl: '/tenses' });
 
   await fireEvent.press(
     currentTab().getByRole('link', { name: 'Otwórz przewodnik: jak wybrać czas' }),
@@ -138,4 +140,7 @@ test('the guide card opens the picker under a native `Jak wybrać czas?` header 
     .find((node) => node.props.hidden !== true);
   expect(header?.props).toMatchObject({ title: 'Jak wybrać czas?', backTitle: 'Wstecz' });
   expect(currentTab().getByRole('heading', { name: '1. Kiedy to się dzieje?' })).toBeOnTheScreen();
+
+  await act(async () => router.back());
+  expect(screen).toHavePathname('/tenses');
 });

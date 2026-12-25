@@ -40,6 +40,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 19 | Words and spelling | Slice 5 | done |
 | 20 | Readable redesign | Slice 7 | done |
 | 21 | Main menu and search | Slice 8 | done |
+| 22 | Logo and a shorter start page | Slice 8 | done |
 
 ## Foundations
 
@@ -316,6 +317,15 @@ All 79 lessons hang off one long home page, so anything outside the tenses takes
   - [x] VoiceOver, then on the iPhone in light, dark, largest text and Bold Text, with no lesson or saved data changed (AC-17, AC-18, AC-20)
 - [x] Verify it: `/check verify main menu and search`
 - [x] Test it: `/test main menu and search`
+
+### 22. Logo and a shorter start page · done
+`Start` should offer one thing: the lesson to open. The logo takes the place of the title, and the intro and the tense picker card move to `Czasy`.
+**Done when:** `Start` shows only the logo and the lesson card, and the intro and the picker work from `Czasy`, in light and dark.
+**Spec:** [0011](../specs/0011-main-menu-and-search/index.md), amended (AC-3, AC-4)
+**Code:** `src/features/home/`, `src/features/tense-map/`
+- [x] Design it (spec): agreed in a question round, spec 0011 amended
+- [x] Build it, with tests
+- [x] Verify it in the simulator: light, dark and the largest text size
 
 ## Deferred
 Left out for now, kept so the plan stays honest.

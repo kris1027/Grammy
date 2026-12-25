@@ -82,9 +82,9 @@ Declined: `expo-font`, `expo-symbols` Agent Skills (covered by `expo-native-ui`)
 - Design system: build all UI to [docs/design.md](docs/design.md) (calm native iPhone look, the orange rule, shared parts); token values live in `src/ui/theme.ts`.
 <!-- Nested AGENTS.md files are listed here as they are created -->
 - [src/features/lessons/AGENTS.md](src/features/lessons/AGENTS.md): lesson content model, catalog, how to add a lesson or topic
-- [src/features/home/AGENTS.md](src/features/home/AGENTS.md): the first page of the `Start` tab: start card, intro and picker card, where its Polish copy lives
+- [src/features/home/AGENTS.md](src/features/home/AGENTS.md): the first page of the `Start` tab: logo and start card, where its Polish copy lives
 - [src/features/grammar-map/AGENTS.md](src/features/grammar-map/AGENTS.md): the `Tematy` tab with one row per category, the `/category/[id]` page, category icons
-- [src/features/tense-map/AGENTS.md](src/features/tense-map/AGENTS.md): the `Czasy` tab, the 12 tenses as tiles in three time frames
+- [src/features/tense-map/AGENTS.md](src/features/tense-map/AGENTS.md): the `Czasy` tab, the intro, the 12 tenses as tiles in three time frames, the picker card
 - [src/features/search/AGENTS.md](src/features/search/AGENTS.md): the `Szukaj` tab, the offline search rules, the native search field
 - [src/features/tense-picker/AGENTS.md](src/features/tense-picker/AGENTS.md): the two question tense picker at `/choose-tense`, derived from the tense grid, saves nothing
 - [src/features/progress/AGENTS.md](src/features/progress/AGENTS.md): learned marks and the last lesson, the saved shape and the one storage file

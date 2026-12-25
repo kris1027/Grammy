@@ -214,7 +214,9 @@ test('an unknown id shows the not found page and a way home (covers: AC-6)', asy
   await fireEvent.press(currentTab().getByRole('link', { name: BACK_HOME }));
 
   expect(screen).toHavePathname('/');
-  expect(currentTab().getByRole('heading', { name: 'Gramatyka angielska' })).toBeOnTheScreen();
+  expect(
+    currentTab().getByRole('heading', { name: 'Grammy, gramatyka angielska' }),
+  ).toBeOnTheScreen();
 });
 
 test('an id that is not in the catalog never throws (covers: AC-6)', async () => {

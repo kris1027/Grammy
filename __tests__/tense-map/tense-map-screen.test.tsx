@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useColorScheme, useWindowDimensions } from 'react-native';
 
 import TensesRoute from '@/app/(tenses)/tenses';
+import { GUIDE_CARD_LABEL } from '@/features/tense-map/tense-map-copy';
 import { getTenseGrid, TENSE_ASPECTS, TENSE_TIMES } from '@/features/lessons';
 import { sizes, themes } from '@/ui/theme';
 
@@ -46,8 +47,12 @@ const GRID_TITLES = TENSE_TIMES.flatMap((time) =>
   TENSE_ASPECTS.map((aspect) => actual.getTenseGrid()[time][aspect]?.title),
 );
 
+/** Every link on the page but the picker card. */
 const tileLabels = () =>
-  screen.getAllByRole('link').map((node) => String(node.props.accessibilityLabel));
+  screen
+    .getAllByRole('link')
+    .map((node) => String(node.props.accessibilityLabel))
+    .filter((label) => label !== GUIDE_CARD_LABEL);
 
 const headings = () => screen.getAllByRole('heading').map((node) => String(node.props.children));
 
@@ -93,10 +98,15 @@ test('the map shows all 12 tenses once, in grid order, as tiles (covers: AC-4, A
   expect(titles).toEqual(GRID_TITLES);
   expect(new Set(titles).size).toBe(12);
 
-  // Tiles have no chevron, so the only icons are the three time frames.
+  // Tiles have no chevron, so the only icons are the three time frames and the picker card's.
   expect(
     screen.getAllByTestId('icon', { includeHiddenElements: true }).map((node) => node.props.name),
-  ).toEqual(['smallcircle.filled.circle', 'arrow.left.circle', 'arrow.right.circle']);
+  ).toEqual([
+    'smallcircle.filled.circle',
+    'arrow.left.circle',
+    'arrow.right.circle',
+    'signpost.right',
+  ]);
 });
 
 test('a tile fills its cell and opens its lesson (covers: AC-5)', async () => {
@@ -130,6 +140,60 @@ test('an unwritten tile is muted, captioned, labelled and still opens (covers: A
     pathname: '/lesson/[id]',
     params: { id: 'present-perfect' },
   });
+});
+
+test('the guide card sits under the tiles and opens the picker (covers: spec 0007 AC-1, spec 0011 AC-4)', async () => {
+  await render(<TensesRoute />);
+
+  const card = screen.getByRole('link', { name: GUIDE_CARD_LABEL });
+  expect(within(card).getByText('Nie wiesz, który czas wybrać?')).toBeTruthy();
+  expect(within(card).getByText('Odpowiedz na dwa pytania.')).toBeTruthy();
+  const all = screen.container.queryAll(() => true);
+  const place = (node: (typeof all)[number]) => all.indexOf(node);
+  const intro = place(screen.getByText(/^Angielski ma/));
+  const rows = screen.getAllByTestId('tense-row').map(place);
+  expect(place(screen.getByText(/^Nauczone: /))).toBeLessThan(intro);
+  expect(intro).toBeLessThan(Math.min(...rows));
+  expect(Math.max(...rows)).toBeLessThan(place(card));
+
+  await fireEvent.press(card);
+  expect(mockPush).toHaveBeenCalledWith('/choose-tense');
+});
+
+test.each([
+  [1.4, 'row'],
+  [sizes.rowStackFontScale, 'stack'],
+  [3.1, 'stack'],
+] as const)(
+  'at font scale %s the guide card is a plain %s with its icon tile (spec 0010, covers: AC-4, AC-15)',
+  async (scale, layout) => {
+    setFontScale(scale);
+    await render(<TensesRoute />);
+
+    const card = screen.getByRole('link', { name: GUIDE_CARD_LABEL });
+    const title = within(card).getByText('Nie wiesz, który czas wybrać?');
+    expect(title).toHaveStyle({ fontSize: 17, fontWeight: '600' });
+    expect(within(card).getByText('Odpowiedz na dwa pytania.')).toHaveStyle({ fontSize: 15 });
+    expect(card.children[0]).toHaveStyle({ backgroundColor: themes.light.colors.card });
+
+    const body = within(card).getByTestId('icon-tile').parent;
+    expect(body).toContainElement(title);
+    if (layout === 'row') expect(body).toHaveStyle({ flexDirection: 'row' });
+    else expect(body).not.toHaveStyle({ flexDirection: 'row' });
+  },
+);
+
+test('the intro is plain text on the page, with bold words and no asterisks (spec 0010, covers: AC-15)', async () => {
+  await render(<TensesRoute />);
+
+  expect(
+    screen.getByText(
+      'Angielski ma 12 czasów. Każdy mówi, kiedy coś się dzieje i jak na to patrzysz.',
+    ),
+  ).toHaveStyle({ fontSize: 17 });
+  expect(screen.getByText('12 czasów')).toHaveStyle({ fontWeight: '600' });
+  // The starter catalog has no guide lesson, so the link to it is left out.
+  expect(screen.queryByText('Jak to działa?')).toBeNull();
 });
 
 test.each([1, 1.12])('two tiles per row at font scale %s (covers: AC-6)', async (scale) => {

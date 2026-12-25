@@ -4,7 +4,7 @@ import { AppText } from '@/ui/app-text';
 import { Card } from '@/ui/card';
 import { IconRow } from '@/ui/icon-row';
 
-import { GUIDE_CARD_LABEL, GUIDE_CARD_LINE, GUIDE_CARD_TITLE } from '../home-copy';
+import { GUIDE_CARD_LABEL, GUIDE_CARD_LINE, GUIDE_CARD_TITLE } from '../tense-map-copy';
 
 export type GuideCardProps = {
   readonly onPress: () => void;
@@ -15,8 +15,8 @@ const styles = StyleSheet.create({
 });
 
 /**
- * Opens the tense picker (spec 0007). Plain, so the start card stays the one accent card,
- * and no chevron: the card reads as tappable without one.
+ * Opens the tense picker (spec 0007). Plain, like the tiles above it, and no chevron:
+ * the card reads as tappable without one.
  */
 export function GuideCard({ onPress }: GuideCardProps) {
   return (

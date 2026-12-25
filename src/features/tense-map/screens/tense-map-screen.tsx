@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { openTopic } from '@/features/lessons';
@@ -11,7 +12,7 @@ const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({ page: { paddingTop: spacing.lg } }),
 );
 
-/** The first page of the `Czasy` tab: the 12 tenses on one map (spec 0011, AC-4). */
+/** The first page of the `Czasy` tab: the intro, the 12 tenses on one map and the picker card (spec 0011, AC-4). */
 export function TenseMapScreen() {
   const styles = useThemedStyles(themed);
   const { isLearned } = useProgress();
@@ -19,7 +20,11 @@ export function TenseMapScreen() {
   return (
     <Screen>
       <View style={styles.page}>
-        <TenseMap onOpenTopic={openTopic} isLearned={isLearned} />
+        <TenseMap
+          onOpenTopic={openTopic}
+          onOpenPicker={() => router.push('/choose-tense')}
+          isLearned={isLearned}
+        />
       </View>
     </Screen>
   );
