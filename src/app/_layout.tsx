@@ -36,7 +36,7 @@ export default function RootLayout() {
             <NativeTabs.Trigger.Label>Start</NativeTabs.Trigger.Label>
           </NativeTabs.Trigger>
           <NativeTabs.Trigger name="(tenses)">
-            <NativeTabs.Trigger.Icon sf="clock" />
+            <NativeTabs.Trigger.Icon sf="arrow.left.and.right.circle" />
             <NativeTabs.Trigger.Label>Czasy</NativeTabs.Trigger.Label>
           </NativeTabs.Trigger>
           <NativeTabs.Trigger name="(topics)">

@@ -57,7 +57,7 @@ test('four tabs in order, the last one the system search tab (covers: AC-1)', as
   const tabs = nodesOf('RNSTabsScreenIOS').map(({ props }) => props);
   expect(tabs.map(({ title, iconResourceName }) => [title, iconResourceName])).toEqual([
     ['Start', 'house'],
-    ['Czasy', 'clock'],
+    ['Czasy', 'arrow.left.and.right.circle'],
     ['Tematy', 'square.grid.2x2'],
     ['Szukaj', undefined],
   ]);

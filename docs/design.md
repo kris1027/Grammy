@@ -185,7 +185,7 @@ Tense picker (`/choose-tense`, spec 0007): the intro with its link, then two que
 
 ## Tab bar
 
-`src/app/_layout.tsx` draws the native tab bar: `Start` (`house`), `Czasy` (`clock`), `Tematy` (`square.grid.2x2`) and `Szukaj` (the system search tab, set apart at the end). It is on every page, lessons included, and shrinks as you scroll down (iOS 26 and later). The selected tab is `accentText`, the others are set to `inkMuted`. On iOS 26 and later the system draws the others in its own glass colour instead (near black in light, near white in dark), and that is accepted. Its look is Apple's: don't draw a custom bar.
+`src/app/_layout.tsx` draws the native tab bar: `Start` (`house`), `Czasy` (`arrow.left.and.right.circle`, the past and future arrows of the tense map in one), `Tematy` (`square.grid.2x2`) and `Szukaj` (the system search tab, set apart at the end). It is on every page, lessons included, and shrinks as you scroll down (iOS 26 and later). The selected tab is `accentText`, the others are set to `inkMuted`. On iOS 26 and later the system draws the others in its own glass colour instead (near black in light, near white in dark), and that is accepted. Its look is Apple's: don't draw a custom bar.
 
 ## Navigation header
 
