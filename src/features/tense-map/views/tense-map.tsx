@@ -16,6 +16,7 @@ import {
 } from '@/features/lessons';
 import { learnedCountLine } from '@/features/progress';
 import { AppText } from '@/ui/app-text';
+import { Appear } from '@/ui/appear';
 import { Heading } from '@/ui/heading';
 import { Icon, type SymbolName } from '@/ui/icon';
 import { TextLink } from '@/ui/text-link';
@@ -47,6 +48,7 @@ export type TenseMapProps = {
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
     map: { gap: spacing.lg },
+    head: { gap: spacing.lg },
     top: { gap: spacing.sm },
     blocks: { gap: spacing.xl },
     block: { gap: spacing.md },
@@ -114,26 +116,28 @@ export function TenseMap({ onOpenTopic, onOpenPicker, isLearned }: TenseMapProps
 
   return (
     <View style={styles.map}>
-      <View style={styles.top}>
-        <Heading level={1}>{MAP_HEADING}</Heading>
-        {writtenIds.length > 0 && (
-          <AppText variant="caption">{learnedCountLine(learnedCount, writtenIds.length)}</AppText>
-        )}
-      </View>
-      <View>
-        <InlineText text={INTRO} />
-        {getTopic(GUIDE_TOPIC_ID) !== undefined && (
-          <TextLink
-            accessibilityLabel={INTRO_LINK_LABEL}
-            onPress={() => onOpenTopic(GUIDE_TOPIC_ID)}
-          >
-            {INTRO_LINK}
-          </TextLink>
-        )}
-      </View>
+      <Appear index={0} style={styles.head}>
+        <View style={styles.top}>
+          <Heading level={1}>{MAP_HEADING}</Heading>
+          {writtenIds.length > 0 && (
+            <AppText variant="caption">{learnedCountLine(learnedCount, writtenIds.length)}</AppText>
+          )}
+        </View>
+        <View>
+          <InlineText text={INTRO} />
+          {getTopic(GUIDE_TOPIC_ID) !== undefined && (
+            <TextLink
+              accessibilityLabel={INTRO_LINK_LABEL}
+              onPress={() => onOpenTopic(GUIDE_TOPIC_ID)}
+            >
+              {INTRO_LINK}
+            </TextLink>
+          )}
+        </View>
+      </Appear>
       <View style={styles.blocks}>
-        {TENSE_TIMES.map((time) => (
-          <View key={time} style={styles.block}>
+        {TENSE_TIMES.map((time, index) => (
+          <Appear key={time} index={index + 1} style={styles.block}>
             <View style={styles.blockHeading}>
               <Icon name={TIME_FRAME_ICONS[time]} color="accentText" />
               <View style={styles.headingText}>
@@ -141,9 +145,11 @@ export function TenseMap({ onOpenTopic, onOpenPicker, isLearned }: TenseMapProps
               </View>
             </View>
             <View style={styles.tiles}>{tiles(time)}</View>
-          </View>
+          </Appear>
         ))}
-        <GuideCard onPress={onOpenPicker} />
+        <Appear index={TENSE_TIMES.length + 1}>
+          <GuideCard onPress={onOpenPicker} />
+        </Appear>
       </View>
     </View>
   );

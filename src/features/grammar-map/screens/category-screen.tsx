@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { getCategory, listTopics, NotFoundPage, openTopic, TopicCard } from '@/features/lessons';
 import { useProgress } from '@/features/progress';
 import { AppText } from '@/ui/app-text';
+import { Appear } from '@/ui/appear';
 import { Heading } from '@/ui/heading';
 import { Screen, UNDER_HEADER_EDGES } from '@/ui/screen';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
@@ -37,24 +38,25 @@ export function CategoryScreen() {
   return (
     <Screen edges={UNDER_HEADER_EDGES}>
       <View style={styles.page}>
-        <View style={styles.top}>
+        <Appear index={0} style={styles.top}>
           <Heading level={1}>{category.title}</Heading>
           <AppText>{category.summary}</AppText>
           <AppText variant="caption">
             {categoryCountLine(categoryCounts(topics, isLearned))}
           </AppText>
-        </View>
+        </Appear>
         <View style={styles.cards}>
-          {topics.map((topic) => (
-            <TopicCard
-              key={topic.id}
-              topicId={topic.id}
-              variant="plain"
-              showSummary
-              showLevel
-              learned={isLearned(topic.id)}
-              onPress={() => openTopic(topic.id)}
-            />
+          {topics.map((topic, index) => (
+            <Appear key={topic.id} index={index + 1}>
+              <TopicCard
+                topicId={topic.id}
+                variant="plain"
+                showSummary
+                showLevel
+                learned={isLearned(topic.id)}
+                onPress={() => openTopic(topic.id)}
+              />
+            </Appear>
           ))}
         </View>
       </View>

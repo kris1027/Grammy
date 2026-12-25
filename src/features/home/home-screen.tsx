@@ -1,22 +1,17 @@
 import { StyleSheet, View } from 'react-native';
 
-import { getTopic, openTopic, TopicCard } from '@/features/lessons';
-import { useProgress } from '@/features/progress';
+import { useDaily, useProgress } from '@/features/progress';
 import { AppText } from '@/ui/app-text';
+import { Appear } from '@/ui/appear';
 import { Screen } from '@/ui/screen';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
-import {
-  ALL_LEARNED,
-  CONTINUE_CARD_LABEL_PREFIX,
-  CONTINUE_HEADING,
-  NEXT_CARD_LABEL_PREFIX,
-  NEXT_HEADING,
-  START_CARD_LABEL_PREFIX,
-  START_HEADING,
-} from './home-copy';
-import { startBlockFor, writtenTopicOrder, type StartBlock } from './start-block';
-import { Logo } from './views/logo';
+import { ALL_LEARNED } from './home-copy';
+import { startBlockFor, writtenTopicOrder } from './start-block';
+import { GoalCard } from './views/goal-card';
+import { LessonCard } from './views/lesson-card';
+import { QuickQuestions } from './views/quick-questions';
+import { StartHeader } from './views/start-header';
 
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
@@ -25,44 +20,46 @@ const themed = createThemedStyles(({ spacing }) =>
   }),
 );
 
-const START_COPY = {
-  start: { heading: START_HEADING, labelPrefix: START_CARD_LABEL_PREFIX },
-  continue: { heading: CONTINUE_HEADING, labelPrefix: CONTINUE_CARD_LABEL_PREFIX },
-  next: { heading: NEXT_HEADING, labelPrefix: NEXT_CARD_LABEL_PREFIX },
-} as const;
-
-const startCardFor = (block: StartBlock) => {
-  if (block.kind === 'none' || block.kind === 'all-learned') return undefined;
-  const topic = getTopic(block.id);
-  const { heading, labelPrefix } = START_COPY[block.kind];
-  return topic && { id: topic.id, heading, label: `${labelPrefix}${topic.title}` };
-};
-
-/** The first page of the `Start` tab: the logo and the start card (spec 0011, AC-3). */
+/** The first page of the `Start` tab: greeting, lesson, daily goal and quick questions (spec 0012). */
 export function HomeScreen() {
   const styles = useThemedStyles(themed);
   const { lastTopicId, isLearned } = useProgress();
+  const { day, streakDays, goal, questions, picks, pick } = useDaily();
   const block = startBlockFor({ order: writtenTopicOrder(), lastTopicId, isLearned });
-  const start = startCardFor(block);
 
   return (
     <Screen>
       <View style={styles.page}>
-        <Logo />
-        {start !== undefined && (
-          <TopicCard
-            topicId={start.id}
-            variant="accent"
-            eyebrow={start.heading}
-            accessibilityLabel={start.label}
-            learned={isLearned(start.id)}
-            onPress={() => openTopic(start.id)}
+        <Appear index={0}>
+          <StartHeader
+            firstLaunch={block.kind === 'start'}
+            streakDays={streakDays}
+            goalReached={goal.reached}
           />
-        )}
+        </Appear>
         {block.kind === 'all-learned' && (
-          <View style={styles.message}>
+          <Appear index={1} style={styles.message}>
             <AppText>{ALL_LEARNED}</AppText>
-          </View>
+          </Appear>
+        )}
+        {block.kind !== 'all-learned' && block.kind !== 'none' && (
+          <Appear index={1}>
+            <LessonCard kind={block.kind} topicId={block.id} />
+          </Appear>
+        )}
+        <Appear index={2}>
+          <GoalCard goal={goal} />
+        </Appear>
+        {questions !== undefined && (
+          <Appear index={3}>
+            {/* A new day or another lesson starts the block over. */}
+            <QuickQuestions
+              key={`${day} ${questions.topicId}`}
+              questions={questions.questions}
+              picks={picks}
+              onPick={pick}
+            />
+          </Appear>
         )}
       </View>
     </Screen>

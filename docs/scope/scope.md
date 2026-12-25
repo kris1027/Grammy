@@ -6,7 +6,7 @@ A personal iPhone app, written in Polish, for learning English grammar and nothi
 **Workflow:** Alpha (after `/develop`, run `/check verify` on the real app). This is the default level of care. `/architect` is the recommended first stop for a feature with a real decision, but you can skip it when you already know the build. A feature with its own tag (such as `· Beta`) gets more checking.
 
 **Decisions so far**
-- Lessons only: short explanations, tables and examples. No exercises or quizzes.
+- Lessons first: short explanations, tables and examples. Short quick questions on `Start` are planned (feature 23, decided 2026-12-25). It replaces the earlier rule of no exercises or quizzes.
 - The 12 tenses come first, then the rest of English grammar.
 - AI drafts the lessons in Polish, and you check them as you learn.
 - The look is a calm native iPhone one: white or dark grey cards, the system font, and orange only where it means something, in light and dark. It replaced the first hand drawn look (feature 20, [spec 0010](../specs/0010-readable-native-redesign/index.md)).
@@ -41,6 +41,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 20 | Readable redesign | Slice 7 | done |
 | 21 | Main menu and search | Slice 8 | done |
 | 22 | Logo and a shorter start page | Slice 8 | done |
+| 23 | Daily learning on the start page | Slice 9 | in-progress |
 
 ## Foundations
 
@@ -327,9 +328,27 @@ All 79 lessons hang off one long home page, so anything outside the tenses takes
 - [x] Build it, with tests
 - [x] Verify it in the simulator: light, dark and the largest text size
 
+## Slice 9: Coming back every day
+
+### 23. Daily learning on the start page · Beta · in-progress
+`Start` should make you want to come back: a greeting, a day streak, a daily time goal, a livelier `Kontynuuj` card that shows how far you got in the lesson, and a few quick questions. It brings motion and soft shadows to the calm look, so the design rules change too.
+**Done when:** `Start` follows the agreed design in light, dark, largest text, VoiceOver and Reduce Motion, every number on it comes from real saved use, and a missing or broken saved value never crashes the app.
+**Design:** [the Start screen canvas](https://claude.ai/artifact/XtPoAMRnVvAzJjrbXhakZ8)
+**Spec:** [0012](../specs/0012-daily-learning-start-page/index.md)
+**Code:** `src/features/home`, `src/features/progress`, `src/features/lessons/content/questions.ts`, `src/features/lessons/content/timelines.ts`, `src/ui/motion.ts`
+- [x] Design it (spec): `/architect daily learning on the start page`
+- [ ] Build it: `/develop daily learning on the start page`
+  - [x] Thin thread: the new saved values, time counting, and `Start` with the streak and goal (AC-1, AC-4 to AC-7, AC-17)
+  - [x] Libraries, shadows, radius and colours, `docs/design.md` (AC-12, AC-18, AC-20)
+  - [x] Lesson progress and the 12 timelines, on `Start` and in the lessons (AC-2, AC-3, AC-15)
+  - [ ] Quick questions for the 12 tenses, then your check of all 72 (AC-8 to AC-11)
+  - [x] Motion on every page, then VoiceOver, largest text, light, dark and Reduce Motion (AC-13, AC-14, AC-16, AC-18, AC-19)
+- [ ] Verify it: `/check verify daily learning on the start page`
+- [ ] Test it: `/test daily learning on the start page`
+
 ## Deferred
 Left out for now, kept so the plan stays honest.
-- **Exercises and quizzes**: you chose lessons only
+- **Full exercises**: anything bigger than the quick questions of feature 23
 - **Review reminders**: bringing back older topics
 - **Favourites**: bookmark topics (left out of feature 21 on purpose, with a recently opened list)
 - **Pronunciation audio**: hear the examples

@@ -7,6 +7,7 @@ import {
   type TopicId,
 } from '@/features/lessons';
 import { useProgress } from '@/features/progress';
+import { Appear } from '@/ui/appear';
 import { Heading } from '@/ui/heading';
 import { ListCard } from '@/ui/list-card';
 import { ListRow } from '@/ui/list-row';
@@ -39,20 +40,24 @@ export function TopicsScreen() {
   return (
     <Screen>
       <View style={styles.page}>
-        <Heading level={1}>{TOPICS_TITLE}</Heading>
-        <ListCard>
-          {rows.map(({ category, counts }) => (
-            <ListRow
-              key={category.id}
-              title={category.title}
-              lines={[categoryCountLine(counts)]}
-              icon={CATEGORY_ICONS[category.id]}
-              muted={!hasWrittenLessons(counts)}
-              accessibilityLabel={joinLabel([category.title, spokenCountLine(counts)])}
-              onPress={() => openCategory(category.id)}
-            />
-          ))}
-        </ListCard>
+        <Appear index={0}>
+          <Heading level={1}>{TOPICS_TITLE}</Heading>
+        </Appear>
+        <Appear index={1}>
+          <ListCard>
+            {rows.map(({ category, counts }) => (
+              <ListRow
+                key={category.id}
+                title={category.title}
+                lines={[categoryCountLine(counts)]}
+                icon={CATEGORY_ICONS[category.id]}
+                muted={!hasWrittenLessons(counts)}
+                accessibilityLabel={joinLabel([category.title, spokenCountLine(counts)])}
+                onPress={() => openCategory(category.id)}
+              />
+            ))}
+          </ListCard>
+        </Appear>
       </View>
     </Screen>
   );

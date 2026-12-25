@@ -38,9 +38,7 @@ test('opens on the home screen', async () => {
   await renderRouter(appRoutes);
 
   expect(screen).toHavePathname('/');
-  expect(
-    currentTab().getByRole('heading', { name: 'Grammy, gramatyka angielska' }),
-  ).toBeOnTheScreen();
+  expect(currentTab().getByRole('heading', { name: 'Cześć!' })).toBeOnTheScreen();
 });
 
 test('hides the navigation header above the home screen', async () => {
@@ -108,7 +106,7 @@ test('the header is dark in dark mode, with no shadow line (spec 0010, covers: A
 test('a lesson opened from home sits under a themed header (covers: AC-8)', async () => {
   await renderRouter(appRoutes);
 
-  await fireEvent.press(currentTab().getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
+  await fireEvent.press(currentTab().getByRole('link', { name: /^Otwórz lekcję: Present Simple/ }));
 
   expect(screen).toHavePathname('/lesson/present-simple');
 
