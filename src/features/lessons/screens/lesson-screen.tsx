@@ -1,28 +1,26 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
-import {
-  StyleSheet,
-  View,
-  type LayoutChangeEvent,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-} from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { AppText } from '@/ui/app-text';
+import { Appear } from '@/ui/appear';
 import { Card } from '@/ui/card';
 import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
-import { Screen, UNDER_HEADER_EDGES } from '@/ui/screen';
+import { Screen, UNDER_HEADER_EDGES, type ScreenProps } from '@/ui/screen';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import type { TopicId } from '../content/catalog';
-import type { Section, Topic } from '../model/types';
+import { getTimeline } from '../content/timelines';
+import type { Section, Timeline, Topic } from '../model/types';
 import { SectionView } from '../views/block-view';
 import { getLesson } from '../views/queries';
+import { TenseTimeline } from '../views/tense-timeline';
 import { TopicCard } from '../views/topic-card';
 import { isHeaderTitleVisible } from './header-title';
 import { NotFoundPage } from './not-found-page';
 import { openTopic } from './open-topic';
+import { useSectionsRead, type SectionRef } from './use-sections-read';
 
 export const DRAFT_CHIP = 'Wersja robocza';
 export const NOT_WRITTEN_TEXT = 'Ta lekcja jeszcze nie powstała.';
@@ -48,6 +46,8 @@ export type LessonScreenProps = {
   readonly isLearned?: (id: TopicId) => boolean;
   /** Called once each time a written lesson is shown, never for other pages. */
   readonly onLessonShown?: (id: TopicId) => void;
+  /** Called with the highest section whose end has been on screen, when that number grows. */
+  readonly onSectionsRead?: (id: TopicId, count: number) => void;
   /** Rendered after the last section and before `Zobacz też`. */
   readonly lessonEnd?: (id: TopicId) => ReactNode;
 };
@@ -59,6 +59,7 @@ export type LessonScreenProps = {
 export function LessonScreen({
   isLearned = notLearned,
   onLessonShown,
+  onSectionsRead,
   lessonEnd,
 }: LessonScreenProps = {}) {
   const { id } = useLocalSearchParams();
@@ -68,6 +69,7 @@ export function LessonScreen({
   useEffect(() => {
     if (shownId !== undefined) onLessonShown?.(shownId);
   }, [shownId, onLessonShown]);
+  const { sectionRef, check } = useSectionsRead(shownId, onSectionsRead);
 
   if (lookup.kind === 'unknown') return <NotFoundPage title={NOT_FOUND_TITLE} />;
 
@@ -75,12 +77,15 @@ export function LessonScreen({
     <TopicPage
       topic={lookup.topic}
       draft={lookup.kind === 'ok' && lookup.lesson.review === 'draft'}
+      timeline={lookup.kind === 'ok' ? getTimeline(lookup.topic.id) : undefined}
+      onViewChange={check}
     >
       {lookup.kind === 'ok' ? (
         <LessonBody
           currentId={lookup.topic.id}
           sections={lookup.lesson.sections}
           related={lookup.lesson.related ?? []}
+          sectionRef={sectionRef}
           isLearned={isLearned}
           end={lessonEnd?.(lookup.topic.id)}
         />
@@ -94,11 +99,17 @@ export function LessonScreen({
 type TopicPageProps = {
   readonly topic: Topic<TopicId>;
   readonly draft: boolean;
+  readonly timeline: Timeline | undefined;
+  /** Something else may be on screen now: you scrolled, or the content changed its size. */
+  readonly onViewChange: () => void;
   readonly children: ReactNode;
 };
 
-/** The shared top (title, subtitle, level and draft chips, summary) and the header title on scroll. */
-function TopicPage({ topic, draft, children }: TopicPageProps) {
+/**
+ * The shared top (title, subtitle, level and draft chips, summary, timeline) and the header
+ * title on scroll.
+ */
+function TopicPage({ topic, draft, timeline, onViewChange, children }: TopicPageProps) {
   const styles = useThemedStyles(themed);
   const [headingBottom, setHeadingBottom] = useState<number | undefined>(undefined);
   const [titleVisible, setTitleVisible] = useState(false);
@@ -106,35 +117,57 @@ function TopicPage({ topic, draft, children }: TopicPageProps) {
   const onTopLayout = ({ nativeEvent: { layout } }: LayoutChangeEvent) =>
     setHeadingBottom(layout.y + layout.height);
 
-  const onScroll = ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => {
+  const onScroll: ScreenProps['onScroll'] = ({ nativeEvent }) => {
+    onViewChange();
     const visible = isHeaderTitleVisible(nativeEvent.contentOffset.y, headingBottom);
     if (visible !== titleVisible) setTitleVisible(visible);
   };
 
   return (
-    <Screen edges={UNDER_HEADER_EDGES} onScroll={onScroll}>
+    <Screen
+      edges={UNDER_HEADER_EDGES}
+      onScroll={onScroll}
+      onScrollEndDrag={onViewChange}
+      onMomentumScrollEnd={onViewChange}
+      onContentSizeChange={onViewChange}
+    >
       <Stack.Screen options={{ title: titleVisible ? topic.title : '' }} />
       <View style={styles.page}>
         <View style={styles.head}>
-          <View testID="page-top" style={styles.top} onLayout={onTopLayout}>
-            <Heading level={1}>{topic.title}</Heading>
-            {topic.subtitle !== undefined && <AppText variant="subhead">{topic.subtitle}</AppText>}
-            {(topic.level !== undefined || draft) && (
-              <View style={styles.chips}>
-                {topic.level !== undefined && (
-                  <Chip surface="page" size="caption">{`Poziom ${topic.level}`}</Chip>
-                )}
-                {draft && (
-                  <Chip surface="page" size="caption">
-                    {DRAFT_CHIP}
-                  </Chip>
-                )}
-              </View>
-            )}
+          <View testID="page-top" onLayout={onTopLayout}>
+            <Appear index={0} style={styles.top}>
+              <Heading level={1}>{topic.title}</Heading>
+              {topic.subtitle !== undefined && (
+                <AppText variant="subhead">{topic.subtitle}</AppText>
+              )}
+              {(topic.level !== undefined || draft) && (
+                <View style={styles.chips}>
+                  {topic.level !== undefined && (
+                    <Chip surface="page" size="caption">{`Poziom ${topic.level}`}</Chip>
+                  )}
+                  {draft && (
+                    <Chip surface="page" size="caption">
+                      {DRAFT_CHIP}
+                    </Chip>
+                  )}
+                </View>
+              )}
+            </Appear>
           </View>
-          <Card>
-            <AppText>{topic.summary}</AppText>
-          </Card>
+          <Appear index={1}>
+            <Card>
+              <AppText>{topic.summary}</AppText>
+            </Card>
+          </Appear>
+          {timeline !== undefined && (
+            <Appear index={2}>
+              <View accessible role="img" accessibilityLabel={timeline.spoken}>
+                <Card>
+                  <TenseTimeline timeline={timeline} motion="short" />
+                </Card>
+              </View>
+            </Appear>
+          )}
         </View>
         {children}
       </View>
@@ -145,12 +178,16 @@ function TopicPage({ topic, draft, children }: TopicPageProps) {
 type LessonBodyProps = {
   readonly currentId: TopicId;
   readonly sections: readonly Section[];
+  readonly sectionRef: SectionRef;
   readonly related: readonly TopicId[];
   readonly isLearned: (id: TopicId) => boolean;
   readonly end: ReactNode;
 };
 
-function LessonBody({ currentId, sections, related, isLearned, end }: LessonBodyProps) {
+/** The title block, the summary and the timeline appear before the first section. */
+const ITEMS_BEFORE_SECTIONS = 3;
+
+function LessonBody({ currentId, sections, sectionRef, related, isLearned, end }: LessonBodyProps) {
   const styles = useThemedStyles(themed);
   // A link to the lesson you are on does nothing (spec 0004, AC-4).
   const onOpenTopic = (id: TopicId) => {
@@ -161,7 +198,12 @@ function LessonBody({ currentId, sections, related, isLearned, end }: LessonBody
     <>
       <View style={styles.sections}>
         {sections.map((section, index) => (
-          <SectionView key={index} section={section} number={index + 1} onOpenTopic={onOpenTopic} />
+          // Measured outside `Appear`, so the entrance never moves what is measured.
+          <View key={index} ref={sectionRef(index)} collapsable={false}>
+            <Appear index={ITEMS_BEFORE_SECTIONS + index}>
+              <SectionView section={section} number={index + 1} onOpenTopic={onOpenTopic} />
+            </Appear>
+          </View>
         ))}
       </View>
       {end}

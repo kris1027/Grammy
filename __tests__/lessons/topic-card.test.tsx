@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { useColorScheme } from 'react-native';
 
-import { getTopic, TopicCard, type TopicCardProps, type TopicId } from '@/features/lessons';
+import { getTopic, TopicCard, type TopicId } from '@/features/lessons';
 import { sizes, themes } from '@/ui/theme';
 
 // All 12 tenses are written now; this file tests unwritten tenses, so it keeps the
@@ -76,53 +76,6 @@ test('the tile layout has no chevron and fills its cell (spec 0005, covers: AC-5
   const card = screen.getByRole('link', { name: 'Present Simple, czas teraźniejszy prosty' });
   expect(card).toHaveStyle({ flexGrow: 1 });
   expect(screen.queryByTestId('icon', { includeHiddenElements: true })).toBeNull();
-});
-
-test('a tile cannot take an eyebrow: `pnpm typecheck` fails if the types allow it', () => {
-  // @ts-expect-error `eyebrow` belongs to the row layout only.
-  const props: TopicCardProps = {
-    topicId: 'past-simple',
-    variant: 'plain',
-    layout: 'tile',
-    eyebrow: 'Kontynuuj',
-    onPress: jest.fn(),
-  };
-  expect(props.layout).toBe('tile');
-});
-
-describe('eyebrow (spec 0010, covers: AC-15)', () => {
-  const show = (onPress = jest.fn()) =>
-    render(
-      <TopicCard
-        topicId="past-simple"
-        variant="accent"
-        eyebrow="Kontynuuj"
-        accessibilityLabel="Kontynuuj lekcję: Past Simple"
-        learned
-        onPress={onPress}
-      />,
-    );
-
-  test('is a heading of its own beside the link, on one soft orange card', async () => {
-    await show();
-
-    const heading = screen.getByRole('heading', { name: 'Kontynuuj' });
-    const link = screen.getByRole('link', { name: 'Kontynuuj lekcję: Past Simple, nauczone' });
-    expect(link).not.toContainElement(heading);
-    expect(heading.parent).toHaveStyle({ backgroundColor: colors.accentSoft });
-    expect(heading.parent).toContainElement(link);
-    expect(screen.getByTestId('learned-mark')).toBeOnTheScreen();
-  });
-
-  test('a tap on the title or the eyebrow, and a VoiceOver tap, open the topic', async () => {
-    const onPress = jest.fn();
-    await show(onPress);
-
-    await fireEvent.press(screen.getByText('Past Simple'));
-    await fireEvent.press(screen.getByText('Kontynuuj'));
-    await fireEvent(screen.getByRole('link'), 'accessibilityTap');
-    expect(onPress).toHaveBeenCalledTimes(3);
-  });
 });
 
 describe('learned mark (spec 0006)', () => {

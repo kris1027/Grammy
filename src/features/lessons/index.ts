@@ -9,11 +9,13 @@ export type {
   Lesson,
   LessonLookup,
   Level,
+  QuickQuestion,
   Section,
   TenseAspect,
   TenseGrid,
   TenseSlot,
   TenseTime,
+  Timeline,
   Topic,
   TopicGroup,
   TopicStatus,
@@ -22,6 +24,8 @@ export type { CategoryId, TopicId } from './content/catalog';
 export { GUIDE_TOPIC_ID } from './guide-topic';
 export { TENSE_TIME_LABELS } from './content/catalog';
 export { TOPIC_KEYWORDS } from './content/keywords';
+export { getQuestions, isQuestionId } from './content/questions';
+export { getTimeline } from './content/timelines';
 export { LEVELS, TENSE_ASPECTS, TENSE_TIMES } from './model/types';
 export { parseInline } from './model/markup';
 
@@ -43,6 +47,8 @@ export type { BlockViewProps, SectionViewProps } from './views/block-view';
 export { InlineText } from './views/inline-text';
 export type { InlineTextProps } from './views/inline-text';
 export { plainText } from './views/plain-text';
+export { TenseTimeline } from './views/tense-timeline';
+export type { TenseTimelineProps } from './views/tense-timeline';
 export { TopicCard } from './views/topic-card';
 export type { TopicCardProps } from './views/topic-card';
 export { NOT_WRITTEN_CAPTION, spokenLevel, topicLabel } from './views/topic-label';

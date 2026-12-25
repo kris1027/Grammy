@@ -115,3 +115,38 @@ export type InlineSpan =
       readonly label?: string;
       readonly source: string;
     };
+
+/** A quick question on the start page: one gap and three options (spec 0012). */
+export type QuickQuestion = {
+  /** `past-continuous-1`. Never changes once shipped: your answers are saved under it. */
+  readonly id: string;
+  /** English, before and after the gap. Either may be empty or start with a sign. */
+  readonly before: string;
+  readonly after: string;
+  readonly options: readonly [string, string, string];
+  /** One of `options`. */
+  readonly answer: string;
+  /** Polish, shown after a wrong answer. */
+  readonly hint: string;
+};
+
+/** Two places on a timeline, from 0 (left) to 1 (right). */
+export type TimelineSpan = readonly [from: number, to: number];
+
+/** What a tense looks like in time (spec 0012). */
+export type Timeline = {
+  /** Where `teraz` is. */
+  readonly now: number;
+  /** An action in progress. */
+  readonly wave?: TimelineSpan;
+  /** Joins a past event to its result. */
+  readonly dashes?: TimelineSpan;
+  /** Single events. */
+  readonly dots?: readonly number[];
+  /** The dot that moves, and that the second label belongs to. */
+  readonly pulse?: number;
+  /** English. The second one is drawn bold. */
+  readonly labels: readonly [string] | readonly [string, string];
+  /** Polish: all that VoiceOver reads. */
+  readonly spoken: string;
+};
