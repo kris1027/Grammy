@@ -17,8 +17,9 @@ test('no font family in src/: every text uses the system font (covers: AC-3)', (
   expect(matchesIn(['src'], /fontFamily/g)).toEqual([]);
 });
 
-test('no shadow in src/, and no border but the hairline (covers: AC-5)', () => {
-  expect(matchesIn(['src'], /boxShadow|shadowOffset|shadowColor/g)).toEqual([]);
+test('the card shadow is the only one, and no border but the hairline (covers: AC-5, spec 0012 AC-12)', () => {
+  expect(matchesIn(['src'], /shadowOffset|shadowColor/g)).toEqual([]);
+  expect(matchesIn(['src'], /boxShadow/g, ['src/ui/theme.ts', 'src/ui/card.tsx'])).toEqual([]);
   expect(matchesIn(['src'], /border\w*Width: (?!border\.hairline\b).*/g)).toEqual([]);
 });
 

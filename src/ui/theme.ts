@@ -1,4 +1,4 @@
-// Design tokens (spec 0010). The only file in src/ that may hold a colour literal.
+// Design tokens (specs 0010 and 0012). The only file in src/ that may hold a colour literal.
 // docs/design.md explains how to use them; keep its values in step with this file.
 
 import { StyleSheet } from 'react-native';
@@ -15,7 +15,12 @@ const lightColors = {
   onAccent: '#1C1C1E',
   accentText: '#7A3000',
   accentSoft: '#FFEBD2',
+  /** Drawn orange shapes: the timeline wave, the goal ring and the progress bar. */
+  accentStroke: '#A35600',
+  /** What is behind `accentStroke`: decorative, so it has no contrast pair. */
+  accentTrack: '#F1D9B4',
   successSoft: '#E2F2E5',
+  errorSoft: '#FBE3E1',
   error: '#C62828',
   success: '#1E7B34',
 } as const;
@@ -31,7 +36,10 @@ const darkColors = {
   onAccent: '#000000',
   accentText: '#FFB25C',
   accentSoft: '#35250F',
+  accentStroke: '#F0A83A',
+  accentTrack: '#5A4320',
   successSoft: '#12301A',
+  errorSoft: '#3A1715',
   error: '#FF8A80',
   success: '#7BD88F',
 } as const satisfies Record<keyof typeof lightColors, string>;
@@ -40,7 +48,14 @@ export type ColorKey = keyof typeof lightColors;
 export type ColorScheme = 'light' | 'dark';
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
-export const radius = { sm: 8, md: 14, pill: 999 } as const;
+export const radius = { sm: 8, md: 14, lg: 20, pill: 999 } as const;
+
+/** The only shadow anywhere, under every card. None in dark, where it would not show. */
+const shadows = {
+  light: { card: '0 2px 10px rgba(60, 40, 20, 0.06)' },
+  dark: { card: undefined },
+} as const satisfies Record<ColorScheme, { readonly card: string | undefined }>;
+
 /** The only border anywhere, always in `divider`. */
 export const border = { hairline: StyleSheet.hairlineWidth } as const;
 
@@ -55,8 +70,15 @@ export const sizes = {
   minColumn: 64,
   /** Default icon size. */
   icon: 20,
-  /** The logo on the start page, as wide as on the splash. Does not grow. */
-  logo: 120,
+  /** The logo in the start page header. Does not grow. */
+  logo: 56,
+  /** The flame of the streak. */
+  flame: 20,
+  /** The goal ring, and how thick it is drawn. */
+  ring: 56,
+  ringStroke: 7,
+  /** How thick the progress bar is. */
+  bar: 8,
   /** Titles, card titles and section numbers stop growing here. */
   maxTitleScale: 1.5,
   /** Icons, tiles, checks and dots stop growing here. */
@@ -86,8 +108,8 @@ export const typeScale = {
 const shared = { spacing, radius, border, sizes, typeScale } as const;
 
 export const themes = {
-  light: { scheme: 'light', colors: lightColors, ...shared },
-  dark: { scheme: 'dark', colors: darkColors, ...shared },
+  light: { scheme: 'light', colors: lightColors, shadow: shadows.light, ...shared },
+  dark: { scheme: 'dark', colors: darkColors, shadow: shadows.dark, ...shared },
 } as const;
 
 export type Theme = (typeof themes)[ColorScheme];
@@ -126,15 +148,16 @@ const pairs = (
 
 /** Every colour combination a part can draw. Jest checks each one against MIN_CONTRAST. */
 export const CONTRAST_PAIRS: readonly ContrastPair[] = [
-  ...pairs('text', 'ink', ['page', 'card', 'fill', 'accentSoft', 'successSoft']),
+  ...pairs('text', 'ink', ['page', 'card', 'fill', 'accentSoft', 'successSoft', 'errorSoft']),
   ...pairs('text', 'inkMuted', ['page', 'card', 'fill', 'accentSoft', 'successSoft']),
   ...pairs('text', 'accentText', ['page', 'card', 'fill', 'accentSoft']),
   ...pairs('text', 'onAccent', ['accent']),
   ...pairs('status', 'error', ['card']),
   ...pairs('status', 'success', ['card']),
   ...pairs('graphic', 'success', ['card', 'accentSoft', 'successSoft']),
-  ...pairs('graphic', 'error', ['card']),
-  ...pairs('graphic', 'accentText', ['accentSoft', 'page']),
+  ...pairs('graphic', 'error', ['card', 'errorSoft']),
+  ...pairs('graphic', 'accentText', ['accentSoft', 'page', 'card']),
+  ...pairs('graphic', 'accentStroke', ['card', 'accentSoft']),
   ...pairs('graphic', 'onAccent', ['accent']),
   ...pairs('graphic', 'inkMuted', ['card', 'accentSoft', 'fill']),
 ];

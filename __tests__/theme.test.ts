@@ -47,19 +47,23 @@ describe('tokens (covers: AC-1)', () => {
     ['onAccent', '#1C1C1E', '#000000'],
     ['accentText', '#7A3000', '#FFB25C'],
     ['accentSoft', '#FFEBD2', '#35250F'],
+    ['accentStroke', '#A35600', '#F0A83A'],
+    ['accentTrack', '#F1D9B4', '#5A4320'],
     ['successSoft', '#E2F2E5', '#12301A'],
+    ['errorSoft', '#FBE3E1', '#3A1715'],
     ['error', '#C62828', '#FF8A80'],
     ['success', '#1E7B34', '#7BD88F'],
   ] as const;
 
-  test('holds exactly the 13 colours of spec 0010', () => {
+  test('holds exactly the 13 colours of spec 0010 and the 3 of spec 0012 (covers: AC-12)', () => {
     expect(themes.light.colors).toEqual(Object.fromEntries(TOKENS.map(([k, light]) => [k, light])));
     expect(themes.dark.colors).toEqual(Object.fromEntries(TOKENS.map(([k, , dark]) => [k, dark])));
   });
 
-  test('has no outline width and no shadow, only a hairline', () => {
+  test('has no outline width, only a hairline, and one shadow in light mode (covers: spec 0012 AC-12)', () => {
     expect(Object.keys(border)).toEqual(['hairline']);
-    expect(theme).not.toHaveProperty('shadowOffset');
+    expect(themes.light.shadow).toEqual({ card: '0 2px 10px rgba(60, 40, 20, 0.06)' });
+    expect(themes.dark.shadow).toEqual({ card: undefined });
   });
 });
 

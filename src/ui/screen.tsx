@@ -3,10 +3,8 @@ import {
   ScrollView,
   StyleSheet,
   View,
-  type NativeScrollEvent,
   type ScrollViewProps,
   type ScrollViewInstance,
-  type NativeSyntheticEvent,
 } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
@@ -17,13 +15,19 @@ const ALL_EDGES: readonly Edge[] = ['top', 'right', 'bottom', 'left'];
 /** For a screen under a native header, which already covers the top safe area. */
 export const UNDER_HEADER_EDGES: readonly Edge[] = ['left', 'right', 'bottom'];
 
-type KeyboardProps = Pick<
+type PassedProps = Pick<
   ScrollViewProps,
-  'keyboardDismissMode' | 'keyboardShouldPersistTaps' | 'automaticallyAdjustKeyboardInsets'
+  | 'keyboardDismissMode'
+  | 'keyboardShouldPersistTaps'
+  | 'automaticallyAdjustKeyboardInsets'
+  | 'onScroll'
+  | 'onScrollEndDrag'
+  | 'onMomentumScrollEnd'
+  | 'onContentSizeChange'
 >;
 
-/** The keyboard props go straight to the ScrollView. */
-export type ScreenProps = KeyboardProps & {
+/** The scroll and keyboard props go straight to the ScrollView. Ignored when `scroll` is false. */
+export type ScreenProps = PassedProps & {
   readonly children: ReactNode;
   /** Default true. */
   readonly scroll?: boolean;
@@ -32,8 +36,6 @@ export type ScreenProps = KeyboardProps & {
    * pads the bottom, because iOS already insets it for the tab bar it scrolls behind.
    */
   readonly edges?: readonly Edge[];
-  /** Passed to the ScrollView. Ignored when `scroll` is false. */
-  readonly onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
   /** Default 16. Ignored when `scroll` is false. */
   readonly scrollEventThrottle?: number;
   /** Lets the screen scroll itself, for example to a result. Ignored when `scroll` is false. */
@@ -53,12 +55,9 @@ export function Screen({
   children,
   scroll = true,
   edges = ALL_EDGES,
-  onScroll,
   scrollEventThrottle = 16,
   scrollRef,
-  keyboardDismissMode,
-  keyboardShouldPersistTaps,
-  automaticallyAdjustKeyboardInsets,
+  ...passed
 }: ScreenProps) {
   const styles = useThemedStyles(themed);
 
@@ -69,14 +68,11 @@ export function Screen({
     >
       {scroll ? (
         <ScrollView
+          {...passed}
           ref={scrollRef}
           contentInsetAdjustmentBehavior="automatic"
           contentContainerStyle={styles.content}
-          onScroll={onScroll}
           scrollEventThrottle={scrollEventThrottle}
-          keyboardDismissMode={keyboardDismissMode}
-          keyboardShouldPersistTaps={keyboardShouldPersistTaps}
-          automaticallyAdjustKeyboardInsets={automaticallyAdjustKeyboardInsets}
         >
           {children}
         </ScrollView>

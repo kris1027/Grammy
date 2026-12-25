@@ -10,8 +10,11 @@ export type HeadingLevel = 1 | 2 | 3;
 export type HeadingProps = {
   readonly level: HeadingLevel;
   readonly children: ReactNode;
-  /** `eyebrow` draws the heading as small orange capitals above a card title. */
-  readonly look?: 'eyebrow';
+  /**
+   * `eyebrow` draws the heading as small orange capitals above a card title. `title` draws any
+   * level as big as level 2.
+   */
+  readonly look?: 'eyebrow' | 'title';
   /** Default `ink`. Only keys checked for contrast are allowed. */
   readonly tone?: TextTone;
   /** What VoiceOver reads instead of the visible text, for example `1. Budowa`. */
@@ -23,6 +26,7 @@ const themed = createThemedStyles(({ colors, typeScale }) =>
     1: { ...typeScale.largeTitle, color: colors.ink },
     2: { ...typeScale.title, color: colors.ink },
     3: { ...typeScale.headline, color: colors.ink },
+    title: { ...typeScale.title, color: colors.ink },
     eyebrow: {
       ...typeScale.caption,
       fontWeight: typeScale.strong.fontWeight,
