@@ -6,8 +6,8 @@ import CategoryRoute from '@/app/(start,tenses,topics,search)/category/[id]';
 import LessonRoute from '@/app/(start,tenses,topics,search)/lesson/[id]';
 import * as tabStack from '@/app/(start,tenses,topics,search)/_layout';
 import SearchRoute from '@/app/(search)/search';
-import TensePickerRoute from '@/app/(start)/choose-tense';
 import StartRoute from '@/app/(start)/index';
+import TensePickerRoute from '@/app/(tenses)/choose-tense';
 import TensesRoute from '@/app/(tenses)/tenses';
 import TopicsRoute from '@/app/(topics)/topics';
 import RootLayout from '@/app/_layout';
@@ -19,12 +19,12 @@ import * as nativeIntent from '@/app/+native-intent';
  */
 export const appRoutes = {
   '(search)/search': SearchRoute,
-  '(start)/choose-tense': TensePickerRoute,
   '(start)/index': StartRoute,
   // The whole module: Expo Router reads its `unstable_settings` too.
   '(start,tenses,topics,search)/_layout': tabStack,
   '(start,tenses,topics,search)/category/[id]': CategoryRoute,
   '(start,tenses,topics,search)/lesson/[id]': LessonRoute,
+  '(tenses)/choose-tense': TensePickerRoute,
   '(tenses)/tenses': TensesRoute,
   '(topics)/topics': TopicsRoute,
   '+native-intent': nativeIntent,

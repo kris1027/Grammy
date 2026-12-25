@@ -5,6 +5,8 @@ import { START_TOPIC_ID } from './home-copy';
 /** Which start block home shows (spec 0006, AC-5). Derived every render, never stored. */
 export type StartBlock =
   | { readonly kind: 'start' | 'continue' | 'next'; readonly id: TopicId }
+  | { readonly kind: 'all-learned' }
+  /** No lesson to offer because the catalog misses it. */
   | { readonly kind: 'none' };
 
 export type StartBlockInput = {
@@ -30,10 +32,11 @@ const nextAfter = (
   const from = order.indexOf(anchor) + 1; // an anchor not in `order` starts at 0
   const rotated = [...order.slice(from), ...order.slice(0, from)];
   const next = rotated.find((id) => !isLearned(id));
-  return next === undefined ? { kind: 'none' } : { kind: 'next', id: next };
+  if (next !== undefined) return { kind: 'next', id: next };
+  return { kind: order.length === 0 ? 'none' : 'all-learned' };
 };
 
-/** First launch, continue, next lesson or nothing, in the order AC-5 lists them. */
+/** First launch, continue, next lesson, all learned or nothing, in the order AC-5 lists them. */
 export const startBlockFor = ({ order, lastTopicId, isLearned }: StartBlockInput): StartBlock => {
   const last = lastTopicId !== undefined && order.includes(lastTopicId) ? lastTopicId : undefined;
   if (last === undefined) {

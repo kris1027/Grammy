@@ -40,10 +40,10 @@ export default function TabStack({ segment }: TabStackProps) {
       }}
     >
       {segment === '(start)' && <Stack.Screen name="index" options={{ headerShown: false }} />}
-      {segment === '(start)' && (
+      {segment === '(tenses)' && <Stack.Screen name="tenses" options={{ headerShown: false }} />}
+      {segment === '(tenses)' && (
         <Stack.Screen name="choose-tense" options={{ title: PICKER_TITLE }} />
       )}
-      {segment === '(tenses)' && <Stack.Screen name="tenses" options={{ headerShown: false }} />}
       {segment === '(topics)' && <Stack.Screen name="topics" options={{ headerShown: false }} />}
       {segment === '(search)' && <Stack.Screen name="search" options={{ title: SEARCH_TITLE }} />}
       <Stack.Screen name="lesson/[id]" options={{ title: '' }} />

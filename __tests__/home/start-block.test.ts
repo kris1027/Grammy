@@ -68,9 +68,9 @@ describe('startBlockFor (covers: AC-5)', () => {
     });
   });
 
-  test('with everything learned there is no start block', () => {
-    expect(block('past-simple', learnedSet(...ORDER))).toEqual({ kind: 'none' });
-    expect(block(undefined, learnedSet(...ORDER))).toEqual({ kind: 'none' });
+  test('with everything learned it says so', () => {
+    expect(block('past-simple', learnedSet(...ORDER))).toEqual({ kind: 'all-learned' });
+    expect(block(undefined, learnedSet(...ORDER))).toEqual({ kind: 'all-learned' });
   });
 
   test('an empty order never throws', () => {

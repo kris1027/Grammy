@@ -2,6 +2,7 @@
 
 **Date**: 2026-12-23
 **Status**: Accepted
+**Amended**: 2026-12-25, shorter `Start` page (AC-3, AC-4 and [Amendment](#amendment-2026-12-25-a-logo-and-a-shorter-start-page))
 
 ## Summary
 
@@ -17,14 +18,14 @@ All 79 lessons hang off one long home page today, so most of them take a long sc
 **Acceptance criteria**:
 
 *Tabs*
-- **AC-1**: The app shows the native iPhone tab bar with exactly four tabs in this order: `Start` (`house`), `Czasy` (`clock`), `Tematy` (`square.grid.2x2`) and `Szukaj` (the system search tab, magnifying glass). It is visible on every screen, lessons included, and shrinks when you scroll down (`minimizeBehavior="onScrollDown"`, iOS 26 and later). While you are typing in `Szukaj`, iOS may fold the bar into the search field; that is accepted.
+- **AC-1**: The app shows the native iPhone tab bar with exactly four tabs in this order: `Start` (`house`), `Czasy` (`arrow.left.and.right.circle`, was `clock` until 2026-12-25), `Tematy` (`square.grid.2x2`) and `Szukaj` (the system search tab, magnifying glass). It is visible on every screen, lessons included, and shrinks when you scroll down (`minimizeBehavior="onScrollDown"`, iOS 26 and later). While you are typing in `Szukaj`, iOS may fold the bar into the search field; that is accepted.
 - **AC-2**: A lesson, a category page or a link inside a lesson opens in the tab you are in. Back returns to the previous page of that same tab. Each tab keeps its own pages and scroll position while you visit another. Tapping the open tab goes back to its first page. A full restart opens `Start`.
-- **AC-3**: `Start` shows the title, the start card, the intro with `Jak to działa?` and the tense picker card, and nothing else. The tense picker opens inside `Start`. Start card choice, progress and wording do not change.
-- **AC-4**: `Czasy` shows the title `Mapa czasów`, the learned count line and the same three time frames of tense tiles as home does today, with the same behaviour at large text.
+- **AC-3** (amended 2026-12-25): `Start` shows the logo and the start card, and nothing else. VoiceOver reads the logo as the heading `Grammy, gramatyka angielska`. Start card choice, progress and wording do not change. With every written lesson learned, `Wszystkie lekcje nauczone!` stands in for the card.
+- **AC-4** (amended 2026-12-25): `Czasy` shows the title `Mapa czasów`, the learned count line, the intro with `Jak to działa?`, the same three time frames of tense tiles as home did before, with the same behaviour at large text, and the tense picker card at the bottom. The tense picker opens inside `Czasy`.
 - **AC-5**: `Tematy` shows the title `Tematy` and one grouped list (one `card`, hairlines between rows) with the 15 categories outside the tenses, in catalog order. Each row shows the category icon, its name, its learned count and a chevron, and opens the category page. Summaries and level ranges are not shown here. A category with no written lesson has a muted icon and name, and says `Lekcje jeszcze niegotowe`. The category page itself does not change.
 - **AC-6**: The selected tab is `accentText` and the others `inkMuted`, in light and dark. If iOS draws the unselected tabs in its own glass colour, that is accepted and noted in `docs/design.md`. The orange rule there lists the selected tab and the search field's cursor.
 - **AC-7**: Page content scrolls behind the tab bar, and the last item of every page can be scrolled fully clear of it, with no extra empty band.
-- **AC-8**: On the not found page, `Wróć do strony głównej` leads to the first page of `Start` from any tab, and the not found page is gone from the tab it was in. It works even when `Start` has the picker or a lesson open. A link from outside, `grammy:///lesson/<id>`, opens in `Start` with the start page behind it when the app was closed, and in the current tab when the app is already running.
+- **AC-8**: On the not found page, `Wróć do strony głównej` leads to the first page of `Start` from any tab, and the not found page is gone from the tab it was in. It works even when `Start` has a lesson open. A link from outside, `grammy:///lesson/<id>`, opens in `Start` with the start page behind it when the app was closed, and in the current tab when the app is already running.
 
 *Search*
 - **AC-9**: Opening `Szukaj` puts the cursor in the field and opens the keyboard. With no letters or digits typed, the page lists every lesson as short rows (title, learned check, chevron), grouped under category titles in catalog order, tenses included. Scrolling hides the keyboard, and the last row can be scrolled clear of it. One tap on a row opens the lesson even while the keyboard is up.
@@ -68,7 +69,7 @@ src/app/
     lesson/[id].tsx                            shared by all four tabs
     category/[id].tsx                          shared by all four tabs
   (start)/index.tsx                            /
-  (start)/choose-tense.tsx                     /choose-tense
+  (tenses)/choose-tense.tsx                    /choose-tense
   (tenses)/tenses.tsx                          /tenses
   (topics)/topics.tsx                          /topics
   (search)/search.tsx                          /search
@@ -155,7 +156,7 @@ Each entry has 3 to 10, for example `articles: ['rodzajniki', 'przedimek określ
 - Happy path: type `bought`, see Irregular Verbs with `pasuje: bought`, open it, go back, and the text is still there, verifies **AC-10**, **AC-13**, **AC-15**
 - Failure case: type `xyz`, see the message, and the link opens `Tematy`, verifies **AC-14**
 - Failure case: an unknown lesson opened in `Tematy`, then the home link, lands on `Start`, verifies **AC-8**
-- Failure case: `Przeglądaj tematy` with a category open in `Tematy`, and the home link with the picker open in `Start`, each land on exactly one first page, verifies **AC-8**, **AC-14**
+- Failure case: `Przeglądaj tematy` with a category open in `Tematy`, and the home link with a lesson open in `Start`, each land on exactly one first page, verifies **AC-8**, **AC-14**
 - Edge: only spaces or `'` shows the full list; `PRZEDIMKI`, `przedimki` and `don’t` match as expected, verifies **AC-9**, **AC-10**
 - Access: not applicable, there is one user and no roles
 
@@ -198,6 +199,16 @@ Tracer Bullet: a thin working thread first, then thicker. Step 1 is usable alone
 **Neutral**:
 - This replaces the home layout of specs 0005 and 0009 and the category card and home rules of spec 0010 (AC-15, AC-16, AC-19). The rest of those specs stands.
 - The language setting needs a fresh native build.
+
+## Amendment, 2026-12-25: a logo and a shorter Start page
+
+`Start` should offer one thing, the lesson to open. Everything about choosing a tense belongs next to the 12 tenses.
+
+- **Logo**: the splash bubble (`splash-icon.png`, `splash-icon-dark.png`) replaces the visible title. It is centred, `sizes.logo` (120) wide as on the splash, and keeps that size at every text size. No new library and no new artwork. A redrawn app icon stays deferred and would replace it.
+- **Moved to `Czasy`, wording unchanged**: the intro and its link go above the tiles, because they explain the map. The picker card goes below them, so the map stays near the top. The cost is a scroll to reach the card.
+- **`/choose-tense`** moves from the `(start)` group to `(tenses)`. Its address stays the same, and Back returns to `Czasy`.
+- **`startBlockFor`** tells `all-learned` apart from `none`, so a missing lesson never claims that you learned everything.
+- This also replaces the place of the guide card in [spec 0007](../0007-choose-tense-guide/index.md) (AC-1).
 
 ## Follow-up
 

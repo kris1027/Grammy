@@ -31,7 +31,11 @@ const nextFrame = () =>
   });
 const press = (name: string | RegExp) =>
   fireEvent.press(currentPage().getAllByRole('link', { name })[0]!);
-const headline = () => currentPage().getAllByRole('heading')[0]?.props.children;
+/** The logo has no text, only a label. */
+const headline = () => {
+  const props = currentPage().getAllByRole('heading')[0]?.props;
+  return props?.accessibilityLabel ?? props?.children;
+};
 
 const segments = () => (screen as unknown as { getSegments(): readonly string[] }).getSegments();
 
@@ -53,7 +57,7 @@ test('four tabs in order, the last one the system search tab (covers: AC-1)', as
   const tabs = nodesOf('RNSTabsScreenIOS').map(({ props }) => props);
   expect(tabs.map(({ title, iconResourceName }) => [title, iconResourceName])).toEqual([
     ['Start', 'house'],
-    ['Czasy', 'clock'],
+    ['Czasy', 'arrow.left.and.right.circle'],
     ['Tematy', 'square.grid.2x2'],
     ['Szukaj', undefined],
   ]);
@@ -85,7 +89,7 @@ test.each(['light', 'dark'] as const)(
 );
 
 test.each([
-  ['/', 'Otwórz lekcję: Present Simple', 'Gramatyka angielska'],
+  ['/', 'Otwórz lekcję: Present Simple', 'Grammy, gramatyka angielska'],
   ['/tenses', /^Past Simple/, 'Mapa czasów'],
   ['/topics', /^Wybór czasu/, 'Tematy'],
   ['/search', 'Present Simple', undefined],
@@ -139,7 +143,7 @@ test.each([
     expect(openPages()).toHaveLength(2);
 
     await go(() => router.back());
-    expect(headline()).toBe('Gramatyka angielska');
+    expect(headline()).toBe('Grammy, gramatyka angielska');
   },
 );
 
@@ -162,14 +166,14 @@ test.each(['/', '/tenses', '/topics', '/search'] as const)(
   'the not found link goes to the first page of Start from %s, and closes the page (covers: AC-8)',
   async (path) => {
     await open('/');
-    await press('Otwórz przewodnik: jak wybrać czas');
+    await press('Otwórz lekcję: Present Simple');
     await goToTab(path);
     await go(() => router.push('/lesson/nope' as never));
     await press(BACK_HOME);
     await nextFrame();
 
     expect(screen).toHavePathname('/');
-    expect(headline()).toBe('Gramatyka angielska');
+    expect(headline()).toBe('Grammy, gramatyka angielska');
     expect(openPages()).toHaveLength(1);
 
     await goToTab(path);
