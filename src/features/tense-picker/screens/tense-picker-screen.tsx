@@ -18,6 +18,7 @@ import {
 } from '@/features/lessons';
 import { useProgress } from '@/features/progress';
 import { AppText } from '@/ui/app-text';
+import { Appear } from '@/ui/appear';
 import { Heading } from '@/ui/heading';
 import { Screen, UNDER_HEADER_EDGES } from '@/ui/screen';
 import { TextLink } from '@/ui/text-link';
@@ -99,7 +100,7 @@ export function TensePickerScreen() {
   return (
     <Screen edges={UNDER_HEADER_EDGES} scrollRef={scrollRef}>
       <View style={styles.page}>
-        <View>
+        <Appear index={0}>
           <AppText>{PICKER_INTRO}</AppText>
           {hasGuide && (
             <TextLink
@@ -109,9 +110,9 @@ export function TensePickerScreen() {
               {HOW_IT_WORKS_LINK}
             </TextLink>
           )}
-        </View>
+        </Appear>
 
-        <View style={styles.block}>
+        <Appear index={1} style={styles.block}>
           <Heading level={2}>{TIME_QUESTION}</Heading>
           <ChoiceGroup label={TIME_QUESTION}>
             {TENSE_TIMES.map((time) => (
@@ -126,9 +127,9 @@ export function TensePickerScreen() {
               </ChoiceCard>
             ))}
           </ChoiceGroup>
-        </View>
+        </Appear>
 
-        <View style={styles.block}>
+        <Appear index={2} style={styles.block}>
           <Heading level={2}>{VIEW_QUESTION}</Heading>
           <ChoiceGroup label={VIEW_QUESTION}>
             {TENSE_ASPECTS.map((aspect) => {
@@ -151,7 +152,7 @@ export function TensePickerScreen() {
               );
             })}
           </ChoiceGroup>
-        </View>
+        </Appear>
 
         <PickerResult
           result={result}

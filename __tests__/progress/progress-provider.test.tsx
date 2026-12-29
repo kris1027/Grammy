@@ -139,17 +139,23 @@ test('broken saved entries leave storage on the next real change (covers: AC-7)'
   });
 });
 
-test('a read that throws starts empty without crashing (covers: AC-7, AC-8)', async () => {
+test('a read that throws starts empty, and never writes over what is saved (covers: AC-7, AC-8, spec 0012 AC-17)', async () => {
+  const write = jest.fn();
   const storage: ProgressStorage = {
     read: () => {
       throw new Error('disk gone');
     },
-    write: jest.fn(),
+    write,
   };
   await renderWith(storage);
+  expect(warn).toHaveBeenCalledTimes(1);
 
   expect(screen.getByTestId('last')).toHaveTextContent('none');
   expect(screen.getByTestId('present-simple')).toHaveTextContent('no');
+
+  await fireEvent.press(screen.getByRole('button', { name: 'toggle' }));
+  expect(screen.getByTestId('present-simple')).toHaveTextContent('yes');
+  expect(write).not.toHaveBeenCalled();
 });
 
 test('a write that throws keeps the change, warns once and retries next time (covers: AC-8)', async () => {

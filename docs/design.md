@@ -1,10 +1,10 @@
 # Grammy design system
 
-source: spec [0010](specs/0010-readable-native-redesign/index.md), tabs and search from spec [0011](specs/0011-main-menu-and-search/index.md) · tokens live in [`src/ui/theme.ts`](../src/ui/theme.ts)
+source: spec [0010](specs/0010-readable-native-redesign/index.md), tabs and search from spec [0011](specs/0011-main-menu-and-search/index.md), the start page, shadow and motion from spec [0012](specs/0012-daily-learning-start-page/index.md) · tokens live in [`src/ui/theme.ts`](../src/ui/theme.ts)
 
 ## Character
 
-A calm native iPhone app, close to Apple's own. Light mode is a light grey page with white cards, dark mode is a black page with dark grey cards. The iPhone's own font is used everywhere, so text stays crisp, fully Polish, and follows your text size and Bold Text settings. There are no outlines, no shadows and no drawn decoration. Orange is the one accent, and it always means something (see *The orange rule*).
+A calm native iPhone app, close to Apple's own. Light mode is a light grey page with white cards, dark mode is a black page with dark grey cards. The iPhone's own font is used everywhere, so text stays crisp, fully Polish, and follows your text size and Bold Text settings. Cards are softly rounded and, in light mode, sit on a soft shadow. There are no outlines. Drawings and movement are small and always say something: when a tense happens, how far you got, that a press worked. Orange is the one accent, and it always means something (see *The orange rule*).
 
 ## Build mandate
 
@@ -20,7 +20,11 @@ Orange (`accent`, `accentSoft`, `accentText`) appears only on:
 - links and highlights in text
 - section numbers in a lesson
 - the logo on the start page
-- the start card on the start page, with its small capital heading
+- the lesson card on the start page, with its small capital heading and its arrow
+- the streak's flame, once today's goal is reached
+- the goal ring and the progress bar
+- the timelines of the tenses
+- the heading and the gap of the quick questions
 - the chosen answer and the result card in the tense picker
 - `IconTile`
 - the tip card and its light bulb
@@ -51,8 +55,11 @@ Same keys in both schemes.
 | `accent` | Orange fill: icon tiles, learned button | `#F5A524` | `#F0A83A` |
 | `onAccent` | Text and icons on `accent` | `#1C1C1E` | `#000000` |
 | `accentText` | Links, highlights, section numbers, eyebrow, back button | `#7A3000` | `#FFB25C` |
-| `accentSoft` | Start card, tip card, picker choice and result | `#FFEBD2` | `#35250F` |
-| `successSoft` | Learned button once learned | `#E2F2E5` | `#12301A` |
+| `accentSoft` | Lesson card on the start page, tip card, picker choice and result | `#FFEBD2` | `#35250F` |
+| `accentStroke` | Drawn shapes: timeline wave, goal ring, progress bar, lit flame | `#A35600` | `#F0A83A` |
+| `accentTrack` | What those shapes run on (decorative) | `#F1D9B4` | `#5A4320` |
+| `successSoft` | Learned button once learned, a right answer | `#E2F2E5` | `#12301A` |
+| `errorSoft` | A wrong answer | `#FBE3E1` | `#3A1715` |
 | `error` | Mistake: wrong icon and label | `#C62828` | `#FF8A80` |
 | `success` | Mistake: right icon and label, learned checks | `#1E7B34` | `#7BD88F` |
 
@@ -64,21 +71,22 @@ Every colour pair a part can draw is listed in `CONTRAST_PAIRS`, and Jest checks
 |---|---|---|
 | `text` | 7:1 | Everything you read |
 | `status` | 4.5:1 | Only the labels `Błędnie` and `Poprawnie`, on `card` |
-| `graphic` | 4.5:1 | Icons, checks, chevrons, the symbol on an icon tile |
+| `graphic` | 4.5:1 | Icons, checks, chevrons, the symbol on an icon tile, drawn shapes |
 
 A new pair means a new entry. Text colours are the keys in `TEXT_COLOR_KEYS`, and each needs a `text` or `status` pair. The orange fill itself is only about 2:1 on white, so an orange shape is never the only signal: its content carries the contrast.
 
 ### Spacing, radius, border
 
 - Spacing: `xs 4`, `sm 8`, `md 12`, `lg 16`, `xl 24`, `xxl 32`
-- Radius: `sm 8` (icon tile), `md 14` (cards, tables, buttons), `pill 999` (chips)
-- Border: `hairline` only, always in `divider`. No other border and no shadow.
+- Radius: `sm 8` (icon tile), `md 14` (tables, buttons), `lg 20` (cards), `pill 999` (chips)
+- Border: `hairline` only, always in `divider`. No other border.
+- Shadow: one, `shadow.card`, drawn only by `Card`: `0 2px 10px rgba(60, 40, 20, 0.06)` in light, none in dark.
 
 Where the spacing goes:
 
-- `xxl` between lesson sections, sections of the start page and picker questions
+- `xxl` between lesson sections and picker questions
 - `xl` between the time frames of the tense map, and between the groups of the full lesson list
-- `lg` between the blocks of a section, and from a screen's title block to the next item
+- `lg` between the cards of the start page, between the blocks of a section, and from a screen's title block to the next item
 - `md` from a section title (with its count line, if any) to its first block, and between cards in a list
 - `sm` from a title to its subtitle and chips, between tense tiles, and from a group title to its list
 - A list row has `lg` at the sides, `md` above and below
@@ -86,7 +94,7 @@ Where the spacing goes:
 
 ### Sizes
 
-`iconTile 28`, `icon 20`, `check 18` (learned check, symbol inside a tile), `dot 6`, `logo 120` (the bubble on the start page, as wide as on the splash, fixed at every text size), `minColumn 64` (table column floor before font scale), `maxTitleScale 1.5`, `maxGraphicScale 2`, `minTouch 44` (minimum height of anything you can press; a standalone text link gets it from `TextLink`), `gridMaxFontScale 1.2` (at or above this text size the tense map shows one tile per row; lower it if a tile word breaks on the device), `rowStackFontScale 1.5` (at or above this text size a card with an `IconTile` stacks it above the text, and a plain `ListRow` moves its chevron under it).
+`iconTile 28`, `icon 20`, `check 18` (learned check, symbol inside a tile), `dot 6`, `logo 56` (the bubble in the start page header, fixed at every text size), `flame 20` (the streak), `ring 56` and `ringStroke 7` (the goal ring), `bar 8` (the progress bar), `timeline 32` (height of a tense timeline), `timelineDot 14` and `timelineTick 14` (its dots and the mark of now), `timelineLine 2` and `timelineStroke 3` (its line, and its wave and dashes), `minColumn 64` (table column floor before font scale), `maxTitleScale 1.5`, `maxGraphicScale 2`, `minTouch 44` (minimum height of anything you can press; a standalone text link gets it from `TextLink`), `gridMaxFontScale 1.2` (at or above this text size the tense map shows one tile per row; lower it if a tile word breaks on the device), `rowStackFontScale 1.5` (at or above this text size a card with an `IconTile` stacks it above the text, and a plain `ListRow` moves its chevron under it; ask `useStackedRows()` in `src/ui`).
 
 Table columns are sized by their longest word, not a flat minimum. `columnMinWidths` in `table.tsx` estimates each word from letter width classes (narrow `0.3`, regular `0.56`, capitals `0.7`, round capitals `0.78`, `m w` `0.86`, `M W` `0.98` em, calibrated against SF Pro semibold and rounded up), adds cell padding and the hairline, and never goes below `minColumn × fontScale`. The estimate leans wide on purpose: when unsure, a table scrolls instead of breaking a word. Pass `plain` when the cells are not plain strings.
 
@@ -112,10 +120,15 @@ One file each, named exports.
 
 | Part | What it is |
 |---|---|
-| `Screen` | Safe area root on `page`, `lg` side padding, `xl` bottom padding, scrolls by default. A scrolling page adds no bottom safe area, because iOS insets it for the tab bar, which the content scrolls behind. Under a native header pass `edges={UNDER_HEADER_EDGES}`. `onScroll` and `scrollEventThrottle` (default 16) go straight to the `ScrollView`, and so do `keyboardDismissMode`, `keyboardShouldPersistTaps` and `automaticallyAdjustKeyboardInsets` |
-| `Heading` | Levels 1 to 3, `role="heading"`, capped at 1.5 times. Optional `tone` (a text colour key) and `accessibilityLabel`. `look="eyebrow"` draws it as small orange capitals above a card title, scaling fully; VoiceOver still gets the words as written |
+| `Screen` | Safe area root on `page`, `lg` side padding, `xl` bottom padding, scrolls by default. A scrolling page adds no bottom safe area, because iOS insets it for the tab bar, which the content scrolls behind. Under a native header pass `edges={UNDER_HEADER_EDGES}`. `onScroll` and `scrollEventThrottle` (default 16) go straight to the `ScrollView`, and so do `onScrollEndDrag`, `onMomentumScrollEnd`, `onContentSizeChange`, `keyboardDismissMode`, `keyboardShouldPersistTaps` and `automaticallyAdjustKeyboardInsets` |
+| `Heading` | Levels 1 to 3, `role="heading"`, capped at 1.5 times. Optional `tone` (a text colour key) and `accessibilityLabel`. `look="eyebrow"` draws it as small orange capitals above a card title, scaling fully; VoiceOver still gets the words as written. `look="title"` draws any level in `title` |
 | `AppText` | `body`, `strong`, `headline`, `example` and `callout` in `ink`; `muted` (body size), `subhead` and `caption` in `inkMuted`. `tone` picks another text colour key. `headline` is for a title that is not a heading (an answer name) and is capped like one |
-| `Card` | `card` fill, radius `md`, padding `lg`, inner gap `md`. `variant="accent"` fills `accentSoft`. `fill` grows the card to its parent, so cards side by side match heights. `flush` drops the padding and gap, for rows whose dividers reach the edges |
+| `Card` | `card` fill, radius `lg`, the card shadow, padding `lg`, inner gap `md`. `variant="accent"` fills `accentSoft`. `fill` grows the card to its parent, so cards side by side match heights. `flush` drops the padding and gap, for rows whose dividers reach the edges. `pill` is a low round card in one row, for the streak |
+| `ProgressRing` | A ring that fills from the top, with short text in the middle and a Polish `label`. Grows up to 2 times |
+| `ProgressBar` | A flat bar, `accentStroke` on `accentTrack`. Decorative: say the numbers in text |
+| `PressableScale` | A `Pressable` that shrinks to 0.96 while pressed. Everything you press uses it, except links inside a sentence. With Reduce Motion it fades to 0.6 instead |
+| `Appear` | A block that slides in once when its page opens. See *Motion* |
+| `OpeningMotion`, `ReactionMotion`, `LoopingMotion` | Play one named move from `src/ui/motion.ts`: when the page opens, after something you did, or again and again |
 | `TipCard` | An `accent` `Card` with a `lightbulb.fill` read as `Wskazówka`. Not grouped, so VoiceOver reaches each link in it |
 | `SectionNumber` | The number before a section title: `strong` in `accentText`, capped at 1.5 times, no circle |
 | `Chip` | A pill with no outline. `surface="page"` fills it with `card`, `surface="card"` with `fill`, so it always differs from what is behind it. `size` is `callout` or `caption`. The corner radius is half of one line, so a chip that wraps at large text keeps its text inside |
@@ -123,14 +136,24 @@ One file each, named exports.
 | `IconTile` | An SF Symbol on a rounded square: `accent` is `onAccent` on `accent`, `muted` is `inkMuted` on `fill`. Always decorative |
 | `IconRow` | The inside of a card with an `IconTile`: tile, text, then an optional `trailing` part such as a chevron. At `rowStackFontScale` and above the tile and `trailing` move above the text |
 | `ListCard` | The grouped list: a flush `Card` around `ListRow`s, with a hairline between them |
-| `ListRow` | One pressable row, `role="link"`, at least `minTouch` tall. The title is `body` and not a heading, so it scales fully; extra `lines` are `caption`. Optional `icon` (an `IconTile` through `IconRow`), `muted` (grey title and tile), `learned` (the green check), and always a chevron. At `rowStackFontScale` and above a row with no icon moves the check and chevron under the text, so a long word gets the whole width. Pressed lowers opacity to 0.6. The caller gives the whole `accessibilityLabel`, learned state included |
+| `ListRow` | One pressable row, `role="link"`, at least `minTouch` tall. The title is `body` and not a heading, so it scales fully; extra `lines` are `caption`. Optional `icon` (an `IconTile` through `IconRow`), `muted` (grey title and tile), `learned` (the green check), and always a chevron. At `rowStackFontScale` and above a row with no icon moves the check and chevron under the text, so a long word gets the whole width. The caller gives the whole `accessibilityLabel`, learned state included |
 | `LearnedMark` | The green check of a learned lesson, on `ListRow` and `TopicCard`. Decorative: the row or card says `nauczone` in its label |
 | `Icon` | An SF Symbol (`expo-symbols`), tinted from the theme, decorative unless given a Polish `label` |
-| `TextLink` | A standalone underlined `accentText` link, at least `minTouch` tall; pressed lowers opacity to 0.6. The `role="link"` sits on a `Pressable`, because iOS reads a lone `Text` with that role as static text. Links inside a paragraph stay nested `Text` (see Inline markup) |
+| `TextLink` | A standalone underlined `accentText` link, at least `minTouch` tall. The `role="link"` sits on a pressable view, because iOS reads a lone `Text` with that role as static text. Links inside a paragraph stay nested `Text` (see Inline markup) |
+
+## Motion
+
+Every move lives in `src/ui/motion.ts`, and a screen only names one. No screen writes its own animation.
+
+- The normal style of a part is its finished look. A move that starts away from it, such as a fade in, also names that look as its end and holds it (`both`). Without that, a slow launch can leave the part hidden.
+- `Appear` goes around a whole block that sits directly on the page: a title block, a card, a list, a section. Never around a row or a tile. It fades in and rises 22 points in 0.6 s, 0.05 s after the one before. Only the first 6 items of a page move.
+- An entrance plays once, when you first see the page. It does not repeat when you come back to a tab, scroll or type, and a block added later is simply there. `PageMotionProvider` in the tab stack's `_layout.tsx` tells every page when that is.
+- Endless moves run only on `Start`, while you see it. Beside text you read they stop within 5 seconds.
+- With Reduce Motion on, nothing moves and everything is visible at once, also when you turn it on while the app runs.
 
 ## Lesson views (`src/features/lessons/views`)
 
-Exported from the lessons door: `BlockView`, `SectionView`, `InlineText`, `plainText`, `TopicCard`.
+Exported from the lessons door: `BlockView`, `SectionView`, `InlineText`, `plainText`, `TopicCard`, `TenseTimeline`.
 
 | Block | Look |
 |---|---|
@@ -148,17 +171,23 @@ Inline markup: `**bold**` is semibold `ink` (in muted text too), `==highlight==`
 
 Numbered section: `SectionView` with `number` puts a `SectionNumber` (hidden from VoiceOver) on the baseline of the level 2 heading (`sm` gap, the title wraps), and the heading reads as `<number>. <title>`. Numbers come from the section's position.
 
-`TopicCard`: a `Pressable` around a `Card` (`accent` or `plain`), with a level 3 heading, the subtitle in `subhead`, an optional `summary` in `subhead`, and a `chevron.right` in `inkMuted`. One element, `role="link"`, labelled `<title>, <subtitle>`. Pressed lowers opacity to 0.6. An id not in the catalog renders nothing.
+`TenseTimeline` (spec 0012): one small drawing per tense. A wave is an action in progress, a dot one event, a dashed line joins a past event to its result, and a small tick with `teraz` above it is now. The English labels are normal text below, so they grow and wrap, and the bold one belongs to the moving dot. The drawing is hidden from VoiceOver; the card around it says the timeline's Polish `spoken` line.
+
+`TopicCard`: a `PressableScale` around a `Card` (`accent` or `plain`), with a level 3 heading, the subtitle in `subhead`, an optional `summary` in `subhead`, and a `chevron.right` in `inkMuted`. One element, `role="link"`, labelled `<title>, <subtitle>`. An id not in the catalog renders nothing.
 
 - Not written: the title turns `inkMuted` and a `caption` line says `Lekcja jeszcze niegotowa` (also in the label).
 - `learned`: a `LearnedMark` (a `check` size `checkmark.circle.fill` in `success`) at the end of the title row, and `, nauczone` at the end of the label. The word is not drawn.
 - `showLevel` (spec 0009, only the category page): a `Chip` with the bare level under the subtitle, and the label `<title>, <subtitle>, poziom <level>, lekcja jeszcze niegotowa, <summary>`, leaving out parts that do not apply.
-- `layout="tile"` (spec 0005): no chevron, and it fills its cell's height, for grids where two tiles share a row. A tile takes no `eyebrow`.
-- `eyebrow` (the start card): a small capital heading inside the card. The heading and the link are two VoiceOver elements, and a tap anywhere on the card opens the topic.
+- `layout="tile"` (spec 0005): no chevron, and it fills its cell's height, for grids where two tiles share a row.
 
 ## Screens
 
-Start (`/`): no native header. The logo (the splash bubble for light or dark), centred and `logo` wide, read by VoiceOver as the heading `Grammy, gramatyka angielska`, then the start card (`TopicCard` `accent` with the eyebrow `Zacznij tutaj`, `Kontynuuj` or `Następna lekcja`, no summary). With every lesson learned, `Wszystkie lekcje nauczone!` in `body`, centred, replaces the card. Nothing else.
+Start (`/`, spec 0012): no native header. From top to bottom, `lg` apart:
+
+- The header: the logo (hidden from VoiceOver), `Cześć!` as the level 1 heading in `title` with a line under it in `subhead`, and the streak in a `pill` card with a grey or orange flame. At `rowStackFontScale` and above the greeting moves under the other two.
+- The lesson card: an `accent` `Card` with the eyebrow `Zacznij tutaj`, `Kontynuuj` or `Następna lekcja`, the title and subtitle beside a round `accent` arrow, the timeline of a tense, and a `ProgressBar` with `3 z 8` once you have read a section. VoiceOver gets the eyebrow, then one link that says it all. A tap anywhere opens the lesson. With every lesson learned, `Wszystkie lekcje nauczone!` in `body`, centred, replaces it.
+- The goal card: `ProgressRing` with `8/15`, beside the goal in `headline` and what is left in `subhead`. Stacked at large text.
+- The quick questions, only when a learned lesson has some: a `Card` with an eyebrow, three sentences in `strong` with an underlined gap, and the options as buttons on `fill` with radius `md`. Buttons share a line when they fit, and go under each other at `rowStackFontScale` and above. A right answer turns `successSoft`, a wrong one `errorSoft`, both with a mark on the corner. One line in `subhead` below says how you are doing.
 
 Tense map (`/tenses`): no native header. `Mapa czasów` as `largeTitle`, the count line in `caption`, the intro as plain `InlineText` on the page with a `Jak to działa?` `TextLink` below, then three time frame blocks. Each is a row of a decorative icon in `accentText` (present `smallcircle.filled.circle`, past `arrow.left.circle`, future `arrow.right.circle`) and a level 3 heading, then its four tenses as plain tiles in two rows of two. At `gridMaxFontScale` and above each tile gets its own row. Last comes the guide card (`Card` with an `IconRow`), which opens the tense picker.
 
@@ -168,7 +197,7 @@ Search (`/search`): the native header with the title `Szukaj`, and the system se
 
 Category page (`/category/[id]`): under the native header, whose title stays empty. Title, summary in `body`, count line in `caption`, then one plain `TopicCard` per topic with its level and summary. An unknown id shows `Nie znaleziono kategorii`.
 
-Lesson page (`/lesson/[id]`): title, Polish name in `subhead`, a wrapping row of chips (`Poziom A1`, no chip on tenses; `Wersja robocza` while draft), the summary in a plain `Card`, the numbered sections, the learned button, then `Zobacz też` with plain `TopicCard`s. The header title stays empty until the top scrolls under the header. A not written topic shows the top, the summary and `Ta lekcja jeszcze nie powstała.` in `muted`; an unknown id shows `Nie znaleziono lekcji` and a `Wróć do strony głównej` link (`NotFoundPage`, shared with the category page).
+Lesson page (`/lesson/[id]`): title, Polish name in `subhead`, a wrapping row of chips (`Poziom A1`, no chip on tenses; `Wersja robocza` while draft), the summary in a plain `Card`, the timeline in a `Card` (tenses only), the numbered sections, the learned button, then `Zobacz też` with plain `TopicCard`s. The header title stays empty until the top scrolls under the header. A not written topic shows the top, the summary and `Ta lekcja jeszcze nie powstała.` in `muted`; an unknown id shows `Nie znaleziono lekcji` and a `Wróć do strony głównej` link (`NotFoundPage`, shared with the category page).
 
 Learned button (spec 0006): at least `minTouch` tall, radius `md`, text in `strong`. Not learned: `accent` fill, `circle` and text in `onAccent`. Learned: `successSoft` fill, `checkmark.circle.fill` in `success`, text in `ink`.
 
@@ -176,7 +205,7 @@ Tense picker (`/choose-tense`, spec 0007): the intro with its link, then two que
 
 ## Key invariants
 
-- Every colour, size, weight and spacing value comes from `src/ui/theme.ts`. Jest scans fail on a hex colour, a font family, a shadow, a border other than the hairline, or a font size or weight set outside the type scale.
+- Every colour, size, weight and spacing value comes from `src/ui/theme.ts`. Jest scans fail on a hex colour, a font family, a shadow outside `Card`, a border other than the hairline, or a font size or weight set outside the type scale.
 - `accent` is a fill only, never text. Orange text uses `accentText`.
 - Meaning never comes from colour alone: mistakes carry an icon and a label, links are underlined, a chosen answer has a check.
 - `src/ui` imports nothing from `src/features`. Lesson knowledge (markup, catalog) stays in `src/features/lessons/views`.

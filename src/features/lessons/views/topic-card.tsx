@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/ui/app-text';
 import { Card } from '@/ui/card';
@@ -6,13 +6,14 @@ import { Chip } from '@/ui/chip';
 import { Heading } from '@/ui/heading';
 import { Icon } from '@/ui/icon';
 import { LearnedMark } from '@/ui/learned-mark';
+import { PressableScale } from '@/ui/pressable-scale';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import type { TopicId } from '../content/catalog';
 import { getLesson, getTopic } from './queries';
-import { NOT_WRITTEN_CAPTION, spokenLevel, topicLabel, withLearned } from './topic-label';
+import { NOT_WRITTEN_CAPTION, spokenLevel, topicLabel } from './topic-label';
 
-type SharedProps = {
+export type TopicCardProps = {
   readonly topicId: TopicId;
   readonly variant: 'accent' | 'plain';
   /** Default false. Shows the topic summary under the subtitle. */
@@ -22,37 +23,18 @@ type SharedProps = {
    * to the label (spec 0009). Only the category page uses it.
    */
   readonly showLevel?: boolean;
-  /** Replaces the label built from the title, subtitle and written state. */
-  readonly accessibilityLabel?: string;
   /** Default false. Adds the learned check and `, nauczone` to the label (spec 0006). */
   readonly learned?: boolean;
+  /**
+   * Default `row`: text beside a chevron. `tile` drops the chevron and fills its cell's height,
+   * so two tiles in a grid row match (spec 0005).
+   */
+  readonly layout?: 'row' | 'tile';
   readonly onPress: () => void;
 };
 
-type RowProps = {
-  /** Default `row`: text beside a chevron. */
-  readonly layout?: 'row';
-  /**
-   * A small heading over the title, inside the card. VoiceOver reads it as a level 2 heading
-   * of its own, then the link; a tap anywhere on the card opens the topic (spec 0010, AC-15).
-   */
-  readonly eyebrow?: string;
-};
-
-type TileProps = {
-  /**
-   * Drops the chevron and fills its cell's height, so two tiles in a grid row match
-   * (spec 0005). A tile has no eyebrow.
-   */
-  readonly layout: 'tile';
-  readonly eyebrow?: undefined;
-};
-
-export type TopicCardProps = SharedProps & (RowProps | TileProps);
-
 const themed = createThemedStyles(({ spacing }) =>
   StyleSheet.create({
-    pressed: { opacity: 0.6 },
     fill: { flexGrow: 1 },
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     text: { flex: 1, gap: spacing.xs },
@@ -68,10 +50,8 @@ export function TopicCard({
   topicId,
   variant,
   layout = 'row',
-  eyebrow,
   showSummary = false,
   showLevel = false,
-  accessibilityLabel,
   learned = false,
   onPress,
 }: TopicCardProps) {
@@ -81,19 +61,16 @@ export function TopicCard({
 
   const written = getLesson(topicId).kind === 'ok';
   const tile = layout === 'tile';
-  const label =
-    accessibilityLabel === undefined
-      ? topicLabel({
-          title: topic.title,
-          facts: [
-            topic.subtitle,
-            showLevel && topic.level !== undefined ? spokenLevel(topic.level) : undefined,
-          ],
-          isWritten: written,
-          summary: showLevel ? topic.summary : undefined,
-          learned,
-        })
-      : withLearned(accessibilityLabel, learned);
+  const label = topicLabel({
+    title: topic.title,
+    facts: [
+      topic.subtitle,
+      showLevel && topic.level !== undefined ? spokenLevel(topic.level) : undefined,
+    ],
+    isWritten: written,
+    summary: showLevel ? topic.summary : undefined,
+    learned,
+  });
 
   const text = (
     <View style={tile ? styles.tileText : styles.text}>
@@ -127,35 +104,16 @@ export function TopicCard({
     </View>
   );
 
-  if (eyebrow !== undefined) {
-    return (
-      <Pressable
-        accessible={false}
-        onPress={onPress}
-        style={({ pressed }) => pressed && styles.pressed}
-      >
-        <Card variant={variant}>
-          <Heading level={2} look="eyebrow">
-            {eyebrow}
-          </Heading>
-          <View accessible role="link" accessibilityLabel={label} onAccessibilityTap={onPress}>
-            {body}
-          </View>
-        </Card>
-      </Pressable>
-    );
-  }
-
   return (
-    <Pressable
+    <PressableScale
       role="link"
       accessibilityLabel={label}
       onPress={onPress}
-      style={({ pressed }) => [tile && styles.fill, pressed && styles.pressed]}
+      style={tile && styles.fill}
     >
       <Card variant={variant} fill={tile}>
         {body}
       </Card>
-    </Pressable>
+    </PressableScale>
   );
 }

@@ -127,7 +127,8 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
     );
     expect(screen.getByText('zwykła').parent).toHaveStyle({
       backgroundColor: colors.card,
-      borderRadius: 14,
+      borderRadius: 20,
+      boxShadow: mode === 'light' ? '0 2px 10px rgba(60, 40, 20, 0.06)' : undefined,
       padding: 16,
       gap: 12,
     });
@@ -189,7 +190,7 @@ describe.each(['light', 'dark'] as const)('%s mode (covers: AC-5)', (mode) => {
     );
     expect(screen.getByTestId('tip-row').parent).toHaveStyle({
       backgroundColor: colors.accentSoft,
-      borderRadius: 14,
+      borderRadius: 20,
     });
     expect(screen.getByRole('image', { name: 'Wskazówka' })).toHaveProp(
       'tintColor',

@@ -123,7 +123,7 @@ describe('BlockView (covers: AC-6, AC-7)', () => {
       borderTopWidth: border.hairline,
       borderTopColor: colors.divider,
     });
-    expect(first?.parent).toHaveStyle({ backgroundColor: colors.card, borderRadius: 14 });
+    expect(first?.parent).toHaveStyle({ backgroundColor: colors.card, borderRadius: 20 });
     expect(screen.queryByTestId('bullet-dot', { includeHiddenElements: true })).toBeNull();
   });
 

@@ -76,7 +76,7 @@ afterEach(() => {
 test('the home card opens the Present Simple lesson (covers: AC-1)', async () => {
   await open('/');
 
-  await fireEvent.press(currentTab().getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
+  await fireEvent.press(currentTab().getByRole('link', { name: /^Otwórz lekcję: Present Simple/ }));
 
   expect(screen).toHavePathname('/lesson/present-simple');
   expect(currentTab().getByRole('heading', { name: 'Present Simple' })).toBeOnTheScreen();
@@ -112,7 +112,7 @@ test('shows the whole lesson in order, with numbered sections (covers: AC-2, AC-
 
 test('the header has an empty title and the Polish back button (covers: AC-2, AC-3)', async () => {
   await open('/');
-  await fireEvent.press(currentTab().getByRole('link', { name: 'Otwórz lekcję: Present Simple' }));
+  await fireEvent.press(currentTab().getByRole('link', { name: /^Otwórz lekcję: Present Simple/ }));
 
   expect(topHeader()?.props).toMatchObject({
     title: '',
@@ -214,9 +214,7 @@ test('an unknown id shows the not found page and a way home (covers: AC-6)', asy
   await fireEvent.press(currentTab().getByRole('link', { name: BACK_HOME }));
 
   expect(screen).toHavePathname('/');
-  expect(
-    currentTab().getByRole('heading', { name: 'Grammy, gramatyka angielska' }),
-  ).toBeOnTheScreen();
+  expect(currentTab().getByRole('heading', { name: 'Cześć!' })).toBeOnTheScreen();
 });
 
 test('an id that is not in the catalog never throws (covers: AC-6)', async () => {
@@ -337,7 +335,7 @@ test('the top has a large title, a small Polish name and the summary on a plain 
 
   const summary = currentTab().getByText(found.topic.summary);
   expect(summary).toHaveStyle({ fontSize: 17, color: colors.ink });
-  expect(summary.parent).toHaveStyle({ backgroundColor: colors.card, borderRadius: 14 });
+  expect(summary.parent).toHaveStyle({ backgroundColor: colors.card, borderRadius: 20 });
   expect(currentTab().getByRole('heading', { name: SEE_ALSO })).toHaveStyle({ fontSize: 22 });
 });
 

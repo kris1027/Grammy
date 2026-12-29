@@ -704,3 +704,5 @@ export const topics = [
 ] as const satisfies readonly Topic[];
 
 export type TopicId = (typeof topics)[number]['id'];
+/** The 12 tenses. A map keyed by it fails `pnpm typecheck` when a tense is missing. */
+export type TenseId = Extract<(typeof topics)[number], { readonly categoryId: 'tenses' }>['id'];

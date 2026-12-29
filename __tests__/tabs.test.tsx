@@ -31,11 +31,7 @@ const nextFrame = () =>
   });
 const press = (name: string | RegExp) =>
   fireEvent.press(currentPage().getAllByRole('link', { name })[0]!);
-/** The logo has no text, only a label. */
-const headline = () => {
-  const props = currentPage().getAllByRole('heading')[0]?.props;
-  return props?.accessibilityLabel ?? props?.children;
-};
+const headline = () => currentPage().getAllByRole('heading')[0]?.props.children;
 
 const segments = () => (screen as unknown as { getSegments(): readonly string[] }).getSegments();
 
@@ -89,7 +85,7 @@ test.each(['light', 'dark'] as const)(
 );
 
 test.each([
-  ['/', 'Otwórz lekcję: Present Simple', 'Grammy, gramatyka angielska'],
+  ['/', /^Otwórz lekcję: Present Simple/, 'Cześć!'],
   ['/tenses', /^Past Simple/, 'Mapa czasów'],
   ['/topics', /^Wybór czasu/, 'Tematy'],
   ['/search', 'Present Simple', undefined],
@@ -143,7 +139,7 @@ test.each([
     expect(openPages()).toHaveLength(2);
 
     await go(() => router.back());
-    expect(headline()).toBe('Grammy, gramatyka angielska');
+    expect(headline()).toBe('Cześć!');
   },
 );
 
@@ -166,14 +162,14 @@ test.each(['/', '/tenses', '/topics', '/search'] as const)(
   'the not found link goes to the first page of Start from %s, and closes the page (covers: AC-8)',
   async (path) => {
     await open('/');
-    await press('Otwórz lekcję: Present Simple');
+    await press(/^Otwórz lekcję: Present Simple/);
     await goToTab(path);
     await go(() => router.push('/lesson/nope' as never));
     await press(BACK_HOME);
     await nextFrame();
 
     expect(screen).toHavePathname('/');
-    expect(headline()).toBe('Grammy, gramatyka angielska');
+    expect(headline()).toBe('Cześć!');
     expect(openPages()).toHaveLength(1);
 
     await goToTab(path);

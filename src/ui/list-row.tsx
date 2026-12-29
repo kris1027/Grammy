@@ -1,11 +1,13 @@
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from './app-text';
 import { Icon, type SymbolName } from './icon';
 import { IconRow } from './icon-row';
 import { LearnedMark } from './learned-mark';
+import { PressableScale } from './pressable-scale';
 import { sizes } from './theme';
 import { createThemedStyles, useThemedStyles } from './themed-styles';
+import { useStackedRows } from './use-stacked-rows';
 
 export type ListRowProps = {
   readonly title: string;
@@ -32,7 +34,6 @@ const themed = createThemedStyles(({ spacing }) =>
       paddingHorizontal: spacing.lg,
       paddingVertical: spacing.md,
     },
-    pressed: { opacity: 0.6 },
     plain: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     text: { flex: 1, gap: spacing.xs },
     stacked: { gap: spacing.sm },
@@ -57,7 +58,7 @@ export function ListRow({
   onPress,
 }: ListRowProps) {
   const styles = useThemedStyles(themed);
-  const { fontScale } = useWindowDimensions();
+  const stacked = useStackedRows();
 
   const text = (
     <>
@@ -76,25 +77,24 @@ export function ListRow({
     </View>
   );
 
-  const plainRow =
-    fontScale >= sizes.rowStackFontScale ? (
-      <View style={styles.stacked}>
-        <View style={styles.stackedText}>{text}</View>
-        <View style={styles.stackedTrailing}>{trailing}</View>
-      </View>
-    ) : (
-      <View style={styles.plain}>
-        <View style={styles.text}>{text}</View>
-        {trailing}
-      </View>
-    );
+  const plainRow = stacked ? (
+    <View style={styles.stacked}>
+      <View style={styles.stackedText}>{text}</View>
+      <View style={styles.stackedTrailing}>{trailing}</View>
+    </View>
+  ) : (
+    <View style={styles.plain}>
+      <View style={styles.text}>{text}</View>
+      {trailing}
+    </View>
+  );
 
   return (
-    <Pressable
+    <PressableScale
       role="link"
       accessibilityLabel={accessibilityLabel}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      style={styles.row}
     >
       {icon === undefined ? (
         plainRow
@@ -103,6 +103,6 @@ export function ListRow({
           {text}
         </IconRow>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }

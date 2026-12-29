@@ -1,7 +1,9 @@
-import { Stack } from 'expo-router';
+import { Stack, useIsFocused } from 'expo-router';
+import type { ReactNode } from 'react';
 
 import { PICKER_TITLE } from '@/features/tense-picker';
 import { SEARCH_TITLE } from '@/features/search';
+import { PageMotionProvider } from '@/ui/page-motion';
 import { useTheme } from '@/ui/use-theme';
 
 /** The first page of each tab, so a page opened from outside has it behind (spec 0011, AC-8). */
@@ -19,12 +21,18 @@ export type TabStackProps = {
   readonly segment: TabSegment;
 };
 
+/** Around every page, so its motion starts when you first see it (spec 0012, AC-14). */
+function Page({ children }: { readonly children: ReactNode }) {
+  return <PageMotionProvider focused={useIsFocused()}>{children}</PageMotionProvider>;
+}
+
 /** One stack per tab: the tab's own pages, then the lesson and category pages they all share. */
 export default function TabStack({ segment }: TabStackProps) {
   const { colors, typeScale } = useTheme();
 
   return (
     <Stack
+      screenLayout={({ children }) => <Page>{children}</Page>}
       screenOptions={{
         headerShown: true,
         headerStyle: { backgroundColor: colors.page },

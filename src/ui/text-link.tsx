@@ -1,16 +1,16 @@
-import { Pressable, StyleSheet, type PressableProps } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { AppText } from './app-text';
+import { PressableScale, type PressableScaleProps } from './pressable-scale';
 import { createThemedStyles, useThemedStyles } from './themed-styles';
 
-export type TextLinkProps = Omit<PressableProps, 'children' | 'style' | 'role'> & {
+export type TextLinkProps = Omit<PressableScaleProps, 'children' | 'style' | 'role'> & {
   readonly children: string;
 };
 
 const themed = createThemedStyles(({ sizes }) =>
   StyleSheet.create({
     link: { alignSelf: 'flex-start', minHeight: sizes.minTouch, justifyContent: 'center' },
-    pressed: { opacity: 0.6 },
     text: { textDecorationLine: 'underline' },
   }),
 );
@@ -23,14 +23,10 @@ export function TextLink({ children, ...rest }: TextLinkProps) {
   const styles = useThemedStyles(themed);
 
   return (
-    <Pressable
-      {...rest}
-      role="link"
-      style={({ pressed }) => [styles.link, pressed && styles.pressed]}
-    >
+    <PressableScale {...rest} role="link" style={styles.link}>
       <AppText tone="accentText" style={styles.text}>
         {children}
       </AppText>
-    </Pressable>
+    </PressableScale>
   );
 }

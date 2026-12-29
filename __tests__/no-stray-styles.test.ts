@@ -1,4 +1,4 @@
-import { sourcesIn } from '../test-fixtures/source-imports';
+import { importsIn, sourcesIn } from '../test-fixtures/source-imports';
 
 // Spec 0010, Key invariants. These scans fail on a look that belongs only in
 // src/ui/theme.ts, or that the calm redesign removed for good.
@@ -17,8 +17,9 @@ test('no font family in src/: every text uses the system font (covers: AC-3)', (
   expect(matchesIn(['src'], /fontFamily/g)).toEqual([]);
 });
 
-test('no shadow in src/, and no border but the hairline (covers: AC-5)', () => {
-  expect(matchesIn(['src'], /boxShadow|shadowOffset|shadowColor/g)).toEqual([]);
+test('the card shadow is the only one, and no border but the hairline (covers: AC-5, spec 0012 AC-12)', () => {
+  expect(matchesIn(['src'], /shadowOffset|shadowColor/g)).toEqual([]);
+  expect(matchesIn(['src'], /boxShadow/g, ['src/ui/theme.ts', 'src/ui/card.tsx'])).toEqual([]);
   expect(matchesIn(['src'], /border\w*Width: (?!border\.hairline\b).*/g)).toEqual([]);
 });
 
@@ -38,4 +39,23 @@ test('the sketch part names are gone from the code and the tests (covers: AC-5)'
   ].map((pieces) => pieces.join(''));
 
   expect(matchesIn(['src', '__tests__'], new RegExp(names.join('|'), 'g'))).toEqual([]);
+});
+
+// Spec 0012: motion has one home, so Reduce Motion and the press effect reach everything.
+test('everything you press goes through PressableScale (covers: spec 0012 AC-13)', () => {
+  expect(
+    matchesIn(['src'], /\b(?:Pressable|Touchable\w+)(?=,| \}|>|\s*\/>| \w+=)/g, [
+      'src/ui/pressable-scale.tsx',
+    ]),
+  ).toEqual([]);
+});
+
+test('no feature animates by itself (covers: spec 0012 AC-16)', () => {
+  const importing = [...importsIn('src/features'), ...importsIn('src/app')]
+    .filter(({ target }) => /^react-native-(?:reanimated|worklets)/.test(target))
+    .map(({ file }) => file);
+  expect(importing).toEqual([]);
+  expect(matchesIn(['src'], /\bLayoutAnimation\b|\bAnimated\.(?:timing|spring|loop)\b/g)).toEqual(
+    [],
+  );
 });

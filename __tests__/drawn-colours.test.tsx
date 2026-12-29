@@ -1,8 +1,11 @@
 import { fireEvent } from '@testing-library/react-native';
 import Storage from 'expo-sqlite/kv-store';
 import { renderRouter } from 'expo-router/testing-library';
-import { StyleSheet, useColorScheme } from 'react-native';
+import { processColor, StyleSheet, useColorScheme } from 'react-native';
 
+import { getQuestions } from '@/features/lessons';
+import { dayOf } from '@/features/progress/model/daily';
+import { todaysQuestions } from '@/features/progress/model/todays-questions';
 import { PROGRESS_KEY } from '@/features/progress/storage';
 import { CONTRAST_PAIRS, themes, type ColorScheme, type ContrastKind } from '@/ui/theme';
 
@@ -35,14 +38,29 @@ const ancestry = (node: Node | null): readonly Node[] =>
 const inherited = (node: Node, key: 'color' | 'backgroundColor'): string => {
   const found = ancestry(node)
     .map(({ props }) => (StyleSheet.flatten(props.style) ?? {})[key] as string | undefined)
-    .find((value) => value !== undefined);
+    .find((value) => value !== undefined && value !== 'transparent');
   return found ?? `no ${key}`;
 };
 
 const words = (node: Node): string =>
   node.children.filter((child) => typeof child === 'string').join('');
 
-/** Every text and icon on screen, with the colour behind it. */
+/** The theme colour of an SVG brush. SVG hands the native view a processed number. */
+const brushColour = (brush: unknown): string | undefined => {
+  const value = (brush as { readonly payload?: unknown } | null | undefined)?.payload;
+  if (value === undefined) return undefined;
+  const all = [...Object.values(themes.light.colors), ...Object.values(themes.dark.colors)];
+  return all.find((colour) => processColor(colour) === value) ?? `unknown ${String(value)}`;
+};
+
+/** Behind a shape and with nothing to read in them, so they have no contrast pair. */
+const DECORATIVE: readonly string[] = [themes.light.colors, themes.dark.colors].flatMap(
+  ({ accentTrack, divider }) => [accentTrack, divider],
+);
+
+const SHAPE = /^RNSVG(Path|Circle|Line|Rect)$/;
+
+/** Every text, icon and drawn shape on screen, with the colour behind it. */
 const drawn = (root = currentTabNode()): readonly Drawn[] =>
   root
     .queryAll(() => true)
@@ -50,6 +68,14 @@ const drawn = (root = currentTabNode()): readonly Drawn[] =>
       const bg = inherited(node, 'backgroundColor');
       if (node.props.testID === 'icon') {
         return [{ what: String(node.props.name), kind: 'graphic', fg: node.props.tintColor, bg }];
+      }
+      if (SHAPE.test(String(node.type))) {
+        // A line has no inside, but SVG still gives it a black fill.
+        const { stroke, fill } = node.props;
+        return (node.type === 'RNSVGLine' ? [stroke] : [stroke, fill])
+          .map(brushColour)
+          .filter((fg) => fg !== undefined && !DECORATIVE.includes(fg))
+          .map((fg) => ({ what: String(node.type), kind: 'graphic', fg: fg ?? '', bg }));
       }
       const what = words(node);
       if (node.type !== 'Text' || what.trim() === '') return [];
@@ -65,17 +91,33 @@ const listedIn = (scheme: ColorScheme): ReadonlySet<string> => {
 const unlisted = (scheme: ColorScheme) =>
   drawn().filter(({ kind, fg, bg }) => !listedIn(scheme).has(`${kind} ${fg} ${bg}`));
 
+const LEARNED = (['present-simple', 'choosing-a-tense'] as const).map((topicId) => ({
+  topicId,
+  learnedAt: '2026-11-29T18:04:11.000Z',
+}));
+
+/** Today's goal reached, one question right and one wrong, so the start page shows every state. */
+const busyDay = () => {
+  const day = dayOf(new Date());
+  const [first, second] = todaysQuestions(LEARNED, day, getQuestions)?.questions ?? [];
+  if (first === undefined || second === undefined) throw new Error('no questions today');
+  const wrong = second.options.find((option) => option !== second.answer);
+  return {
+    sectionsRead: { 'past-simple': 3 },
+    streak: { count: 4, lastGoalDay: day },
+    today: { day, seconds: 900, picks: { [first.id]: first.answer, [second.id]: wrong } },
+  };
+};
+
 const open = async (scheme: ColorScheme, path: string) => {
   jest.mocked(useColorScheme).mockReturnValue(scheme);
   Storage.setItemSync(
     PROGRESS_KEY,
     JSON.stringify({
       version: 1,
-      learned: ['present-simple', 'choosing-a-tense'].map((topicId) => ({
-        topicId,
-        learnedAt: '2026-11-29T18:04:11.000Z',
-      })),
+      learned: LEARNED,
       lastTopicId: 'past-simple',
+      ...busyDay(),
     }),
   );
   await renderRouter(appRoutes, { initialUrl: path });
@@ -117,6 +159,20 @@ describe.each(['light', 'dark'] as const)('%s mode', (scheme) => {
     expect(unlisted(scheme)).toEqual([]);
   });
 
+  test('the start page draws its shapes, answers and an orange flame (covers: spec 0012 AC-18)', async () => {
+    await open(scheme, '/');
+
+    const { accentStroke, success, error, errorSoft, successSoft, card } = themes[scheme].colors;
+    expect(drawn()).toEqual(
+      expect.arrayContaining([
+        { what: 'RNSVGPath', kind: 'graphic', fg: accentStroke, bg: card },
+        { what: 'RNSVGCircle', kind: 'graphic', fg: accentStroke, bg: card },
+        { what: 'checkmark.circle.fill', kind: 'graphic', fg: success, bg: successSoft },
+        { what: 'xmark.circle.fill', kind: 'graphic', fg: error, bg: errorSoft },
+      ]),
+    );
+  });
+
   test('a category page has nothing orange on it (covers: AC-19)', async () => {
     await open(scheme, '/category/tense-guide');
 
@@ -129,7 +185,7 @@ describe.each(['light', 'dark'] as const)('%s mode', (scheme) => {
 
 test('only the parts named in the orange rule use orange (covers: AC-19)', () => {
   // If this fails, read "The orange rule" in docs/design.md before you change the list.
-  const orange = /\baccent(?:Text|Soft)?\b/;
+  const orange = /\baccent(?:Text|Soft|Stroke|Track)?\b/;
   const withoutComments = (text: string) =>
     text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 
@@ -141,9 +197,12 @@ test('only the parts named in the orange rule use orange (covers: AC-19)', () =>
   ).toEqual([
     'src/app/(start,tenses,topics,search)/_layout.tsx', // the header back button
     'src/app/_layout.tsx', // the selected tab
-    'src/features/home/home-screen.tsx', // the start card
+    'src/features/home/views/flame.tsx', // the streak, once the goal is reached
+    'src/features/home/views/gap-sentence.tsx', // the gap of a quick question
+    'src/features/home/views/lesson-card.tsx', // the lesson card
     'src/features/lessons/views/inline-text.tsx', // links and highlights
-    'src/features/lessons/views/topic-card.tsx', // the start and result cards
+    'src/features/lessons/views/tense-timeline.tsx',
+    'src/features/lessons/views/topic-card.tsx', // the result card
     'src/features/progress/views/learned-button.tsx', // not learned yet
     'src/features/search/screens/search-screen.tsx', // the cursor in the search field
     'src/features/tense-map/views/tense-map.tsx', // the time frame icons
@@ -154,6 +213,8 @@ test('only the parts named in the orange rule use orange (covers: AC-19)', () =>
     'src/ui/heading.tsx', // the eyebrow
     'src/ui/icon-tile.tsx',
     'src/ui/list-row.tsx', // its icon tile
+    'src/ui/progress-bar.tsx',
+    'src/ui/progress-ring.tsx', // the goal ring
     'src/ui/section-number.tsx',
     'src/ui/text-link.tsx',
     'src/ui/theme.ts',

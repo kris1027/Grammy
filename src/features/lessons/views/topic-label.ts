@@ -15,9 +15,8 @@ export type TopicLabelParts = {
 /** A level as VoiceOver says it. */
 export const spokenLevel = (level: string): string => `poziom ${level}`;
 
-/** Adds the learned state, always last. */
-export const withLearned = (label: string, learned: boolean): string =>
-  joinLabel([label, learned ? 'nauczone' : undefined]);
+/** How VoiceOver says that a lesson is learned. */
+export const LEARNED_LABEL = 'nauczone';
 
 /** One topic as one Polish phrase, the same way wherever a lesson is listed. */
 export const topicLabel = ({
@@ -27,12 +26,10 @@ export const topicLabel = ({
   summary,
   learned,
 }: TopicLabelParts): string =>
-  withLearned(
-    joinLabel([
-      title,
-      ...facts,
-      isWritten ? undefined : NOT_WRITTEN_CAPTION.toLowerCase(),
-      summary === undefined ? undefined : withoutFinalPeriod(summary),
-    ]),
-    learned,
-  );
+  joinLabel([
+    title,
+    ...facts,
+    isWritten ? undefined : NOT_WRITTEN_CAPTION.toLowerCase(),
+    summary === undefined ? undefined : withoutFinalPeriod(summary),
+    learned ? LEARNED_LABEL : undefined,
+  ]);
