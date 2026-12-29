@@ -103,6 +103,20 @@ describe('study time (covers: AC-4)', () => {
     expect(saved()).toBeNull();
   });
 
+  test('a tick after a failed read leaves the saved record alone (covers: AC-17)', async () => {
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const write = jest.fn();
+    const { result } = await start({
+      read: () => {
+        throw new Error('disk gone');
+      },
+      write,
+    });
+    await pass(60);
+    expect(result.current.daily.goal.minutes).toBe(1);
+    expect(write).not.toHaveBeenCalled();
+  });
+
   test('a tick changes the daily value only, so lesson rows do not redraw', async () => {
     const { storage } = memoryStorage({ learned: learned('past-simple') });
     const { result } = await start(storage);

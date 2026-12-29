@@ -18,6 +18,8 @@ import {
   goalStatus,
   streakDays,
   todayOn,
+  type Answer,
+  type Day,
   type GoalStatus,
   type Picks,
 } from './model/daily';
@@ -47,8 +49,7 @@ export type ProgressValue = {
 };
 
 export type DailyValue = {
-  /** The current day, `YYYY-MM-DD`. */
-  readonly day: string;
+  readonly day: Day;
   readonly streakDays: number;
   readonly goal: GoalStatus;
   readonly questions: TodaysQuestions | undefined;
@@ -58,7 +59,7 @@ export type DailyValue = {
 };
 
 /** What is saved, and the day it is shown for. */
-type State = { readonly progress: Progress; readonly day: string };
+type State = { readonly progress: Progress; readonly day: Day };
 
 /** Only written lessons can be learned or be the last lesson. */
 const isKnown: IsKnownTopic = (id): id is TopicId => getLesson(id).kind === 'ok';
@@ -78,7 +79,7 @@ const progressValueOf = (
   ...actions,
 });
 
-type DailyInput = Pick<Progress, 'learned' | 'streak' | 'today'> & { readonly day: string };
+type DailyInput = Pick<Progress, 'learned' | 'streak' | 'today'> & { readonly day: Day };
 
 const dailyValueOf = (
   { learned, streak, today, day }: DailyInput,
@@ -95,13 +96,14 @@ const dailyValueOf = (
   };
 };
 
-const withPick = (progress: Progress, day: string, id: string, option: string): Progress => {
+const withPick = (progress: Progress, day: Day, answer: Answer): Progress => {
+  const { questionId, option } = answer;
   const question = todaysQuestions(progress.learned, day, getQuestions)?.questions.find(
-    (item) => item.id === id,
+    (item) => item.id === questionId,
   );
-  const closed = question?.answer === todayOn(progress, day).picks[id];
+  const closed = question?.answer === todayOn(progress, day).picks[questionId];
   if (question === undefined || closed || !question.options.includes(option)) return progress;
-  return addPick(progress, day, id, option);
+  return addPick(progress, day, answer);
 };
 
 // Without the provider a screen shows the first launch state instead of throwing.
@@ -116,11 +118,14 @@ const DailyContext = createContext<DailyValue>(
   dailyValueOf({ learned: [], day: dayOf(new Date()) }, noop),
 );
 
-const readSafely = (storage: ProgressStorage): Progress => {
+type ReadResult = { readonly progress: Progress; readonly failed: boolean };
+
+const readSafely = (storage: ProgressStorage): ReadResult => {
   try {
-    return parseProgress(storage.read(), isKnown, isQuestionId);
-  } catch {
-    return emptyProgress;
+    return { progress: parseProgress(storage.read(), isKnown, isQuestionId), failed: false };
+  } catch (error) {
+    console.warn('Grammy: could not read progress, so nothing is saved until a restart', error);
+    return { progress: emptyProgress, failed: true };
   }
 };
 
@@ -137,9 +142,9 @@ export type ProgressProviderProps = {
 export function ProgressProvider({ storage = kvProgressStorage, children }: ProgressProviderProps) {
   // A lazy sync read, so the first frame already shows the saved state (AC-6).
   const [initial] = useState(() => {
-    const read = readSafely(storage);
+    const { progress: read, failed } = readSafely(storage);
     const state: State = { progress: read, day: dayOf(new Date()) };
-    return { state, text: serializeProgress(read) };
+    return { state, text: serializeProgress(read), failed };
   });
   const [{ progress, day }, setState] = useState(initial.state);
   // The last text saved (or read). Equal text is not written again, so launch writes
@@ -147,6 +152,9 @@ export function ProgressProvider({ storage = kvProgressStorage, children }: Prog
   const saved = useRef(initial.text);
 
   useEffect(() => {
+    // A read that failed may have left good marks on the phone. The first tick of study time
+    // must not write over them, so this session only shows its changes (spec 0012, AC-17).
+    if (initial.failed) return;
     const text = serializeProgress(progress);
     if (text === saved.current) return;
     try {
@@ -156,11 +164,11 @@ export function ProgressProvider({ storage = kvProgressStorage, children }: Prog
       // The change still shows this session (AC-8).
       console.warn('Grammy: could not save progress', error);
     }
-  }, [progress, storage]);
+  }, [progress, storage, initial]);
 
   // Functional updates only, so the actions never change identity (AC-4). Each one also moves
   // the page to the current day (spec 0012, AC-7).
-  const update = useCallback((change: (progress: Progress, day: string) => Progress) => {
+  const update = useCallback((change: (progress: Progress, day: Day) => Progress) => {
     const now = dayOf(new Date());
     setState((current) => {
       const next = change(current.progress, now);
@@ -183,8 +191,8 @@ export function ProgressProvider({ storage = kvProgressStorage, children }: Prog
     [update],
   );
   const pick = useCallback(
-    (id: string, option: string) =>
-      update((current, today) => withPick(current, today, id, option)),
+    (questionId: string, option: string) =>
+      update((current, today) => withPick(current, today, { questionId, option })),
     [update],
   );
   const addStudyTime = useCallback(

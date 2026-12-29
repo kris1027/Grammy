@@ -1,7 +1,7 @@
 import type { QuickQuestion, TopicId } from '@/features/lessons';
 
 import type { LearnedMark } from './progress';
-import { dayNumber } from './daily';
+import { dayNumber, type Day } from './daily';
 
 export const QUESTIONS_PER_DAY = 3;
 
@@ -17,7 +17,7 @@ export type TodaysQuestions = {
  */
 export const todaysQuestions = (
   learned: readonly LearnedMark[],
-  day: string,
+  day: Day,
   questionsOf: (id: TopicId) => readonly QuickQuestion[],
 ): TodaysQuestions | undefined => {
   const topicId = learned.findLast((mark) => questionsOf(mark.topicId).length > 0)?.topicId;

@@ -6,19 +6,20 @@ export const MAX_TICK_SECONDS = 30;
 
 const DAY_MS = 86_400_000;
 
+/** A calendar day, `YYYY-MM-DD`. */
+export type Day = `${number}-${number}-${number}`;
+
 export type Streak = {
   /** Days in a row that reached the goal, 1 or more. */
   readonly count: number;
-  /** `YYYY-MM-DD`. */
-  readonly lastGoalDay: string;
+  readonly lastGoalDay: Day;
 };
 
 /** Question id to the option you chose last. */
 export type Picks = Readonly<Record<string, string>>;
 
 export type Today = {
-  /** `YYYY-MM-DD`. */
-  readonly day: string;
+  readonly day: Day;
   readonly seconds: number;
   readonly picks: Picks;
 };
@@ -31,34 +32,36 @@ export type Daily = {
 const pad = (value: number, length: number): string => String(value).padStart(length, '0');
 
 /** The calendar day on the phone's clock, never the UTC one. */
-export const dayOf = (date: Date): string =>
-  [pad(date.getFullYear(), 4), pad(date.getMonth() + 1, 2), pad(date.getDate(), 2)].join('-');
+export const dayOf = (date: Date): Day =>
+  [pad(date.getFullYear(), 4), pad(date.getMonth() + 1, 2), pad(date.getDate(), 2)].join(
+    '-',
+  ) as Day;
 
 const utcOf = (day: string): number => {
   const [year = NaN, month = NaN, date = NaN] = day.split('-').map(Number);
   return Date.UTC(year, month - 1, date);
 };
 
-const dayFromUtc = (time: number): string => new Date(time).toISOString().slice(0, 10);
+const dayFromUtc = (time: number): Day => new Date(time).toISOString().slice(0, 10) as Day;
 
 /** A `YYYY-MM-DD` that exists in the calendar, so not `2026-02-30`. */
-export const isDay = (value: unknown): value is string =>
+export const isDay = (value: unknown): value is Day =>
   typeof value === 'string' &&
   /^\d{4}-\d{2}-\d{2}$/.test(value) &&
   Number.isFinite(utcOf(value)) &&
   dayFromUtc(utcOf(value)) === value;
 
 /** Counts calendar days, so it grows by one at each local midnight. */
-export const dayNumber = (day: string): number => utcOf(day) / DAY_MS;
+export const dayNumber = (day: Day): number => utcOf(day) / DAY_MS;
 
 /** By calendar date. UTC days are all 24 hours, so a clock change does not matter. */
-export const dayBefore = (day: string): string => dayFromUtc(utcOf(day) - DAY_MS);
+export const dayBefore = (day: Day): Day => dayFromUtc(utcOf(day) - DAY_MS);
 
 /** What is saved for `day`. Another day's record reads as nothing done yet. */
-export const todayOn = ({ today }: Daily, day: string): Today =>
+export const todayOn = ({ today }: Daily, day: Day): Today =>
   today?.day === day ? today : { day, seconds: 0, picks: {} };
 
-const withGoalReached = (streak: Streak | undefined, day: string): Streak => {
+const withGoalReached = (streak: Streak | undefined, day: Day): Streak => {
   // Today counts once, and a day in the future means the clock was moved back.
   if (streak !== undefined && streak.lastGoalDay >= day) return streak;
   const inARow = streak?.lastGoalDay === dayBefore(day);
@@ -70,7 +73,7 @@ export const tickSeconds = (fromMs: number, toMs: number): number =>
   Math.min(MAX_TICK_SECONDS, Math.max(0, (toMs - fromMs) / 1000));
 
 /** Adds study time to `day`, and the day to the streak once it reaches the goal. */
-export const addSeconds = <T extends Daily>(daily: T, day: string, seconds: number): T => {
+export const addSeconds = <T extends Daily>(daily: T, day: Day, seconds: number): T => {
   if (seconds <= 0) return daily;
   const before = todayOn(daily, day);
   // Whole milliseconds, so many small sums do not drift.
@@ -80,9 +83,15 @@ export const addSeconds = <T extends Daily>(daily: T, day: string, seconds: numb
     : { ...daily, today, streak: withGoalReached(daily.streak, day) };
 };
 
-export const addPick = <T extends Daily>(daily: T, day: string, id: string, option: string): T => {
+/** One answer to one question. */
+export type Answer = {
+  readonly questionId: string;
+  readonly option: string;
+};
+
+export const addPick = <T extends Daily>(daily: T, day: Day, { questionId, option }: Answer): T => {
   const before = todayOn(daily, day);
-  return { ...daily, today: { ...before, picks: { ...before.picks, [id]: option } } };
+  return { ...daily, today: { ...before, picks: { ...before.picks, [questionId]: option } } };
 };
 
 export type GoalStatus = {
@@ -100,5 +109,5 @@ export const goalStatus = (seconds: number): GoalStatus => ({
 });
 
 /** 0 as soon as a whole day was missed. */
-export const streakDays = (streak: Streak | undefined, day: string): number =>
+export const streakDays = (streak: Streak | undefined, day: Day): number =>
   streak !== undefined && streak.lastGoalDay >= dayBefore(day) ? streak.count : 0;

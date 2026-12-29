@@ -5,6 +5,7 @@ import {
   dayBefore,
   dayNumber,
   dayOf,
+  type Day,
   goalStatus,
   isDay,
   streakDays,
@@ -21,7 +22,7 @@ import {
 import { todaysQuestions } from '@/features/progress/model/todays-questions';
 
 const DAY = '2026-12-25';
-const reached = (daily: Daily, day: string) => addSeconds(daily, day, 900);
+const reached = (daily: Daily, day: Day) => addSeconds(daily, day, 900);
 
 describe('days (covers: AC-7)', () => {
   test('a day is the local calendar day, also just before and after midnight', () => {
@@ -29,7 +30,7 @@ describe('days (covers: AC-7)', () => {
     expect(dayOf(new Date(2026, 11, 26, 0, 0, 0))).toBe('2026-12-26');
   });
 
-  test.each([
+  test.each<[Day, Day]>([
     ['2026-03-29', '2026-03-28'], // the clock goes forward in Poland
     ['2026-10-26', '2026-10-25'], // the day after it goes back
     ['2027-01-01', '2026-12-31'],
@@ -66,7 +67,7 @@ describe('time and the goal (covers: AC-4, AC-5)', () => {
   });
 
   test('another day reads as nothing done yet', () => {
-    const daily = addPick(addSeconds({}, DAY, 100), DAY, 'q', 'a');
+    const daily = addPick(addSeconds({}, DAY, 100), DAY, { questionId: 'q', option: 'a' });
     expect(todayOn(daily, DAY)).toEqual({ day: DAY, seconds: 100, picks: { q: 'a' } });
     expect(todayOn(daily, '2026-12-26')).toEqual({ day: '2026-12-26', seconds: 0, picks: {} });
   });
@@ -113,7 +114,7 @@ describe('todaysQuestions (covers: AC-8, AC-9)', () => {
   });
 
   test('two days in a row show the whole set of six', () => {
-    const idsOn = (day: string) =>
+    const idsOn = (day: Day) =>
       todaysQuestions(learned('past-simple'), day, getQuestions)?.questions.map(({ id }) => id) ??
       [];
     expect(idsOn(DAY)).toHaveLength(3);
