@@ -6,7 +6,7 @@ A personal iPhone app, written in Polish, for learning English grammar and nothi
 **Workflow:** Alpha (after `/develop`, run `/check verify` on the real app). This is the default level of care. `/architect` is the recommended first stop for a feature with a real decision, but you can skip it when you already know the build. A feature with its own tag (such as `· Beta`) gets more checking.
 
 **Decisions so far**
-- Lessons first: short explanations, tables and examples. Short quick questions on `Start` are planned (feature 23, decided 2026-12-25). It replaces the earlier rule of no exercises or quizzes.
+- Lessons first: short explanations, tables and examples. `Start` also has three short quick questions a day (feature 23, decided 2026-12-25). This replaces the earlier rule of no exercises or quizzes.
 - The 12 tenses come first, then the rest of English grammar.
 - AI drafts the lessons in Polish, and you check them as you learn.
 - The look is a calm native iPhone one: white or dark grey cards, the system font, and orange only where it means something, in light and dark. It replaced the first hand drawn look (feature 20, [spec 0010](../specs/0010-readable-native-redesign/index.md)).
