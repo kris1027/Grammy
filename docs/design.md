@@ -145,7 +145,7 @@ One file each, named exports.
 
 Every move lives in `src/ui/motion.ts`, and a screen only names one. No screen writes its own animation.
 
-- The normal style of a part is its finished look. A move only says where it starts from, so a failed animation never hides anything.
+- The normal style of a part is its finished look. A move that starts away from it, such as a fade in, also names that look as its end and holds it (`both`). Without that, a slow launch can leave the part hidden.
 - `Appear` goes around a whole block that sits directly on the page: a title block, a card, a list, a section. Never around a row or a tile. It fades in and rises 22 points in 0.6 s, 0.05 s after the one before. Only the first 6 items of a page move.
 - An entrance plays once, when you first see the page. It does not repeat when you come back to a tab, scroll or type, and a block added later is simply there. `PageMotionProvider` in the tab stack's `_layout.tsx` tells every page when that is.
 - Endless moves run only on `Start`, while you see it. Beside text you read they stop within 5 seconds.

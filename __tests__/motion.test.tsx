@@ -2,10 +2,17 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo, Text } from 'react-native';
 
 import { MAX_APPEARING, Appear } from '@/ui/appear';
-import { appearMotion } from '@/ui/motion';
+import { appearMotion, onceMotions, ringMotion } from '@/ui/motion';
 import { useOpeningMotion, usePageMotion, PageMotionProvider } from '@/ui/page-motion';
 import { PressableScale } from '@/ui/pressable-scale';
+import { ProgressRing } from '@/ui/progress-ring';
 import { ReduceMotionProvider, useReduceMotion } from '@/ui/reduce-motion';
+
+// A spy, because Animated does not show `animatedProps` on what it draws in Jest.
+jest.mock('@/ui/motion', () => {
+  const actual = jest.requireActual<typeof import('@/ui/motion')>('@/ui/motion');
+  return { ...actual, ringMotion: jest.fn(actual.ringMotion) };
+});
 
 // Motion rules (spec 0012, AC-14 and AC-16). Jest does not play CSS animations, so these
 // tests check the decisions, and /check verify looks at the movement itself.
@@ -83,6 +90,35 @@ test('only the first items of a page move, each a little later', async () => {
     </Appear>,
   );
   expect(screen.getByText('later')).toBeOnTheScreen();
+});
+
+// Reanimated can lose the frame that returns a finished item to its own style, when a slow launch
+// makes a move start and end in one frame. So the move itself has to end on the finished look.
+test.each([
+  ['appear', appearMotion(0), { opacity: 1, transform: [{ translateY: 0 }] }],
+  ['pop', onceMotions.pop, { opacity: 1, transform: [{ scale: 1 }, { rotate: '0deg' }] }],
+  ['fill', onceMotions.fill, { transform: [{ scaleX: 1 }] }],
+  ['ring', ringMotion(100, 40), { strokeDashoffset: 40 }],
+])('%s holds its finished look, so a slow launch hides nothing (covers: AC-14)', (_, css, end) => {
+  expect(css).toMatchObject({ animationName: { to: end }, animationFillMode: 'both' });
+});
+
+test('the ring drops its held opening move once the value changes, and follows it', async () => {
+  const ring = (value: number) => <ProgressRing value={value} text="" label="ring" />;
+  const arc = () => screen.getByTestId('ring-arc', { includeHiddenElements: true }).props;
+  const offsetAt = (value: number) => arc().strokeDashoffset / (1 - value);
+
+  await render(ring(0.25));
+  expect(ringMotion).toHaveBeenCalled();
+  jest.mocked(ringMotion).mockClear();
+  const circumference = offsetAt(0.25);
+
+  await screen.rerender(ring(0.5));
+  expect(offsetAt(0.5)).toBeCloseTo(circumference);
+  // Back to the first value: still no replay.
+  await screen.rerender(ring(0.25));
+  expect(offsetAt(0.25)).toBeCloseTo(circumference);
+  expect(ringMotion).not.toHaveBeenCalled();
 });
 
 test('a press shrinks, or fades with Reduce Motion (covers: AC-13, AC-16)', async () => {

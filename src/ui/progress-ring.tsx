@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { Circle, Svg } from 'react-native-svg';
@@ -33,6 +34,13 @@ export function ProgressRing({ value, text, label }: ProgressRingProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
   const motion = useOpeningMotion();
+  const [openingValue] = useState(value);
+  const [changedBefore, setChangedBefore] = useState(false);
+  // The opening move holds its last value, so it must not outlive a change.
+  const changed = changedBefore || value !== openingValue;
+  if (changed && !changedBefore) setChangedBefore(true);
+  const still = changed || motion === 'off';
+  const offset = CIRCUMFERENCE * (1 - value);
   const side = sizes.ring * Math.min(fontScale, sizes.maxGraphicScale);
   const circle = { cx: CENTER, cy: CENTER, r: RADIUS, strokeWidth: sizes.ringStroke, fill: 'none' };
 
@@ -43,18 +51,20 @@ export function ProgressRing({ value, text, label }: ProgressRingProps) {
         {/* A round end draws a dot even for nothing, so an empty ring has no arc. */}
         {value > 0 && (
           <AnimatedCircle
+            // A new arc after a change, because the old one keeps the value it held.
+            key={changed ? 'changed' : 'opening'}
             {...circle}
             testID="ring-arc"
             stroke={colors.accentStroke}
             strokeLinecap="round"
             strokeDasharray={CIRCUMFERENCE}
-            strokeDashoffset={CIRCUMFERENCE * (1 - value)}
+            strokeDashoffset={offset}
             transform={`rotate(-90 ${CENTER} ${CENTER})`}
             animatedProps={
-              motion === 'off'
+              still
                 ? undefined
                 : {
-                    ...ringMotion(CIRCUMFERENCE),
+                    ...ringMotion(CIRCUMFERENCE, offset),
                     animationPlayState: motion === 'waiting' ? 'paused' : 'running',
                   }
             }

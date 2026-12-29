@@ -1,7 +1,8 @@
 import { cubicBezier, type CSSAnimationProperties } from 'react-native-reanimated';
 
-// Every animation of the app (spec 0012). Keyframes only say where a move starts or passes
-// through. The end is always the item's own style, so a move that fails never hides anything.
+// Every animation of the app (spec 0012). A move that starts away from the item's own look also
+// names its end and holds it (`both`). Reanimated sends the return to the item's own style only
+// once, and drops it if React commits at that moment. After a slow launch that hid the page.
 
 const settle = cubicBezier(0.2, 0.8, 0.2, 1);
 const spring = cubicBezier(0.3, 1.7, 0.5, 1);
@@ -13,21 +14,27 @@ export const WAVE_LENGTH = 24;
 
 /** The entrance of the item at `index` on its page. */
 export const appearMotion = (index: number): CSSAnimationProperties => ({
-  animationName: { from: { opacity: 0, transform: [{ translateY: 22 }] } },
+  animationName: {
+    from: { opacity: 0, transform: [{ translateY: 22 }] },
+    to: { opacity: 1, transform: [{ translateY: 0 }] },
+  },
   animationDuration: 600,
   animationDelay: index * APPEAR_STAGGER_MS,
   animationTimingFunction: settle,
-  animationFillMode: 'backwards',
+  animationFillMode: 'both',
 });
 
 /** Moves that play once, or a few times, when the page opens. */
 export const onceMotions = {
   /** The logo. */
   pop: {
-    animationName: { from: { opacity: 0, transform: [{ scale: 0.4 }, { rotate: '-12deg' }] } },
+    animationName: {
+      from: { opacity: 0, transform: [{ scale: 0.4 }, { rotate: '-12deg' }] },
+      to: { opacity: 1, transform: [{ scale: 1 }, { rotate: '0deg' }] },
+    },
     animationDuration: 800,
     animationTimingFunction: spring,
-    animationFillMode: 'backwards',
+    animationFillMode: 'both',
   },
   /** The streak's flame. */
   flame: {
@@ -50,11 +57,11 @@ export const onceMotions = {
   },
   /** The progress bar, from its left edge. */
   fill: {
-    animationName: { from: { transform: [{ scaleX: 0 }] } },
+    animationName: { from: { transform: [{ scaleX: 0 }] }, to: { transform: [{ scaleX: 1 }] } },
     animationDuration: 1100,
     animationDelay: 500,
     animationTimingFunction: settle,
-    animationFillMode: 'backwards',
+    animationFillMode: 'both',
   },
   /** A right answer. */
   bounce: {
@@ -104,13 +111,16 @@ export const loopMotions = {
 
 export type LoopMotion = keyof typeof loopMotions;
 
-/** The goal ring draws itself from empty. For `animatedProps`, because it moves an SVG value. */
-export const ringMotion = (circumference: number) => ({
-  animationName: { from: { strokeDashoffset: circumference } },
+/**
+ * The goal ring draws itself from `empty` to `filled`, two values of `strokeDashoffset`. For
+ * `animatedProps`, because it moves an SVG value. It holds `filled`, so drop it when that changes.
+ */
+export const ringMotion = (empty: number, filled: number) => ({
+  animationName: { from: { strokeDashoffset: empty }, to: { strokeDashoffset: filled } },
   animationDuration: 1300,
   animationDelay: 600,
   animationTimingFunction: settle,
-  animationFillMode: 'backwards' as const,
+  animationFillMode: 'both' as const,
 });
 
 export const PRESSED_SCALE = 0.96;
