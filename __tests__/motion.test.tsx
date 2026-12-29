@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { AccessibilityInfo, Text } from 'react-native';
+import { AccessibilityInfo, AppState, StyleSheet, Text } from 'react-native';
 
 import { MAX_APPEARING, Appear } from '@/ui/appear';
-import { appearMotion, onceMotions, ringMotion } from '@/ui/motion';
+import { appearMotion, loopMotions, onceMotions, ringMotion } from '@/ui/motion';
+import { LoopingMotion, ReactionMotion } from '@/ui/moving';
 import { useOpeningMotion, usePageMotion, PageMotionProvider } from '@/ui/page-motion';
 import { PressableScale } from '@/ui/pressable-scale';
 import { ProgressRing } from '@/ui/progress-ring';
@@ -137,4 +138,85 @@ test('a press shrinks, or fades with Reduce Motion (covers: AC-13, AC-16)', asyn
   await setReduceMotion(true);
   await fireEvent(button(), 'pressIn');
   expect(button()).toHaveStyle({ opacity: 0.6 });
+});
+
+/** The animation a moving part around `text` was given. Reanimated keeps it here in Jest. */
+const animationAround = (text: string): Record<string, unknown> =>
+  StyleSheet.flatten(screen.getByText(text).parent?.props.jestInlineStyle) ?? {};
+
+describe('moves that repeat (covers: AC-14, AC-16)', () => {
+  const wave = (focused: boolean, short: boolean) => (
+    <ReduceMotionProvider>
+      <PageMotionProvider focused={focused}>
+        <LoopingMotion name="wave" short={short}>
+          <Text>wave</Text>
+        </LoopingMotion>
+      </PageMotionProvider>
+    </ReduceMotionProvider>
+  );
+
+  test('run without end on Start, and wait while another tab is open', async () => {
+    await render(wave(true, false));
+    expect(animationAround('wave')).toMatchObject({
+      animationIterationCount: 'infinite',
+      animationPlayState: 'running',
+    });
+    await screen.rerender(wave(false, false));
+    expect(animationAround('wave')).toMatchObject({ animationPlayState: 'paused' });
+  });
+
+  test('wait while the app is not active', async () => {
+    const listeners: ((state: string) => void)[] = [];
+    jest.spyOn(AppState, 'addEventListener').mockImplementation(((
+      _: string,
+      listener: (state: string) => void,
+    ) => {
+      listeners.push(listener);
+      return { remove: jest.fn() };
+    }) as never);
+    const become = (state: string) =>
+      act(async () => listeners.forEach((listener) => listener(state)));
+
+    await render(wave(true, false));
+    await become('background');
+    expect(animationAround('wave')).toMatchObject({ animationPlayState: 'paused' });
+    await become('active');
+    expect(animationAround('wave')).toMatchObject({ animationPlayState: 'running' });
+  });
+
+  test('beside text you read, each one ends within 5 seconds', async () => {
+    Object.values(loopMotions).forEach(({ css, shortRepeats }) =>
+      expect(css.animationDuration * shortRepeats).toBeLessThan(5000),
+    );
+    await render(wave(true, true));
+    expect(animationAround('wave')).toMatchObject({
+      animationIterationCount: loopMotions.wave.shortRepeats,
+    });
+  });
+
+  test('do not move at all with Reduce Motion', async () => {
+    const setReduceMotion = listenForReduceMotion();
+    await render(wave(true, false));
+    await setReduceMotion(true);
+    expect(animationAround('wave')).not.toHaveProperty('animationName');
+  });
+});
+
+test('an answer moves only right after you pick it, and never with Reduce Motion (covers: AC-16)', async () => {
+  const setReduceMotion = listenForReduceMotion();
+  const answer = (name: 'shake' | undefined) => (
+    <ReduceMotionProvider>
+      <ReactionMotion name={name}>
+        <Text>answer</Text>
+      </ReactionMotion>
+    </ReduceMotionProvider>
+  );
+  await render(answer(undefined));
+  expect(animationAround('answer')).not.toHaveProperty('animationName');
+  await screen.rerender(answer('shake'));
+  expect(animationAround('answer')).toMatchObject({
+    animationName: onceMotions.shake.animationName,
+  });
+  await setReduceMotion(true);
+  expect(animationAround('answer')).not.toHaveProperty('animationName');
 });

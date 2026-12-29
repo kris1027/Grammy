@@ -1,7 +1,13 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import Storage from 'expo-sqlite/kv-store';
-import { AppState, useColorScheme, useWindowDimensions } from 'react-native';
+import {
+  AccessibilityInfo,
+  AppState,
+  processColor,
+  useColorScheme,
+  useWindowDimensions,
+} from 'react-native';
 
 import darkLogo from '../../assets/images/splash-icon-dark.png';
 import lightLogo from '../../assets/images/splash-icon.png';
@@ -108,6 +114,62 @@ describe('the header (covers: AC-1)', () => {
   );
 });
 
+describe('the page (covers: AC-1, AC-17, AC-18)', () => {
+  const busy = {
+    learned: LEARNED,
+    lastTopicId: 'present-simple',
+    sectionsRead: { 'present-simple': 2 },
+  };
+  const order = () =>
+    screen
+      .getAllByText(/^(Cześć!|Kontynuuj|Cel na dziś: min\. 15 minut|Szybkie pytania)$/)
+      .map(({ props }) => String(props.children));
+
+  test.each([1, 3.1])('shows its four blocks in order at text size %s', async (fontScale) => {
+    setFontScale(fontScale);
+    await open(busy);
+
+    expect(order()).toEqual([
+      'Cześć!',
+      'Kontynuuj',
+      'Cel na dziś: min. 15 minut',
+      'Szybkie pytania',
+    ]);
+    expect(screen.getByText('0 dni')).toBeOnTheScreen();
+    expect(screen.getByText('2 z 8')).toBeOnTheScreen();
+    expect(screen.getByText('0/15')).toBeOnTheScreen();
+    expect(screen.getAllByRole('button')).toHaveLength(9);
+  });
+
+  test.each([
+    ['text that is not JSON', '{"version":1,'],
+    ['only broken fields', '{"version":1,"learned":3,"streak":[],"today":"x","sectionsRead":0}'],
+  ])('%s in storage opens as the first launch', async (_, raw) => {
+    Storage.setItemSync(PROGRESS_KEY, raw);
+    await open();
+
+    expect(headings()).toEqual(['Cześć!', 'Zacznij tutaj', 'Present Simple']);
+    expect(screen.getByText('0 dni')).toBeOnTheScreen();
+    expect(screen.getByText('0/15')).toBeOnTheScreen();
+  });
+});
+
+describe('the flame (covers: AC-6)', () => {
+  const { accentStroke, inkMuted } = themes.light.colors;
+  test.each([
+    [899, 'grey', inkMuted],
+    [900, 'orange', accentStroke],
+  ])('after %s seconds it is %s', async (seconds, _, colour) => {
+    // Yesterday reached the goal, so the days show either way.
+    const streak = { count: 3, lastGoalDay: seconds < 900 ? '2026-12-24' : DAY };
+    await open({ streak, today: { day: DAY, seconds, picks: {} } });
+
+    expect(screen.getByText('3 dni')).toBeOnTheScreen();
+    const flame = screen.getByTestId('flame', { includeHiddenElements: true });
+    expect(flame.props.fill.payload).toBe(processColor(colour));
+  });
+});
+
 describe('the lesson card (covers: AC-2)', () => {
   test('is soft orange, says it all in one link, and opens the lesson', async () => {
     await open();
@@ -160,6 +222,8 @@ describe('the goal (covers: AC-4, AC-5, AC-6)', () => {
     await act(async () => jest.advanceTimersByTime(30_000));
     expect(screen.getByLabelText('15 z 15 minut')).toBeOnTheScreen();
     expect(screen.getByText('Cel na dziś osiągnięty!')).toBeOnTheScreen();
+    expect(screen.getByText('Świetna robota. Do zobaczenia jutro!')).toBeOnTheScreen();
+    expect(screen.queryByText(/^Jeszcze/)).toBeNull();
     expect(screen.getByText('1 dzień')).toBeOnTheScreen();
     expect(saved().streak).toEqual({ count: 1, lastGoalDay: DAY });
   });
@@ -254,5 +318,83 @@ describe('quick questions (covers: AC-9, AC-10)', () => {
     expect(
       screen.getByRole('button', { name: `${first.answer}, poprawna odpowiedź` }),
     ).toBeDisabled();
+  });
+
+  test('each answer speaks the line you see (covers: AC-19)', async () => {
+    const announce = jest
+      .spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions')
+      .mockImplementation(() => undefined);
+    // The React Native mock is one function that keeps the calls of earlier tests.
+    announce.mockClear();
+    await open({ learned: LEARNED });
+    expect(announce).not.toHaveBeenCalled();
+
+    await press(first, wrongFor(first));
+    expect(announce).toHaveBeenLastCalledWith(first.hint, { queue: true });
+    await press(first, first.answer);
+    expect(announce).toHaveBeenLastCalledWith('Świetnie! Wynik: 1 z 3.', { queue: true });
+    await press(second, second.answer);
+    await press(third, third.answer);
+    expect(announce).toHaveBeenLastCalledWith('Brawo! Wszystkie odpowiedzi poprawne.', {
+      queue: true,
+    });
+    expect(announce).toHaveBeenCalledTimes(4);
+  });
+
+  test('a sentence says `luka` in the English voice until the answer fills it (covers: AC-19)', async () => {
+    await open({ learned: LEARNED });
+    const gaps = screen.getAllByLabelText(/luka/);
+    expect(gaps).toHaveLength(3);
+    gaps.forEach((gap) => expect(gap).toHaveProp('accessibilityLanguage', 'en-US'));
+
+    await press(first, first.answer);
+    expect(screen.getAllByLabelText(/luka/)).toHaveLength(2);
+    const filled = [first.before, first.answer, first.after].filter((part) => part !== '');
+    expect(screen.getByLabelText(filled.join(' '))).toBeOnTheScreen();
+  });
+
+  test('answers are tall enough to press, and a mark shows the result without colour (covers: AC-19)', async () => {
+    await open({ learned: LEARNED });
+    screen
+      .getAllByRole('button')
+      .forEach((button) => expect(button).toHaveStyle({ minHeight: sizes.minTouch }));
+
+    const marks = () =>
+      screen
+        .getAllByTestId('icon', { includeHiddenElements: true })
+        .map(({ props }) => String(props.name))
+        .filter((name) => /mark\.circle\.fill$/.test(name));
+    expect(marks()).toEqual([]);
+    await press(first, first.answer);
+    await press(second, wrongFor(second));
+    expect(marks()).toEqual(['checkmark.circle.fill', 'xmark.circle.fill']);
+  });
+
+  test('at midnight the next three questions start over (covers: AC-7)', async () => {
+    jest.setSystemTime(new Date(2026, 11, 25, 23, 59, 50));
+    await open({ learned: LEARNED });
+    await press(first, wrongFor(first));
+    expect(screen.getByText(first.hint)).toBeOnTheScreen();
+
+    await act(async () => jest.advanceTimersByTime(15_000));
+    expect(screen.queryByText(first.hint)).toBeNull();
+    expect(screen.getByText('Wybierz poprawną formę.')).toBeOnTheScreen();
+    expect(screen.getAllByLabelText(/luka/)).toHaveLength(3);
+    expect(screen.queryByRole('button', { name: /błędna odpowiedź$/ })).toBeNull();
+    const [next] = todaysQuestions(LEARNED, '2026-12-26', getQuestions)?.questions ?? [];
+    expect(screen.getByRole('button', { name: next?.options[0] })).toBeOnTheScreen();
+  });
+
+  test('the same three questions two days later start over too, with no old hint', async () => {
+    await open({ learned: LEARNED });
+    await press(first, wrongFor(first));
+    expect(screen.getByText(first.hint)).toBeOnTheScreen();
+
+    // The app stayed in memory, so the page never closed.
+    jest.setSystemTime(new Date(2026, 11, 27, 8, 0, 0));
+    await act(async () => jest.advanceTimersByTime(15_000));
+    expect(screen.getAllByRole('button', { name: first.options[0] })).not.toHaveLength(0);
+    expect(screen.queryByText(first.hint)).toBeNull();
+    expect(screen.getByText('Wybierz poprawną formę.')).toBeOnTheScreen();
   });
 });
