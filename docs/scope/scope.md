@@ -41,7 +41,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 20 | Readable redesign | Slice 7 | done |
 | 21 | Main menu and search | Slice 8 | done |
 | 22 | Logo and a shorter start page | Slice 8 | done |
-| 23 | Daily learning on the start page | Slice 9 | in-progress |
+| 23 | Daily learning on the start page | Slice 9 | done |
 
 ## Foundations
 
@@ -330,7 +330,7 @@ All 79 lessons hang off one long home page, so anything outside the tenses takes
 
 ## Slice 9: Coming back every day
 
-### 23. Daily learning on the start page · Beta · in-progress
+### 23. Daily learning on the start page · Beta · done
 `Start` should make you want to come back: a greeting, a day streak, a daily time goal, a livelier `Kontynuuj` card that shows how far you got in the lesson, and a few quick questions. It brings motion and soft shadows to the calm look, so the design rules change too.
 **Done when:** `Start` follows the agreed design in light, dark, largest text, VoiceOver and Reduce Motion, every number on it comes from real saved use, and a missing or broken saved value never crashes the app.
 **Design:** [the Start screen canvas](https://claude.ai/artifact/XtPoAMRnVvAzJjrbXhakZ8)
@@ -343,8 +343,8 @@ All 79 lessons hang off one long home page, so anything outside the tenses takes
   - [x] Lesson progress and the 12 timelines, on `Start` and in the lessons (AC-2, AC-3, AC-15)
   - [x] Quick questions for the 12 tenses, then your check of all 72 (AC-8 to AC-11)
   - [x] Motion on every page, then VoiceOver, largest text, light, dark and Reduce Motion (AC-13, AC-14, AC-16, AC-18, AC-19)
-- [ ] Verify it: `/check verify daily learning on the start page`
-- [ ] Test it: `/test daily learning on the start page`
+- [x] Verify it: `/check verify daily learning on the start page`
+- [x] Test it: `/test daily learning on the start page`
 
 ## Deferred
 Left out for now, kept so the plan stays honest.

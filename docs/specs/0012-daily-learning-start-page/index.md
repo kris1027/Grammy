@@ -1,7 +1,7 @@
 # 0012. Daily learning: a livelier start page with a streak, a daily goal and quick questions
 
 **Date**: 2026-12-25
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 
