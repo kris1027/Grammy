@@ -5,7 +5,7 @@ The first page of the `Start` tab, at route `/`, from top to bottom: the header 
 ## Layout
 
 - `home-screen.tsx`: `HomeScreen`, re-exported by the thin route `src/app/(start)/index.tsx`. Opens lessons with the shared `openTopic` from `@/features/lessons`.
-- `home-copy.ts`: every Polish string on the screen, plus `START_TOPIC_ID` (the lesson the first launch card opens). Change copy here, not in the views.
+- `home-copy.ts`: every Polish string on the screen, plus `START_TOPIC_ID` (the lesson the first launch card opens). Change copy here, not in the views. The word for a learned lesson is `LEARNED_LABEL` from lessons.
 - `start-block.ts`: `startBlockFor`, which picks the start block (`Zacznij tutaj`, `Kontynuuj`, `Następna lekcja`, the all learned message or nothing) from the last lesson, the learned marks and `writtenTopicOrder()`, every render, never stored (spec 0006).
 - `question-feedback.ts`: `questionFeedback`, the one line under the quick questions (the first rule that fits), and `pickedOption`, which ignores a saved answer that is no longer an option.
 - `views/start-header.tsx`, `views/lesson-card.tsx`, `views/goal-card.tsx`, `views/quick-questions.tsx`: the four blocks, each in an `Appear`. `Flame`, `GapSentence` and `AnswerButton` are their parts.

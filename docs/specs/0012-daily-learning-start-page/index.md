@@ -2,6 +2,7 @@
 
 **Date**: 2026-12-25
 **Status**: Accepted
+**Amended**: 2026-12-29, after a review (failed reads, how opening moves end, the press with Reduce Motion)
 
 ## Summary
 
@@ -79,6 +80,7 @@ One record under the same key (`grammy.progress`), still read and written only b
 | `today` | `{ day, seconds, picks }`, optional | `picks` maps a question id to the option text you chose last |
 
 - Each field is checked on its own. A bad `streak` is dropped without losing `learned`. Unknown topic ids, unknown question ids, negative or non finite numbers and impossible dates are dropped. A pick whose text is no longer one of the question's options is ignored when shown.
+- When the read itself throws at launch, the app starts empty and saves nothing until the next start. The record on the phone may be fine, and the first tick of study time would otherwise write over it (amended 2026-12-29).
 - When `today.day` is not the current day, it reads as zero seconds and no picks.
 
 ### Day, goal and streak rules
@@ -106,7 +108,7 @@ Pure functions in `src/features/progress/model/daily.ts`. The caller passes the 
 - The visible bottom is `windowHeight - useSafeAreaInsets().bottom`. The scroll event is no source for it: on iOS its `contentInset` leaves out the tab bar.
 - It checks while you scroll, when scrolling stops, and when the content's size changes (first layout, a new text size). `Screen` passes the extra scroll props through.
 - It calls back only when the number grows.
-- Check on the iPhone or simulator that the bottom inset really covers the tab bar, both full and shrunk. If it does not, a section hidden behind the bar must still not count.
+- Check on the iPhone or simulator that the bottom inset really covers the tab bar, both full and shrunk. If it does not, a section hidden behind the bar must still not count. Checked on 2026-12-29 in the simulator (iPhone 17, iOS 27.2): the visible bottom is 791 points, exactly the top of the tab bar, full and shrunk, and a section that ended at 796 did not count.
 
 ### Questions
 
@@ -217,7 +219,7 @@ Shared parts in `src/ui`, so no screen writes its own animation:
 
 | Part | What it does |
 |---|---|
-| `PressableScale` | A `Pressable` that shrinks to 0.96 while pressed. It replaces the 0.6 opacity in the topic card, list row, guide card, choice card, learned button and text link, and the answer buttons use it |
+| `PressableScale` | A `Pressable` that shrinks to 0.96 while pressed. It replaces the 0.6 opacity in the topic card, list row, guide card, choice card, learned button and text link, and the answer buttons use it. With Reduce Motion nothing may move, so it fades to 0.6 instead (amended 2026-12-29) |
 | `Appear` | Fades in and rises 22 points in 0.6 s, with 0.05 s between items. Starts when the page is first focused, once. Only the first 6 items of a page move, the rest are simply there |
 | `useReduceMotion` | Starts from Reanimated's launch value, so the first frame is right, then follows `AccessibilityInfo` for changes |
 
@@ -230,7 +232,7 @@ Shared parts in `src/ui`, so no screen writes its own animation:
   - Tense picker: the intro, then each question. The result appears without motion
 - On `Start`: the logo pops in, the flame and the lesson card's round arrow button move 3 times, the ring and the bar fill, an answer bounces or shakes.
 - The timeline wave and dot move without end on `Start`, only while the tab is open and the app is active. In a lesson they stop after 5 seconds, so nothing moves beside text you are reading.
-- An item's normal style is its finished look. Motion only sets where it starts from, so a failed animation never hides anything.
+- An item's normal style is its finished look. A move that starts away from it also names that look as its end and holds it, because Reanimated can drop the return to the normal style after a slow launch, which hid the page. An item waits at its start only until its page is first seen (amended 2026-12-29).
 
 ### Where the app differs from the canvas
 
@@ -316,4 +318,4 @@ Tracer Bullet: the first slice runs from storage to screen, and each later one a
 
 - [ ] Questions for the other 67 lessons, a few categories at a time.
 - [ ] A goal you can change, if 15 minutes turns out wrong.
-- [ ] Mark spec 0010 (no shadows) and spec 0011 (AC-3, `Start` page) as amended by this one when it is built.
+- [x] Mark spec 0010 (no shadows) and spec 0011 (AC-3, `Start` page) as amended by this one when it is built.

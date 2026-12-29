@@ -16,7 +16,7 @@ Everything saved on the phone: which lessons you marked as learned, the last les
 
 ## Rules
 
-- Never crash on saved data: a missing value, bad JSON, another `version`, wrong types or a topic id that is not a written lesson all read as empty or get dropped. A failed write logs a warning and the change still shows for this session.
+- Never crash on saved data: a missing value, bad JSON, another `version`, wrong types or a topic id that is not a written lesson all read as empty or get dropped. A failed write logs a warning and the change still shows for this session. After a failed read at launch nothing is written until the next start, so a tick of study time never replaces marks that may still be there.
 - A new field is optional, checked on its own in `parseProgress`, and keeps `version` 1, so an older build still reads the marks (spec 0012, AC-17). Bump `version` and add a migration only for a change an older build could misread. Topic ids and question ids are stored, so they never change once they ship.
 - A day is the calendar day on the phone's clock (`dayOf`), never from `toISOString()`. Every action first moves to the current day, and one tick adds at most 30 seconds, so a changed clock adds no hours.
 - Lessons never imports progress or home; progress reaches lessons only through `@/features/lessons`. `__tests__/progress/boundaries.test.ts` enforces this, the one storage file and no network calls.

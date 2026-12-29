@@ -2,7 +2,7 @@
 
 **Date**: 2026-12-23
 **Status**: Accepted
-**Amended**: 2026-12-25, shorter `Start` page (AC-3, AC-4 and [Amendment](#amendment-2026-12-25-a-logo-and-a-shorter-start-page))
+**Amended**: 2026-12-25, shorter `Start` page (AC-3, AC-4 and [Amendment](#amendment-2026-12-25-a-logo-and-a-shorter-start-page)). AC-3 is then replaced by [0012](../0012-daily-learning-start-page/index.md), which rebuilds `Start`
 
 ## Summary
 
@@ -20,7 +20,7 @@ All 79 lessons hang off one long home page today, so most of them take a long sc
 *Tabs*
 - **AC-1**: The app shows the native iPhone tab bar with exactly four tabs in this order: `Start` (`house`), `Czasy` (`arrow.left.and.right.circle`, was `clock` until 2026-12-25), `Tematy` (`square.grid.2x2`) and `Szukaj` (the system search tab, magnifying glass). It is visible on every screen, lessons included, and shrinks when you scroll down (`minimizeBehavior="onScrollDown"`, iOS 26 and later). While you are typing in `Szukaj`, iOS may fold the bar into the search field; that is accepted.
 - **AC-2**: A lesson, a category page or a link inside a lesson opens in the tab you are in. Back returns to the previous page of that same tab. Each tab keeps its own pages and scroll position while you visit another. Tapping the open tab goes back to its first page. A full restart opens `Start`.
-- **AC-3** (amended 2026-12-25): `Start` shows the logo and the start card, and nothing else. VoiceOver reads the logo as the heading `Grammy, gramatyka angielska`. Start card choice, progress and wording do not change. With every written lesson learned, `Wszystkie lekcje nauczone!` stands in for the card.
+- **AC-3** (amended 2026-12-25, then replaced by spec 0012, AC-1 and AC-2): `Start` shows the logo and the start card, and nothing else. VoiceOver reads the logo as the heading `Grammy, gramatyka angielska`. Start card choice, progress and wording do not change. With every written lesson learned, `Wszystkie lekcje nauczone!` stands in for the card.
 - **AC-4** (amended 2026-12-25): `Czasy` shows the title `Mapa czasów`, the learned count line, the intro with `Jak to działa?`, the same three time frames of tense tiles as home did before, with the same behaviour at large text, and the tense picker card at the bottom. The tense picker opens inside `Czasy`.
 - **AC-5**: `Tematy` shows the title `Tematy` and one grouped list (one `card`, hairlines between rows) with the 15 categories outside the tenses, in catalog order. Each row shows the category icon, its name, its learned count and a chevron, and opens the category page. Summaries and level ranges are not shown here. A category with no written lesson has a muted icon and name, and says `Lekcje jeszcze niegotowe`. The category page itself does not change.
 - **AC-6**: The selected tab is `accentText` and the others `inkMuted`, in light and dark. If iOS draws the unselected tabs in its own glass colour, that is accepted and noted in `docs/design.md`. The orange rule there lists the selected tab and the search field's cursor.
