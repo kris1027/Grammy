@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { IconTile, type IconTileProps } from './icon-tile';
-import { sizes } from './theme';
 import { createThemedStyles, useThemedStyles } from './themed-styles';
+import { useStackedRows } from './use-stacked-rows';
 
 export type IconRowProps = {
   readonly icon: IconTileProps['name'];
@@ -30,10 +30,10 @@ const themed = createThemedStyles(({ spacing }) =>
  */
 export function IconRow({ icon, iconVariant, trailing, children }: IconRowProps) {
   const styles = useThemedStyles(themed);
-  const { fontScale } = useWindowDimensions();
+  const stacked = useStackedRows();
   const tile = <IconTile name={icon} variant={iconVariant} />;
 
-  if (fontScale >= sizes.rowStackFontScale) {
+  if (stacked) {
     return (
       <View style={styles.stacked}>
         {trailing === undefined ? (

@@ -51,7 +51,7 @@ export { TenseTimeline } from './views/tense-timeline';
 export type { TenseTimelineProps } from './views/tense-timeline';
 export { TopicCard } from './views/topic-card';
 export type { TopicCardProps } from './views/topic-card';
-export { NOT_WRITTEN_CAPTION, spokenLevel, topicLabel } from './views/topic-label';
+export { LEARNED_LABEL, NOT_WRITTEN_CAPTION, spokenLevel, topicLabel } from './views/topic-label';
 export type { TopicLabelParts } from './views/topic-label';
 // The one screen for every topic; progress wraps it for the route (spec 0006).
 export { LessonScreen } from './screens/lesson-screen';

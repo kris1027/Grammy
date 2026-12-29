@@ -6,6 +6,8 @@ import { View } from 'react-native';
 
 import { getLesson, getTimeline } from '@/features/lessons';
 import { PROGRESS_KEY } from '@/features/progress/storage';
+import { MAX_APPEARING } from '@/ui/appear';
+import * as motion from '@/ui/motion';
 
 import { appRoutes } from '../../test-fixtures/app-routes';
 import { currentTab, currentTabNode } from '../../test-fixtures/current-tab';
@@ -69,6 +71,17 @@ describe('the timeline card (covers: AC-15, AC-19)', () => {
       currentTab().queryByTestId('tense-timeline', { includeHiddenElements: true }),
     ).toBeNull();
   });
+});
+
+test.each([
+  ['past-simple', 3],
+  ['articles', 4],
+])('%s moves its first %i sections, so 6 items in all (covers: AC-14)', async (id, moving) => {
+  const appear = jest.spyOn(motion, 'appearMotion');
+  await open(`/lesson/${id}`);
+  const places = new Set(appear.mock.calls.map(([index]) => index));
+  expect([...places].sort()).toEqual([0, 1, 2, 3, 4, 5]);
+  expect(MAX_APPEARING - (getTimeline(id) === undefined ? 2 : 3)).toBe(moving);
 });
 
 describe('sections read (covers: AC-2, AC-3)', () => {

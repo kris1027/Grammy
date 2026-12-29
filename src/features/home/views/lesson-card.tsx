@@ -1,6 +1,13 @@
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { getLesson, getTimeline, openTopic, TenseTimeline, type TopicId } from '@/features/lessons';
+import {
+  getLesson,
+  getTimeline,
+  LEARNED_LABEL,
+  openTopic,
+  TenseTimeline,
+  type TopicId,
+} from '@/features/lessons';
 import { useProgress } from '@/features/progress';
 import { AppText } from '@/ui/app-text';
 import { Card } from '@/ui/card';
@@ -12,6 +19,7 @@ import { ProgressBar } from '@/ui/progress-bar';
 import { joinLabel } from '@/ui/spoken-text';
 import { sizes, typeScale } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
+import { useStackedRows } from '@/ui/use-stacked-rows';
 
 import {
   CONTINUE_CARD_LABEL_PREFIX,
@@ -62,7 +70,7 @@ const themed = createThemedStyles(({ colors, spacing }) =>
  */
 export function LessonCard({ kind, topicId }: LessonCardProps) {
   const styles = useThemedStyles(themed);
-  const { fontScale } = useWindowDimensions();
+  const stacked = useStackedRows();
   const { isLearned, sectionsRead } = useProgress();
   const lookup = getLesson(topicId);
   if (lookup.kind !== 'ok') return null;
@@ -72,7 +80,6 @@ export function LessonCard({ kind, topicId }: LessonCardProps) {
   const timeline = getTimeline(topicId);
   const all = lesson.sections.length;
   const read = Math.min(sectionsRead(topicId), all);
-  const stacked = fontScale >= sizes.rowStackFontScale;
   const open = () => openTopic(topicId);
 
   return (
@@ -87,7 +94,7 @@ export function LessonCard({ kind, topicId }: LessonCardProps) {
           accessibilityLabel={joinLabel([
             `${labelPrefix}${topic.title}`,
             read > 0 ? sectionsLabel(read, all) : undefined,
-            isLearned(topicId) ? 'nauczone' : undefined,
+            isLearned(topicId) ? LEARNED_LABEL : undefined,
             timeline?.spoken,
           ])}
           onAccessibilityTap={open}

@@ -95,22 +95,6 @@ describe('learned mark (spec 0006)', () => {
     expect(screen.queryAllByTestId('icon')).toHaveLength(0);
   });
 
-  test('appends to a custom label too (covers: AC-2, AC-5)', async () => {
-    await render(
-      <TopicCard
-        topicId="past-simple"
-        variant="accent"
-        learned
-        accessibilityLabel="Kontynuuj lekcję: Past Simple"
-        onPress={jest.fn()}
-      />,
-    );
-
-    expect(
-      screen.getByRole('link', { name: 'Kontynuuj lekcję: Past Simple, nauczone' }),
-    ).toBeOnTheScreen();
-  });
-
   test.each(['row', 'tile'] as const)(
     'a %s card that is not learned looks and reads as before (covers: AC-2)',
     async (layout) => {

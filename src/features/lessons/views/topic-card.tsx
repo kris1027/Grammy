@@ -11,7 +11,7 @@ import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 
 import type { TopicId } from '../content/catalog';
 import { getLesson, getTopic } from './queries';
-import { NOT_WRITTEN_CAPTION, spokenLevel, topicLabel, withLearned } from './topic-label';
+import { NOT_WRITTEN_CAPTION, spokenLevel, topicLabel } from './topic-label';
 
 export type TopicCardProps = {
   readonly topicId: TopicId;
@@ -23,8 +23,6 @@ export type TopicCardProps = {
    * to the label (spec 0009). Only the category page uses it.
    */
   readonly showLevel?: boolean;
-  /** Replaces the label built from the title, subtitle and written state. */
-  readonly accessibilityLabel?: string;
   /** Default false. Adds the learned check and `, nauczone` to the label (spec 0006). */
   readonly learned?: boolean;
   /**
@@ -54,7 +52,6 @@ export function TopicCard({
   layout = 'row',
   showSummary = false,
   showLevel = false,
-  accessibilityLabel,
   learned = false,
   onPress,
 }: TopicCardProps) {
@@ -64,19 +61,16 @@ export function TopicCard({
 
   const written = getLesson(topicId).kind === 'ok';
   const tile = layout === 'tile';
-  const label =
-    accessibilityLabel === undefined
-      ? topicLabel({
-          title: topic.title,
-          facts: [
-            topic.subtitle,
-            showLevel && topic.level !== undefined ? spokenLevel(topic.level) : undefined,
-          ],
-          isWritten: written,
-          summary: showLevel ? topic.summary : undefined,
-          learned,
-        })
-      : withLearned(accessibilityLabel, learned);
+  const label = topicLabel({
+    title: topic.title,
+    facts: [
+      topic.subtitle,
+      showLevel && topic.level !== undefined ? spokenLevel(topic.level) : undefined,
+    ],
+    isWritten: written,
+    summary: showLevel ? topic.summary : undefined,
+    learned,
+  });
 
   const text = (
     <View style={tile ? styles.tileText : styles.text}>

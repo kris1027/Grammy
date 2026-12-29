@@ -73,11 +73,13 @@ export function LessonScreen({
 
   if (lookup.kind === 'unknown') return <NotFoundPage title={NOT_FOUND_TITLE} />;
 
+  const timeline = lookup.kind === 'ok' ? getTimeline(lookup.topic.id) : undefined;
+
   return (
     <TopicPage
       topic={lookup.topic}
       draft={lookup.kind === 'ok' && lookup.lesson.review === 'draft'}
-      timeline={lookup.kind === 'ok' ? getTimeline(lookup.topic.id) : undefined}
+      timeline={timeline}
       onViewChange={check}
     >
       {lookup.kind === 'ok' ? (
@@ -86,6 +88,7 @@ export function LessonScreen({
           sections={lookup.lesson.sections}
           related={lookup.lesson.related ?? []}
           sectionRef={sectionRef}
+          itemsBefore={timeline === undefined ? 2 : 3}
           isLearned={isLearned}
           end={lessonEnd?.(lookup.topic.id)}
         />
@@ -179,15 +182,22 @@ type LessonBodyProps = {
   readonly currentId: TopicId;
   readonly sections: readonly Section[];
   readonly sectionRef: SectionRef;
+  /** What appears before the first section: the title block, the summary, maybe a timeline. */
+  readonly itemsBefore: number;
   readonly related: readonly TopicId[];
   readonly isLearned: (id: TopicId) => boolean;
   readonly end: ReactNode;
 };
 
-/** The title block, the summary and the timeline appear before the first section. */
-const ITEMS_BEFORE_SECTIONS = 3;
-
-function LessonBody({ currentId, sections, sectionRef, related, isLearned, end }: LessonBodyProps) {
+function LessonBody({
+  currentId,
+  sections,
+  sectionRef,
+  itemsBefore,
+  related,
+  isLearned,
+  end,
+}: LessonBodyProps) {
   const styles = useThemedStyles(themed);
   // A link to the lesson you are on does nothing (spec 0004, AC-4).
   const onOpenTopic = (id: TopicId) => {
@@ -200,7 +210,7 @@ function LessonBody({ currentId, sections, sectionRef, related, isLearned, end }
         {sections.map((section, index) => (
           // Measured outside `Appear`, so the entrance never moves what is measured.
           <View key={index} ref={sectionRef(index)} collapsable={false}>
-            <Appear index={ITEMS_BEFORE_SECTIONS + index}>
+            <Appear index={itemsBefore + index}>
               <SectionView section={section} number={index + 1} onOpenTopic={onOpenTopic} />
             </Appear>
           </View>

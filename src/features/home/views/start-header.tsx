@@ -1,11 +1,11 @@
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/ui/app-text';
 import { Card } from '@/ui/card';
 import { Heading } from '@/ui/heading';
 import { OpeningMotion } from '@/ui/moving';
-import { sizes } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
+import { useStackedRows } from '@/ui/use-stacked-rows';
 
 import { FIRST_LAUNCH_LINE, GREETING, RETURN_LINE, streakLabel, streakText } from '../home-copy';
 import { Flame } from './flame';
@@ -30,7 +30,7 @@ const themed = createThemedStyles(({ spacing }) =>
 /** The logo, a greeting and the day streak. At large text the greeting moves under the other two. */
 export function StartHeader({ firstLaunch, streakDays, goalReached }: StartHeaderProps) {
   const styles = useThemedStyles(themed);
-  const { fontScale } = useWindowDimensions();
+  const stacked = useStackedRows();
 
   const logo = (
     <OpeningMotion name="pop">
@@ -56,7 +56,7 @@ export function StartHeader({ firstLaunch, streakDays, goalReached }: StartHeade
     </View>
   );
 
-  if (fontScale >= sizes.rowStackFontScale) {
+  if (stacked) {
     return (
       <View style={styles.stacked}>
         <View style={styles.stackedTop}>

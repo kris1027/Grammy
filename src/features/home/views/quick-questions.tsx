@@ -7,6 +7,7 @@ import { AppText } from '@/ui/app-text';
 import { Card } from '@/ui/card';
 import { Heading } from '@/ui/heading';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
+import { useStackedRows } from '@/ui/use-stacked-rows';
 
 import { QUESTIONS_HEADING } from '../home-copy';
 import { pickedOption, questionFeedback } from '../question-feedback';
@@ -24,12 +25,14 @@ const themed = createThemedStyles(({ spacing }) =>
     questions: { gap: spacing.xl },
     question: { gap: spacing.md },
     options: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+    stackedOptions: { gap: spacing.sm },
   }),
 );
 
 /** Today's three questions, and one line that says how you are doing (spec 0012, AC-9, AC-10). */
 export function QuickQuestions({ questions, picks, onPick }: QuickQuestionsProps) {
   const styles = useThemedStyles(themed);
+  const stacked = useStackedRows();
   // The question answered last since the page opened. Saved answers alone do not set it.
   const [lastId, setLastId] = useState<string | undefined>(undefined);
 
@@ -58,7 +61,10 @@ export function QuickQuestions({ questions, picks, onPick }: QuickQuestionsProps
           return (
             <View key={question.id} style={styles.question}>
               <GapSentence question={question} filled={closed} />
-              <View style={styles.options}>
+              <View
+                testID={`options-${question.id}`}
+                style={stacked ? styles.stackedOptions : styles.options}
+              >
                 {question.options.map((option) => (
                   <AnswerButton
                     key={option}

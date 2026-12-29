@@ -5,19 +5,19 @@ import { Circle, Line, Path, Svg } from 'react-native-svg';
 import { AppText } from '@/ui/app-text';
 import { WAVE_LENGTH } from '@/ui/motion';
 import { LoopingMotion } from '@/ui/moving';
-import { spacing, typeScale } from '@/ui/theme';
+import { sizes, spacing, typeScale } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
 import { useTheme } from '@/ui/use-theme';
 
 import type { Timeline } from '../model/types';
-import { placeLabels } from './place-labels';
+import { placeLabels, type LabelWidths } from './place-labels';
 
 export const NOW_LABEL = 'teraz';
 
-const HEIGHT = 32;
+const HEIGHT = sizes.timeline;
 const MIDDLE = HEIGHT / 2;
-const DOT_RADIUS = 7;
-const NOW_TICK = 7;
+const DOT_RADIUS = sizes.timelineDot / 2;
+const NOW_TICK = sizes.timelineTick / 2;
 /** Longer than any phone is wide, plus the one period the loop moves by. */
 const WAVE_PERIODS = 24;
 const HALF_WAVE = WAVE_LENGTH / 2;
@@ -86,7 +86,7 @@ export function TenseTimeline({ timeline, motion }: TenseTimelineProps) {
             y1={MIDDLE}
             y2={MIDDLE}
             stroke={colors.accentTrack}
-            strokeWidth={2}
+            strokeWidth={sizes.timelineLine}
           />
           <Line
             x1={percent(now)}
@@ -94,7 +94,8 @@ export function TenseTimeline({ timeline, motion }: TenseTimelineProps) {
             y1={MIDDLE - NOW_TICK}
             y2={MIDDLE + NOW_TICK}
             stroke={colors.inkMuted}
-            strokeWidth={now === 0 || now === 1 ? 4 : 2}
+            // Half of it is cut off at either end, so it is twice as thick there.
+            strokeWidth={(now === 0 || now === 1 ? 2 : 1) * sizes.timelineLine}
           />
           {dashes !== undefined && (
             <Line
@@ -103,7 +104,7 @@ export function TenseTimeline({ timeline, motion }: TenseTimelineProps) {
               y1={MIDDLE}
               y2={MIDDLE}
               stroke={colors.accentStroke}
-              strokeWidth={3}
+              strokeWidth={sizes.timelineStroke}
               strokeDasharray="6 5"
             />
           )}
@@ -114,7 +115,12 @@ export function TenseTimeline({ timeline, motion }: TenseTimelineProps) {
           >
             <LoopingMotion name="wave" short={short}>
               <Svg width={WAVE_PERIODS * WAVE_LENGTH} height={HEIGHT}>
-                <Path d={WAVE_PATH} fill="none" stroke={colors.accentStroke} strokeWidth={3} />
+                <Path
+                  d={WAVE_PATH}
+                  fill="none"
+                  stroke={colors.accentStroke}
+                  strokeWidth={sizes.timelineStroke}
+                />
               </Svg>
             </LoopingMotion>
           </View>
@@ -151,22 +157,21 @@ type TimelineLabelsProps = {
   readonly second: string | undefined;
 };
 
-type Widths = { readonly row?: number; readonly first?: number; readonly second?: number };
-
 function TimelineLabels({ timeline, first, second }: TimelineLabelsProps) {
   const styles = useThemedStyles(themed);
-  const [widths, setWidths] = useState<Widths>({});
+  const [widths, setWidths] = useState<Partial<LabelWidths>>({});
   const measure =
-    (key: keyof Widths) =>
+    (key: keyof LabelWidths) =>
     ({ nativeEvent: { layout } }: LayoutChangeEvent) =>
       setWidths((current) =>
         current[key] === layout.width ? current : { ...current, [key]: layout.width },
       );
 
+  const { row, first: firstWidth, second: secondWidth = 0 } = widths;
   const places =
-    widths.row === undefined || widths.first === undefined
+    row === undefined || firstWidth === undefined
       ? { first: 0, second: 0 }
-      : placeLabels(timeline, widths.row, widths.first, widths.second ?? 0, LABEL_GAP);
+      : placeLabels(timeline, { row, first: firstWidth, second: secondWidth }, LABEL_GAP);
 
   return (
     <View style={styles.labels} onLayout={measure('row')}>

@@ -1,11 +1,11 @@
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { GOAL_SECONDS, type GoalStatus } from '@/features/progress';
 import { AppText } from '@/ui/app-text';
 import { Card } from '@/ui/card';
 import { ProgressRing } from '@/ui/progress-ring';
-import { sizes } from '@/ui/theme';
 import { createThemedStyles, useThemedStyles } from '@/ui/themed-styles';
+import { useStackedRows } from '@/ui/use-stacked-rows';
 
 import {
   GOAL_REACHED_LINE,
@@ -32,8 +32,7 @@ const themed = createThemedStyles(({ spacing }) =>
 /** Today's minutes in a ring, and what is left. At large text the ring sits above the text. */
 export function GoalCard({ goal: { minutes, minutesLeft, reached } }: GoalCardProps) {
   const styles = useThemedStyles(themed);
-  const { fontScale } = useWindowDimensions();
-  const stacked = fontScale >= sizes.rowStackFontScale;
+  const stacked = useStackedRows();
 
   return (
     <Card>

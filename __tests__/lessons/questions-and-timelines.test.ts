@@ -59,7 +59,11 @@ describe('timelines (covers: AC-15)', () => {
       [40, 80].forEach((second) => {
         const secondWidth = two ? second : 0;
         const gap = two ? 12 : 0;
-        const places = placeLabels(timeline, 300, firstWidth, secondWidth, 12);
+        const places = placeLabels(
+          timeline,
+          { row: 300, first: firstWidth, second: secondWidth },
+          12,
+        );
         expect(places.first).toBeGreaterThanOrEqual(0);
         expect(places.second).toBeGreaterThanOrEqual(0);
         if (firstWidth + gap + secondWidth <= 300) {
@@ -74,7 +78,7 @@ describe('timelines (covers: AC-15)', () => {
   test('the bold label sits under its dot when there is room', () => {
     const timeline = getTimeline('past-continuous');
     if (timeline === undefined) throw new Error('no timeline');
-    const { first, second } = placeLabels(timeline, 320, 90, 60, 12);
+    const { first, second } = placeLabels(timeline, { row: 320, first: 90, second: 60 }, 12);
     expect(first).toBe(0);
     expect(first + 90 + 12 + second + 30).toBeCloseTo(0.55 * 320);
   });

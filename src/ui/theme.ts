@@ -79,6 +79,12 @@ export const sizes = {
   ringStroke: 7,
   /** How thick the progress bar is. */
   bar: 8,
+  /** The timeline of a tense: its height, a dot, the mark of now, and how thick it is drawn. */
+  timeline: 32,
+  timelineDot: 14,
+  timelineTick: 14,
+  timelineLine: 2,
+  timelineStroke: 3,
   /** Titles, card titles and section numbers stop growing here. */
   maxTitleScale: 1.5,
   /** Icons, tiles, checks and dots stop growing here. */
@@ -87,7 +93,7 @@ export const sizes = {
   minTouch: 44,
   /** At or above this text size the tense map shows one tile per row instead of two. */
   gridMaxFontScale: 1.2,
-  /** At or above this text size a card stacks its icon tile above the text. */
+  /** At or above this text size parts side by side go under each other (`useStackedRows`). */
   rowStackFontScale: 1.5,
 } as const;
 

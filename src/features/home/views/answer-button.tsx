@@ -20,14 +20,22 @@ export type AnswerButtonProps = {
 };
 
 const LOOKS = {
-  open: { label: undefined, motion: undefined },
-  right: { label: RIGHT_LABEL, motion: 'bounce' },
-  wrong: { label: WRONG_LABEL, motion: 'shake' },
+  open: { label: undefined, motion: undefined, mark: undefined },
+  right: {
+    label: RIGHT_LABEL,
+    motion: 'bounce',
+    mark: { name: 'checkmark.circle.fill', color: 'success' },
+  },
+  wrong: {
+    label: WRONG_LABEL,
+    motion: 'shake',
+    mark: { name: 'xmark.circle.fill', color: 'error' },
+  },
 } as const;
 
 const themed = createThemedStyles(({ colors, radius }) =>
   StyleSheet.create({
-    // Buttons share a line when they fit, and take a whole line each when they do not.
+    // Buttons share a line when they fit. At large text each one has a line of its own.
     cell: { flexGrow: 1, maxWidth: '100%' },
     button: {
       minHeight: sizes.minTouch,
@@ -49,7 +57,7 @@ const themed = createThemedStyles(({ colors, radius }) =>
 /** One option. Colour never tells the result alone: a mark and the label say it too. */
 export function AnswerButton({ option, state, justPicked, disabled, onPress }: AnswerButtonProps) {
   const styles = useThemedStyles(themed);
-  const { label, motion } = LOOKS[state];
+  const { label, motion, mark } = LOOKS[state];
 
   return (
     <ReactionMotion name={justPicked ? motion : undefined} style={styles.cell}>
@@ -64,13 +72,9 @@ export function AnswerButton({ option, state, justPicked, disabled, onPress }: A
         <AppText variant="callout" style={styles.text}>
           {option}
         </AppText>
-        {state !== 'open' && (
+        {mark !== undefined && (
           <View style={styles.mark}>
-            <Icon
-              name={state === 'right' ? 'checkmark.circle.fill' : 'xmark.circle.fill'}
-              color={state === 'right' ? 'success' : 'error'}
-              size={sizes.check}
-            />
+            <Icon {...mark} size={sizes.check} />
           </View>
         )}
       </PressableScale>

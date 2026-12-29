@@ -299,6 +299,17 @@ describe('quick questions (covers: AC-9, AC-10)', () => {
     optionsOf(second).forEach((button) => expect(button).toBeEnabled());
   });
 
+  test.each([
+    [sizes.rowStackFontScale - 0.1, true],
+    [sizes.rowStackFontScale, false],
+  ])('at text size %s the options share a line: %s (covers: AC-18)', async (fontScale, inRow) => {
+    setFontScale(fontScale);
+    await open({ learned: LEARNED });
+    const row = screen.getByTestId(`options-${first.id}`);
+    if (inRow) expect(row).toHaveStyle({ flexDirection: 'row' });
+    else expect(row).not.toHaveStyle({ flexDirection: 'row' });
+  });
+
   test('all three right says so, fills the gaps and is saved', async () => {
     await open({ learned: LEARNED });
     for (const question of questions) await press(question, question.answer);

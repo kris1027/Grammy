@@ -84,9 +84,9 @@ A new pair means a new entry. Text colours are the keys in `TEXT_COLOR_KEYS`, an
 
 Where the spacing goes:
 
-- `xxl` between lesson sections, sections of the start page and picker questions
+- `xxl` between lesson sections and picker questions
 - `xl` between the time frames of the tense map, and between the groups of the full lesson list
-- `lg` between the blocks of a section, and from a screen's title block to the next item
+- `lg` between the cards of the start page, between the blocks of a section, and from a screen's title block to the next item
 - `md` from a section title (with its count line, if any) to its first block, and between cards in a list
 - `sm` from a title to its subtitle and chips, between tense tiles, and from a group title to its list
 - A list row has `lg` at the sides, `md` above and below
@@ -94,7 +94,7 @@ Where the spacing goes:
 
 ### Sizes
 
-`iconTile 28`, `icon 20`, `check 18` (learned check, symbol inside a tile), `dot 6`, `logo 56` (the bubble in the start page header, fixed at every text size), `flame 20` (the streak), `ring 56` and `ringStroke 7` (the goal ring), `bar 8` (the progress bar), `minColumn 64` (table column floor before font scale), `maxTitleScale 1.5`, `maxGraphicScale 2`, `minTouch 44` (minimum height of anything you can press; a standalone text link gets it from `TextLink`), `gridMaxFontScale 1.2` (at or above this text size the tense map shows one tile per row; lower it if a tile word breaks on the device), `rowStackFontScale 1.5` (at or above this text size a card with an `IconTile` stacks it above the text, and a plain `ListRow` moves its chevron under it).
+`iconTile 28`, `icon 20`, `check 18` (learned check, symbol inside a tile), `dot 6`, `logo 56` (the bubble in the start page header, fixed at every text size), `flame 20` (the streak), `ring 56` and `ringStroke 7` (the goal ring), `bar 8` (the progress bar), `timeline 32` (height of a tense timeline), `timelineDot 14` and `timelineTick 14` (its dots and the mark of now), `timelineLine 2` and `timelineStroke 3` (its line, and its wave and dashes), `minColumn 64` (table column floor before font scale), `maxTitleScale 1.5`, `maxGraphicScale 2`, `minTouch 44` (minimum height of anything you can press; a standalone text link gets it from `TextLink`), `gridMaxFontScale 1.2` (at or above this text size the tense map shows one tile per row; lower it if a tile word breaks on the device), `rowStackFontScale 1.5` (at or above this text size a card with an `IconTile` stacks it above the text, and a plain `ListRow` moves its chevron under it; ask `useStackedRows()` in `src/ui`).
 
 Table columns are sized by their longest word, not a flat minimum. `columnMinWidths` in `table.tsx` estimates each word from letter width classes (narrow `0.3`, regular `0.56`, capitals `0.7`, round capitals `0.78`, `m w` `0.86`, `M W` `0.98` em, calibrated against SF Pro semibold and rounded up), adds cell padding and the hairline, and never goes below `minColumn × fontScale`. The estimate leans wide on purpose: when unsure, a table scrolls instead of breaking a word. Pass `plain` when the cells are not plain strings.
 
@@ -120,7 +120,7 @@ One file each, named exports.
 
 | Part | What it is |
 |---|---|
-| `Screen` | Safe area root on `page`, `lg` side padding, `xl` bottom padding, scrolls by default. A scrolling page adds no bottom safe area, because iOS insets it for the tab bar, which the content scrolls behind. Under a native header pass `edges={UNDER_HEADER_EDGES}`. `onScroll` and `scrollEventThrottle` (default 16) go straight to the `ScrollView`, and so do `keyboardDismissMode`, `keyboardShouldPersistTaps` and `automaticallyAdjustKeyboardInsets` |
+| `Screen` | Safe area root on `page`, `lg` side padding, `xl` bottom padding, scrolls by default. A scrolling page adds no bottom safe area, because iOS insets it for the tab bar, which the content scrolls behind. Under a native header pass `edges={UNDER_HEADER_EDGES}`. `onScroll` and `scrollEventThrottle` (default 16) go straight to the `ScrollView`, and so do `onScrollEndDrag`, `onMomentumScrollEnd`, `onContentSizeChange`, `keyboardDismissMode`, `keyboardShouldPersistTaps` and `automaticallyAdjustKeyboardInsets` |
 | `Heading` | Levels 1 to 3, `role="heading"`, capped at 1.5 times. Optional `tone` (a text colour key) and `accessibilityLabel`. `look="eyebrow"` draws it as small orange capitals above a card title, scaling fully; VoiceOver still gets the words as written. `look="title"` draws any level in `title` |
 | `AppText` | `body`, `strong`, `headline`, `example` and `callout` in `ink`; `muted` (body size), `subhead` and `caption` in `inkMuted`. `tone` picks another text colour key. `headline` is for a title that is not a heading (an answer name) and is capped like one |
 | `Card` | `card` fill, radius `lg`, the card shadow, padding `lg`, inner gap `md`. `variant="accent"` fills `accentSoft`. `fill` grows the card to its parent, so cards side by side match heights. `flush` drops the padding and gap, for rows whose dividers reach the edges. `pill` is a low round card in one row, for the streak |
@@ -187,7 +187,7 @@ Start (`/`, spec 0012): no native header. From top to bottom, `lg` apart:
 - The header: the logo (hidden from VoiceOver), `Cześć!` as the level 1 heading in `title` with a line under it in `subhead`, and the streak in a `pill` card with a grey or orange flame. At `rowStackFontScale` and above the greeting moves under the other two.
 - The lesson card: an `accent` `Card` with the eyebrow `Zacznij tutaj`, `Kontynuuj` or `Następna lekcja`, the title and subtitle beside a round `accent` arrow, the timeline of a tense, and a `ProgressBar` with `3 z 8` once you have read a section. VoiceOver gets the eyebrow, then one link that says it all. A tap anywhere opens the lesson. With every lesson learned, `Wszystkie lekcje nauczone!` in `body`, centred, replaces it.
 - The goal card: `ProgressRing` with `8/15`, beside the goal in `headline` and what is left in `subhead`. Stacked at large text.
-- The quick questions, only when a learned lesson has some: a `Card` with an eyebrow, three sentences in `strong` with an underlined gap, and the options as buttons on `fill` with radius `md`. Buttons share a line when they fit. A right answer turns `successSoft`, a wrong one `errorSoft`, both with a mark on the corner. One line in `subhead` below says how you are doing.
+- The quick questions, only when a learned lesson has some: a `Card` with an eyebrow, three sentences in `strong` with an underlined gap, and the options as buttons on `fill` with radius `md`. Buttons share a line when they fit, and go under each other at `rowStackFontScale` and above. A right answer turns `successSoft`, a wrong one `errorSoft`, both with a mark on the corner. One line in `subhead` below says how you are doing.
 
 Tense map (`/tenses`): no native header. `Mapa czasów` as `largeTitle`, the count line in `caption`, the intro as plain `InlineText` on the page with a `Jak to działa?` `TextLink` below, then three time frame blocks. Each is a row of a decorative icon in `accentText` (present `smallcircle.filled.circle`, past `arrow.left.circle`, future `arrow.right.circle`) and a level 3 heading, then its four tenses as plain tiles in two rows of two. At `gridMaxFontScale` and above each tile gets its own row. Last comes the guide card (`Card` with an `IconRow`), which opens the tense picker.
 
